@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты и Профиль</title>
+  <style>
+    :root {
+      --bg-body: #eef2f6;
+      --bg-app: #ffffff;
+      --bg-subtle: #f8fafc;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --success: #10b981;
+      --star: #f59e0b;
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px 10px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-app);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 32px);
+      max-height: 860px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Шапка и карточка своего профиля */
+    header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-app);
+    }
+
+    .my-profile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .my-profile-bar:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .my-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .my-info {
+      min-width: 0;
+    }
+
+    .my-name {
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-you {
+      font-size: 10px;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .my-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .edit-profile-tag {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Поиск */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Группы (Фильтры) */
+    .groups-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .groups-bar::-webkit-scrollbar { display: none; }
+
+    .group-chip {
+      padding: 6px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .group-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .group-chip.add-group {
+      border-style: dashed;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Список контактов */
+    .contact-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 16px 85px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      padding: 11px 10px;
+      border-radius: var(--radius-md);
+      gap: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s;
+    }
+
+    .contact-card:hover {
+      background: var(--bg-subtle);
+    }
+
+    .contact-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .contact-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .contact-phone {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .contact-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag-group {
+      font-size: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .bio-preview {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .icon-btn:hover { background: #e2e8f0; color: var(--text-main); }
+    .icon-btn.call:hover { background: #dcfce7; color: #16a34a; }
+    .icon-btn.fav.active { color: var(--star); }
+    .icon-btn.del:hover { background: #fee2e2; color: var(--danger); }
+
+    /* Плавающая кнопка добавления контакта */
+    .fab {
+      position: absolute;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .fab:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 410px;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+      animation: popIn 0.2s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal h2 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .modal-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    /* Секция смены аватара в личном профиле */
+    .avatar-editor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .avatar-large {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      border: 3px solid var(--primary-light);
+    }
+
+    .avatar-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-small:hover { background: #e2e8f0; }
+
+    /* Карточка просмотра чужого профиля */
+    .readonly-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .readonly-info {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .readonly-info strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel { background: var(--bg-subtle); color: var(--text-main); }
+    .btn-save { background: var(--primary); color: #fff; }
+
+    .empty {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <!-- Личный профиль пользователя -->
+    <div class="my-profile-bar" id="openMyProfileBtn" title="Нажмите, чтобы изменить свой профиль">
+      <div class="my-profile-left">
+        <div class="avatar" id="headerMyAvatar"></div>
+        <div class="my-info">
+          <div class="my-name">
+            <span id="headerMyName">Мой профиль</span>
+            <span class="badge-you">Вы</span>
+          </div>
+          <div class="my-sub" id="headerMySub">+7 (700) 000-00-00 • Нажмите для настройки</div>
+        </div>
+      </div>
+      <span class="edit-profile-tag">Изменить ✎</span>
+    </div>
+
+    <!-- Поиск -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Поиск по имени или номеру...">
+    </div>
+
+    <!-- Группы -->
+    <div class="groups-bar" id="groupsBar"></div>
+  </header>
+
+  <!-- Список контактов -->
+  <div class="contact-list" id="contactList"></div>
+
+  <!-- Кнопка добавить новый контакт -->
+  <button class="fab" id="addContactBtn" title="Добавить контакт">+</button>
+</div>
+
+<!-- 1. МОДАЛКА: МОЙ ЛИЧНЫЙ ПРОФИЛЬ (можно менять всё: фото, имя, номер, статус) -->
+<div class="modal-overlay" id="myProfileModal">
+  <div class="modal">
+    <h2>Мой личный профиль</h2>
+    <p class="modal-hint">Здесь вы можете изменить свой аватар, имя, номер телефона и статус.</p>
+
+    <div class="avatar-editor">
+      <div class="avatar-large" id="myAvatarPreview"></div>
+      <div class="avatar-controls">
+        <label class="btn-small">
+          📷 Загрузить фото
+          <input type="file" id="avatarFileInput" accept="image/*" hidden>
+        </label>
+        <button type="button" class="btn-small" id="randomColorBtn">🎨 Сменить цвет</button>
+        <button type="button" class="btn-small" id="removePhotoBtn">✖ Удалить фото</button>
+      </div>
+    </div>
+
+    <form id="myProfileForm">
+      <div class="form-group">
+        <label>Ваше имя *</label>
+        <input type="text" id="myNameInput" required>
+      </div>
+      <div class="form-group">
+        <label>Ваш номер телефона *</label>
+        <input type="tel" id="myPhoneInput" required>
+      </div>
+      <div class="form-group">
+        <label>Статус / О себе</label>
+        <input type="text" id="myBioInput" placeholder="Например: На связи">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeModals()">Отмена</button>
+        <button type="submit" class="btn btn-save">Сохранить профиль</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. МОДАЛКА: КОНТАКТ (Как в ТГ/WhatsApp: у чужого можно менять ТОЛЬКО имя, номер и группу) -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <h2 id="contactModalTitle">Контакт</h2>
+    <p class="modal-hint" id="contactModalHint"></p>
+
+    <!-- Блок оригинального профиля (аватар и статус нельзя редактировать) -->
+    <div class="readonly-box" id="readonlyUserBox" style="display: none;">
+      <div class="avatar" id="readonlyAvatar"></div>
+      <div class="readonly-info">
+        <strong id="readonlyOriginalName"></strong>
+        <span id="readonlyBio"></span>
+      </div>
+    </div>
+
+    <form id="contactForm">
+      <input type="hidden" id="editContactId">
+      <div class="form-group">
+        <label>Имя в вашей книжке *</label>
+        <input type="text" id="contactNameInput" required placeholder="Как записать контакт">
+      </div>
+      <div class="form-group">
+        <label>Номер телефона *</label>
+        <input type="tel" id="contactPhoneInput" required placeholder="+7 (700) 000-00-00">
+      </div>
+      <div class="form-group">
+        <label>Группа</label>
+        <select id="contactGroupSelect"></select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeModals()">Отмена</button>
+        <button type="submit" class="btn btn-save">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 3. МОДАЛКА: СОЗДАНИЕ НОВОЙ ГРУППЫ -->
+<div class="modal-overlay" id="groupModal">
+  <div class="modal">
+    <h2>Новая группа</h2>
+    <p class="modal-hint">Создайте категорию для удобной сортировки контактов (например: Учёба, Команда, Клиенты).</p>
+    <form id="groupForm">
+      <div class="form-group">
+        <label>Название группы *</label>
+        <input type="text" id="newGroupNameInput" required placeholder="Введите название...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeModals()">Отмена</button>
+        <button type="submit" class="btn btn-save">Создать группу</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const palette = ['#2563eb', '#0891b2', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777'];
+
+  // Данные по умолчанию
+  const defaultProfile = {
+    name: 'Александр К.',
+    phone: '+7 (700) 111-22-33',
+    bio: 'Доступен для звонков',
+    color: '#2563eb',
+    photo: '' // base64 или пусто
+  };
+
+  const defaultGroups = ['Семья', 'Работа', 'Друзья'];
+
+  const defaultContacts = [
+    {
+      id: '101',
+      localName: 'Мама',
+      originalName: 'Айгуль Сапарова',
+      phone: '+7 (701) 234-56-78',
+      bio: 'Семья — главное ❤️',
+      group: 'Семья',
+      favorite: true,
+      color: '#db2777',
+      photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop'
+    },
+    {
+      id: '102',
+      localName: 'Данияр (Проект)',
+      originalName: 'Daniyar Dev',
+      phone: '+7 (777) 987-65-43',
+      bio: 'Пишу код, не беспокоить после 21:00',
+      group: 'Работа',
+      favorite: false,
+      color: '#0891b2',
+      photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop'
+    },
+    {
+      id: '103',
+      localName: 'Арман',
+      originalName: 'Arman K.',
+      phone: '+7 (705) 555-44-33',
+      bio: 'На тренировке ⚽',
+      group: 'Друзья',
+      favorite: true,
+      color: '#059669',
+      photo: ''
+    }
+  ];
+
+  // Загрузка из localStorage
+  let myProfile = JSON.parse(localStorage.getItem('pb_my_profile')) || defaultProfile;
+  let groups = JSON.parse(localStorage.getItem('pb_groups')) || defaultGroups;
+  let contacts = JSON.parse(localStorage.getItem('pb_contacts')) || defaultContacts;
+
+  let activeGroup = 'all';
+  let searchQuery = '';
+  let tempMyPhoto = '';
+  let tempMyColor = '';
+
+  function saveAll() {
+    localStorage.setItem('pb_my_profile', JSON.stringify(myProfile));
+    localStorage.setItem('pb_groups', JSON.stringify(groups));
+    localStorage.setItem('pb_contacts', JSON.stringify(contacts));
+    renderHeaderProfile();
+    renderGroups();
+    renderContacts();
+  }
+
+  function getInitials(name) {
+    return (name || '?').trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  }
+
+  function renderAvatarContent(el, userObj, displayName) {
+    el.style.backgroundColor = userObj.color || '#2563eb';
+    if (userObj.photo) {
+      el.innerHTML = `<img src="${userObj.photo}" alt="avatar">`;
+    } else {
+      el.textContent = getInitials(displayName);
+    }
+  }
+
+  // Отрисовка личного профиля в шапке
+  function renderHeaderProfile() {
+    document.getElementById('headerMyName').textContent = myProfile.name;
+    document.getElementById('headerMySub').textContent = `${myProfile.phone}${myProfile.bio ? ' • ' + myProfile.bio : ''}`;
+    renderAvatarContent(document.getElementById('headerMyAvatar'), myProfile, myProfile.name);
+  }
+
+  // Отрисовка вкладок групп
+  function renderGroups() {
+    const bar = document.getElementById('groupsBar');
+    let html = `
+      <button class="group-chip ${activeGroup === 'all' ? 'active' : ''}" onclick="selectGroup('all')">Все</button>
+      <button class="group-chip ${activeGroup === 'favorites' ? 'active' : ''}" onclick="selectGroup('favorites')">★ Избранные</button>
+    `;
+
+    groups.forEach(g => {
+      html += `<button class="group-chip ${activeGroup === g ? 'active' : ''}" onclick="selectGroup('${escapeHtml(g)}')">${escapeHtml(g)}</button>`;
+    });
+
+    html += `<button class="group-chip add-group" onclick="openGroupModal()">+ Группа</button>`;
+    bar.innerHTML = html;
+  }
+
+  window.selectGroup = (grp) => {
+    activeGroup = grp;
+    renderGroups();
+    renderContacts();
+  };
+
+  // Отрисовка списка контактов
+  function renderContacts() {
+    const list = document.getElementById('contactList');
+    const filtered = contacts
+      .filter(c => {
+        const q = searchQuery.toLowerCase();
+        const match = c.localName.toLowerCase().includes(q) || c.phone.includes(q);
+        if (!match) return false;
+        if (activeGroup === 'favorites') return c.favorite;
+        if (activeGroup !== 'all') return c.group === activeGroup;
+        return true;
+      })
+      .sort((a, b) => a.localName.localeCompare(b.localName));
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty">В этой категории пока нет контактов</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(c => `
+      <div class="contact-card">
+        <div class="avatar" style="background-color: ${c.color}">
+          ${c.photo ? `<img src="${c.photo}" alt="">` : getInitials(c.localName)}
+        </div>
+        <div class="contact-body" onclick="openEditContact('${c.id}')">
+          <div class="contact-title">${escapeHtml(c.localName)}</div>
+          <div class="contact-phone">${escapeHtml(c.phone)}</div>
+          <div class="contact-meta">
+            <span class="tag-group">${escapeHtml(c.group)}</span>
+            ${c.bio ? `<span class="bio-preview">${escapeHtml(c.bio)}</span>` : ''}
+          </div>
+        </div>
+        <div class="actions">
+          <a href="tel:${c.phone.replace(/[^+\d]/g, '')}" class="icon-btn call" title="Позвонить">📞</a>
+          <button class="icon-btn fav ${c.favorite ? 'active' : ''}" onclick="toggleFav('${c.id}')" title="Избранное">
+            ${c.favorite ? '★' : '☆'}
+          </button>
+          <button class="icon-btn" onclick="openEditContact('${c.id}')" title="Изменить имя/номер">✏️</button>
+          <button class="icon-btn del" onclick="removeContact('${c.id}')" title="Удалить">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // --- ЛОГИКА ЛИЧНОГО ПРОФИЛЯ ---
+  document.getElementById('openMyProfileBtn').addEventListener('click', () => {
+    tempMyPhoto = myProfile.photo || '';
+    tempMyColor = myProfile.color || '#2563eb';
+    document.getElementById('myNameInput').value = myProfile.name;
+    document.getElementById('myPhoneInput').value = myProfile.phone;
+    document.getElementById('myBioInput').value = myProfile.bio || '';
+    updateMyAvatarPreview();
+    document.getElementById('myProfileModal').classList.add('open');
+  });
+
+  function updateMyAvatarPreview() {
+    const preview = document.getElementById('myAvatarPreview');
+    const nameVal = document.getElementById('myNameInput').value || myProfile.name;
+    renderAvatarContent(preview, { photo: tempMyPhoto, color: tempMyColor }, nameVal);
+  }
+
+  document.getElementById('avatarFileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      tempMyPhoto = ev.target.result;
+      updateMyAvatarPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('randomColorBtn').addEventListener('click', () => {
+    tempMyPhoto = '';
+    tempMyColor = palette[Math.floor(Math.random() * palette.length)];
+    updateMyAvatarPreview();
+  });
+
+  document.getElementById('removePhotoBtn').addEventListener('click', () => {
+    tempMyPhoto = '';
+    updateMyAvatarPreview();
+  });
+
+  document.getElementById('myProfileForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    myProfile.name = document.getElementById('myNameInput').value.trim();
+    myProfile.phone = document.getElementById('myPhoneInput').value.trim();
+    myProfile.bio = document.getElementById('myBioInput').value.trim();
+    myProfile.photo = tempMyPhoto;
+    myProfile.color = tempMyColor;
+    closeModals();
+    saveAll();
+  });
+
+  // --- ЛОГИКА КОНТАКТОВ (Как в ТГ / WhatsApp) ---
+  function fillGroupSelect(selectedGroup) {
+    const select = document.getElementById('contactGroupSelect');
+    select.innerHTML = groups.map(g =>
+      `<option value="${escapeHtml(g)}" ${g === selectedGroup ? 'selected' : ''}>${escapeHtml(g)}</option>`
+    ).join('');
+  }
+
+  document.getElementById('addContactBtn').addEventListener('click', () => {
+    document.getElementById('contactModalTitle').textContent = 'Новый контакт';
+    document.getElementById('contactModalHint').textContent = 'Добавьте новый номер в свою телефонную книжку.';
+    document.getElementById('readonlyUserBox').style.display = 'none';
+    document.getElementById('editContactId').value = '';
+    document.getElementById('contactForm').reset();
+    fillGroupSelect(groups[0]);
+    document.getElementById('contactModal').classList.add('open');
+  });
+
+  window.openEditContact = (id) => {
+    const c = contacts.find(item => item.id === id);
+    if (!c) return;
+
+    document.getElementById('contactModalTitle').textContent = 'Изменить контакт';
+    document.getElementById('contactModalHint').textContent = 'Вы можете изменить только имя и номер для себя. Аватар и статус владелец настраивает сам.';
+    
+    // Показываем нередактируемый аватар и статус владельца
+    const roBox = document.getElementById('readonlyUserBox');
+    roBox.style.display = 'flex';
+    renderAvatarContent(document.getElementById('readonlyAvatar'), c, c.originalName || c.localName);
+    document.getElementById('readonlyOriginalName').textContent = `В профиле: ${c.originalName || c.localName}`;
+    document.getElementById('readonlyBio').textContent = c.bio || 'Статус не указан';
+
+    document.getElementById('editContactId').value = c.id;
+    document.getElementById('contactNameInput').value = c.localName;
+    document.getElementById('contactPhoneInput').value = c.phone;
+    fillGroupSelect(c.group);
+    document.getElementById('contactModal').classList.add('open');
+  };
+
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editContactId').value;
+    const localName = document.getElementById('contactNameInput').value.trim();
+    const phone = document.getElementById('contactPhoneInput').value.trim();
+    const group = document.getElementById('contactGroupSelect').value;
+
+    if (id) {
+      // Редактируем ТОЛЬКО локальное имя, номер и группу
+      const idx = contacts.findIndex(c => c.id === id);
+      if (idx !== -1) {
+        contacts[idx].localName = localName;
+        contacts[idx].phone = phone;
+        contacts[idx].group = group;
+      }
+    } else {
+      // Создаём новый контакт
+      contacts.push({
+        id: Date.now().toString(),
+        localName,
+        originalName: localName,
+        phone,
+        bio: 'Пользователь приложения',
+        group,
+        favorite: false,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        photo: ''
+      });
+    }
+
+    closeModals();
+    saveAll();
+  });
+
+  window.toggleFav = (id) => {
+    const c = contacts.find(item => item.id === id);
+    if (c) {
+      c.favorite = !c.favorite;
+      saveAll();
+    }
+  };
+
+  window.removeContact = (id) => {
+    if (confirm('Удалить этот контакт из вашей книжки?')) {
+      contacts = contacts.filter(c => c.id !== id);
+      saveAll();
+    }
+  };
+
+  // --- СОЗДАНИЕ ГРУПП ---
+  window.openGroupModal = () => {
+    document.getElementById('groupForm').reset();
+    document.getElementById('groupModal').classList.add('open');
+  };
+
+  document.getElementById('groupForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('newGroupNameInput').value.trim();
+    if (name && !groups.includes(name)) {
+      groups.push(name);
+      activeGroup = name;
+      closeModals();
+      saveAll();
+    } else {
+      alert('Такая группа уже существует');
+    }
+  });
+
+  // Общие функции
+  window.closeModals = () => {
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  };
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModals();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderContacts();
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Первый запуск
+  renderHeaderProfile();
+  renderGroups();
+  renderContacts();
+</script>
+</body>
+</html>
