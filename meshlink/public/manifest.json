@@ -1,0 +1,15 @@
+{
+  "short_name": "MeshLink",
+  "name": "MeshLink Modern Contacts",
+  "icons": [
+    {
+      "src": "/icons/logo.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "display": "standalone"
+}
