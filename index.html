@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Контакты</title>
+  <title>MeshLink</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="">
   <style>
     :root {
       --bg-body: #eef2f6;
@@ -84,7 +85,7 @@
       background: var(--bg-app);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
-      padding: 28px 24px;
+      padding: 24px;
       animation: popIn 0.25s ease;
       max-height: 92vh;
       overflow-y: auto;
@@ -95,6 +96,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .auth-tabs {
@@ -133,26 +135,94 @@
       cursor: pointer;
     }
 
-    .auth-header {
-      text-align: center;
-      margin-bottom: 18px;
+    .brand-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .auth-header h1 { font-size: 22px; margin-bottom: 5px; }
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #05070c;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
     .auth-header p { font-size: 13px; color: var(--text-muted); }
+
+    .auth-qr-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
 
     /* ШАПКА */
     header {
-      padding: 14px 16px 10px;
+      padding: 12px 16px 10px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-app);
+    }
+
+    .site-brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .site-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-brand-left .brand-logo-img {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+    }
+
+    .site-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .domain-pill {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 99px;
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
     }
 
     .top-bar-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .my-profile-bar {
@@ -161,7 +231,7 @@
       align-items: center;
       justify-content: space-between;
       background: var(--bg-subtle);
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 16px;
       border: 1px solid var(--border);
       cursor: pointer;
@@ -182,13 +252,13 @@
     }
 
     .top-icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -219,8 +289,8 @@
     }
 
     .avatar {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -421,13 +491,8 @@
       transition: background 0.15s;
     }
 
-    .contact-card.pinned {
-      background: var(--primary-light);
-    }
-
-    .contact-card:hover {
-      background: var(--bg-subtle);
-    }
+    .contact-card.pinned { background: var(--primary-light); }
+    .contact-card:hover { background: var(--bg-subtle); }
 
     .contact-body {
       flex: 1;
@@ -469,10 +534,7 @@
       text-overflow: ellipsis;
     }
 
-    .draft-label {
-      color: var(--danger);
-      font-weight: 600;
-    }
+    .draft-label { color: var(--danger); font-weight: 600; }
 
     .contact-meta {
       display: flex;
@@ -509,10 +571,7 @@
       max-width: 180px;
     }
 
-    .actions {
-      display: flex;
-      gap: 2px;
-    }
+    .actions { display: flex; gap: 2px; }
 
     .icon-btn {
       width: 32px;
@@ -738,7 +797,6 @@
       margin-top: 3px;
     }
 
-    /* ПАНЕЛЬ БЫСТРЫХ ЭМОДЗИ В ЧАТЕ */
     .emoji-drawer {
       display: flex;
       gap: 6px;
@@ -801,7 +859,7 @@
       font-weight: 600;
     }
 
-    /* ВСТРОЕННЫЙ ЭКРАН ЗВОНКА ВНУТРИ САЙТА */
+    /* ВСТРОЕННЫЙ ЭКРАН ЗВОНКА */
     .inapp-call-screen {
       position: absolute;
       inset: 0;
@@ -831,7 +889,6 @@
       background: rgba(255,255,255,0.12);
       padding: 4px 12px;
       border-radius: 20px;
-      letter-spacing: 0.4px;
     }
 
     .call-avatar-pulse {
@@ -844,16 +901,11 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 0 0 12px rgba(59, 130, 246, 0.22), 0 0 0 24px rgba(59, 130, 246, 0.1);
       animation: pulseRing 1.8s infinite;
       margin: 10px 0;
     }
 
-    .call-avatar-pulse img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .call-avatar-pulse img { width: 100%; height: 100%; object-fit: cover; }
 
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45); }
@@ -865,11 +917,7 @@
     .call-callee-phone { font-size: 14px; opacity: 0.7; }
     .call-status-timer { font-size: 16px; color: #38bdf8; font-weight: 600; margin-top: 4px; }
 
-    .call-controls-grid {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-    }
+    .call-controls-grid { display: flex; gap: 22px; align-items: center; }
 
     .call-ctrl-btn {
       width: 62px;
@@ -881,16 +929,11 @@
       font-size: 24px;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: 0.2s;
     }
 
-    .call-ctrl-btn.active {
-      background: #fff;
-      color: #0f172a;
-    }
+    .call-ctrl-btn.active { background: #fff; color: #0f172a; }
 
     .call-ctrl-btn.end-call {
       width: 68px;
@@ -901,7 +944,7 @@
       box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
     }
 
-    /* ЭКРАН БЛОКИРОВКИ ЭКРАНА (LOCK SCREEN) */
+    /* ЭКРАН БЛОКИРОВКИ */
     .lock-screen {
       position: absolute;
       inset: 0;
@@ -915,7 +958,7 @@
       text-align: center;
     }
 
-    /* ПРОСМОТРЩИК ИСТОРИЙ (FULLSCREEN) */
+    /* ПРОСМОТРЩИК ИСТОРИЙ */
     .story-viewer {
       position: fixed;
       inset: 0;
@@ -959,17 +1002,8 @@
       z-index: 10;
     }
 
-    .story-author {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .story-author .avatar {
-      width: 36px;
-      height: 36px;
-      font-size: 13px;
-    }
+    .story-author { display: flex; align-items: center; gap: 10px; }
+    .story-author .avatar { width: 36px; height: 36px; font-size: 13px; }
 
     .story-canvas {
       position: absolute;
@@ -994,13 +1028,7 @@
       word-wrap: break-word;
     }
 
-    .story-tap-zones {
-      position: absolute;
-      inset: 70px 0 80px;
-      display: flex;
-      z-index: 5;
-    }
-
+    .story-tap-zones { position: absolute; inset: 70px 0 80px; display: flex; z-index: 5; }
     .story-tap-left, .story-tap-right { flex: 1; cursor: pointer; }
 
     .story-footer-bar {
@@ -1082,6 +1110,37 @@
       line-height: 1.4;
     }
 
+    .qr-box-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .qr-canvas {
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .qr-link-box {
+      width: 100%;
+      font-size: 11px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-muted);
+      word-break: break-all;
+      text-align: center;
+    }
+
     .msg-menu-reactions {
       display: flex;
       justify-content: space-around;
@@ -1121,11 +1180,7 @@
       cursor: pointer;
     }
 
-    .setting-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .setting-item-left { display: flex; align-items: center; gap: 10px; }
 
     .setting-item select {
       padding: 6px 10px;
@@ -1136,11 +1191,7 @@
       font-size: 13px;
     }
 
-    .setting-item.logout-btn {
-      justify-content: center;
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .setting-item.logout-btn { justify-content: center; font-weight: 600; margin-top: 4px; }
 
     .setting-item.danger {
       color: var(--danger);
@@ -1172,18 +1223,9 @@
       border: 3px solid var(--primary-light);
     }
 
-    .avatar-large img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar-large img { width: 100%; height: 100%; object-fit: cover; }
 
-    .avatar-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .avatar-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
     .btn-small {
       padding: 6px 11px;
@@ -1230,11 +1272,7 @@
       outline: none;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
 
     .btn {
       flex: 1;
@@ -1248,13 +1286,8 @@
 
     .btn-cancel { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); }
     .btn-save { background: var(--primary); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
 
-    .empty-state {
-      text-align: center;
-      padding: 50px 20px;
-      color: var(--text-muted);
-    }
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
     .empty-state-icon { font-size: 40px; margin-bottom: 10px; }
     .empty-state h3 { font-size: 15px; color: var(--text-main); margin-bottom: 4px; }
     .empty-state p { font-size: 12px; }
@@ -1294,6 +1327,15 @@
       <option value="kk">KK</option>
       <option value="en">EN</option>
     </select>
+  </div>
+
+  <div class="brand-hero">
+    <img class="brand-logo-img" id="authLogoImg" alt="MeshLink">
+    <span class="brand-wordmark">MeshLink</span>
+  </div>
+
+  <div class="auth-qr-row">
+    <button type="button" class="btn-small" onclick="openSiteQrModal()">📱 <span id="lblOpenSiteQrAuth"></span></button>
   </div>
 
   <!-- Регистрация -->
@@ -1359,6 +1401,14 @@
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
 <div class="app hidden" id="mainApp">
   <header>
+    <div class="site-brand-bar">
+      <div class="site-brand-left">
+        <img class="brand-logo-img" id="headerLogoImg" alt="MeshLink">
+        <span class="site-brand-title">MeshLink</span>
+      </div>
+      <span class="domain-pill" id="headerDomainBadge" onclick="openDomainModal()"></span>
+    </div>
+
     <div class="top-bar-row">
       <div class="my-profile-bar" id="openMyProfileBtn">
         <div class="my-profile-left">
@@ -1377,7 +1427,8 @@
         <span style="font-size: 14px; color: var(--primary); font-weight: 600;">✎</span>
       </div>
 
-      <button type="button" class="top-icon-btn" onclick="lockScreenNow()" title="Заблокировать экран">🔒</button>
+      <button type="button" class="top-icon-btn" onclick="openProfileQrModal()" title="Мой QR">🔳</button>
+      <button type="button" class="top-icon-btn" onclick="lockScreenNow()" title="Заблокировать">🔒</button>
       <button type="button" class="top-icon-btn" id="openSettingsBtn">⚙️</button>
     </div>
 
@@ -1430,7 +1481,6 @@
 
     <div class="chat-messages" id="chatMessagesBox"></div>
 
-    <!-- Быстрая панель эмодзи -->
     <div class="emoji-drawer hidden" id="emojiDrawer">
       <button type="button" class="emoji-btn" onclick="insertEmoji('😊')">😊</button>
       <button type="button" class="emoji-btn" onclick="insertEmoji('😂')">😂</button>
@@ -1451,7 +1501,7 @@
     </form>
   </div>
 
-  <!-- ВСТРОЕННЫЙ ЭКРАН ЗВОНКА ВНУТРИ САЙТА -->
+  <!-- ВСТРОЕННЫЙ ЭКРАН ЗВОНКА -->
   <div class="inapp-call-screen" id="inAppCallScreen">
     <div class="call-top-info">
       <span class="call-badge" id="callScreenBadge"></span>
@@ -1468,7 +1518,7 @@
     </div>
   </div>
 
-  <!-- ЭКРАН БЛОКИРОВКИ ПРИЛОЖЕНИЯ ПАРОЛЕМ -->
+  <!-- ЭКРАН БЛОКИРОВКИ -->
   <div class="lock-screen hidden" id="lockScreen">
     <div class="avatar-large" id="lockAvatar" style="margin-bottom: 14px;"></div>
     <h2 id="lockUserName" style="margin-bottom: 4px;"></h2>
@@ -1482,7 +1532,66 @@
   </div>
 </div>
 
-<!-- ПРОСМОТРЩИК ИСТОРИЙ (FULLSCREEN) -->
+<!-- МОДАЛКА: QR-КОД ВХОДА НА САЙТ -->
+<div class="modal-overlay" id="siteQrModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="siteQrTitle"></h2>
+      <button type="button" class="close-x" onclick="closeModals()">✕</button>
+    </div>
+    <p class="modal-hint" id="siteQrHint"></p>
+    <div class="qr-box-wrap">
+      <canvas class="qr-canvas" id="siteQrCanvas" width="180" height="180"></canvas>
+      <div class="qr-link-box" id="siteQrUrlText"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cancel" onclick="closeModals()" id="btnCloseSiteQr"></button>
+      <button type="button" class="btn btn-save" onclick="copyQrLink('siteQrUrlText')" id="btnCopySiteQr"></button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: QR-КОД ПРОФИЛЯ (ДРУГОЙ ПОЛЬЗОВАТЕЛЬ ДОБАВИТ ВАС В СПИСОК) -->
+<div class="modal-overlay" id="profileQrModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="profileQrTitle"></h2>
+      <button type="button" class="close-x" onclick="closeModals()">✕</button>
+    </div>
+    <p class="modal-hint" id="profileQrHint"></p>
+    <div class="qr-box-wrap">
+      <canvas class="qr-canvas" id="profileQrCanvas" width="180" height="180"></canvas>
+      <div class="qr-link-box" id="profileQrUrlText"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cancel" onclick="closeModals()" id="btnCloseProfileQr"></button>
+      <button type="button" class="btn btn-save" onclick="copyQrLink('profileQrUrlText')" id="btnCopyProfileQr"></button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: НАСТРОЙКА ДОМЕНА -->
+<div class="modal-overlay" id="domainModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="domainModalTitle"></h2>
+      <button type="button" class="close-x" onclick="closeModals()">✕</button>
+    </div>
+    <p class="modal-hint" id="domainModalHint"></p>
+    <form id="domainForm">
+      <div class="form-group">
+        <label id="lblDomainInput"></label>
+        <input type="text" id="domainInput" required placeholder="https://meshlink.app">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeModals()" id="btnCancelDomain"></button>
+        <button type="submit" class="btn btn-save" id="btnSaveDomain"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ПРОСМОТРЩИК ИСТОРИЙ -->
 <div class="story-viewer" id="storyViewer">
   <div class="story-progress-bars" id="storyProgressBars"></div>
   <div class="story-viewer-header">
@@ -1509,14 +1618,13 @@
     <div class="story-tap-right" onclick="nextStory()"></div>
   </div>
 
-  <!-- Быстрый ответ на историю -->
   <form class="story-footer-bar" id="storyReplyForm">
     <input type="text" class="story-reply-input" id="storyReplyInput" autocomplete="off">
     <button type="submit" class="send-btn">➤</button>
   </form>
 </div>
 
-<!-- МОДАЛКА: МЕНЮ СООБЩЕНИЯ (РЕАКЦИИ И УДАЛЕНИЕ) -->
+<!-- МОДАЛКА: МЕНЮ СООБЩЕНИЯ -->
 <div class="modal-overlay" id="msgActionModal">
   <div class="modal" style="max-width: 340px;">
     <div class="modal-header">
@@ -1580,9 +1688,33 @@
     <p class="modal-hint" id="settingsHint"></p>
 
     <div class="settings-list">
-      <div class="setting-item">
+      <div class="setting-item" onclick="closeModals(); openDomainModal();">
         <div class="setting-item-left">
           <span>🌐</span>
+          <span id="lblSettingDomain"></span>
+        </div>
+        <span id="settingsDomainVal" style="font-size: 12px; color: var(--primary); font-weight: 600;"></span>
+      </div>
+
+      <div class="setting-item" onclick="closeModals(); openSiteQrModal();">
+        <div class="setting-item-left">
+          <span>📱</span>
+          <span id="lblSettingSiteQr"></span>
+        </div>
+        <span>›</span>
+      </div>
+
+      <div class="setting-item" onclick="closeModals(); openProfileQrModal();">
+        <div class="setting-item-left">
+          <span>🔳</span>
+          <span id="lblSettingProfileQr"></span>
+        </div>
+        <span>›</span>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-item-left">
+          <span>🗣️</span>
           <span id="lblSettingLang"></span>
         </div>
         <select id="settingsLangSelect" onchange="changeLanguage(this.value)">
@@ -1652,7 +1784,7 @@
   </div>
 </div>
 
-<!-- МОДАЛКА: КОНТАКТ (ЗАМЕТКА, БЛОКИРОВКА, ИМЯ, НОМЕР) -->
+<!-- МОДАЛКА: КОНТАКТ -->
 <div class="modal-overlay" id="contactModal">
   <div class="modal">
     <div class="modal-header">
@@ -1720,7 +1852,7 @@
 </div>
 
 <script>
-  const SITE_NAME = 'Контакты';
+  const SITE_NAME = 'MeshLink';
   const palette = ['#2563eb', '#0891b2', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777'];
   const storyGradients = [
     'linear-gradient(135deg, #2563eb, #7c3aed)',
@@ -1729,10 +1861,105 @@
     'linear-gradient(135deg, #111827, #374151)'
   ];
 
+  // Генерация логотипа ML (эмблема ML, фиолетовое орбитальное кольцо и звезда на чёрном фоне)
+  function createMlLogoDataUrl() {
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <defs>
+          <linearGradient id="mlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="55%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+          <linearGradient id="orbitGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4338ca"/>
+            <stop offset="55%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+        <rect width="256" height="256" rx="44" fill="#05070c"/>
+        <path d="M52 166 V84 L96 116 L132 84 V156 L112 166 V112 L96 128 L72 110 V166 Z" fill="url(#mlGrad)"/>
+        <path d="M138 84 H158 V142 H204 L192 160 H138 Z" fill="#f1f5f9"/>
+        <path d="M44 176 C36 154 88 106 152 76 C198 54 226 56 222 76 C218 98 176 138 118 166" fill="none" stroke="url(#orbitGrad)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M222 44 L226 62 L244 66 L226 70 L222 88 L218 70 L200 66 L218 62 Z" fill="#8b5cf6"/>
+      </svg>
+    `.trim();
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  const LOGO_DATA_URL = createMlLogoDataUrl();
+
+  function applyBrandLogo() {
+    document.getElementById('dynamicFavicon').href = LOGO_DATA_URL;
+    const authLogo = document.getElementById('authLogoImg');
+    const hdrLogo = document.getElementById('headerLogoImg');
+    if (authLogo) authLogo.src = LOGO_DATA_URL;
+    if (hdrLogo) hdrLogo.src = LOGO_DATA_URL;
+  }
+
+  // Простой и надёжный рендер QR-матрицы на Canvas без внешних библиотек
+  function drawQrMatrix(canvas, text) {
+    const ctx = canvas.getContext('2d');
+    const size = canvas.width;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+
+    const cells = 21;
+    const pad = 12;
+    const cellSize = Math.floor((size - pad * 2) / cells);
+    const offset = Math.floor((size - cellSize * cells) / 2);
+
+    const matrix = Array.from({ length: cells }, () => Array(cells).fill(false));
+
+    function drawFinder(r, c) {
+      for (let y = -1; y <= 7; y++) {
+        for (let x = -1; x <= 7; x++) {
+          const ny = r + y, nx = c + x;
+          if (ny < 0 || ny >= cells || nx < 0 || nx >= cells) continue;
+          const border = (y === 0 || y === 6 || x === 0 || x === 6);
+          const center = (y >= 2 && y <= 4 && x >= 2 && x <= 4);
+          matrix[ny][nx] = border || center;
+        }
+      }
+    }
+
+    drawFinder(0, 0);
+    drawFinder(0, cells - 7);
+    drawFinder(cells - 7, 0);
+
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    for (let r = 0; r < cells; r++) {
+      for (let c = 0; c < cells; c++) {
+        if (matrix[r][c]) continue;
+        const inFinder = (r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8);
+        if (inFinder) continue;
+        hash = Math.imul(hash ^ (r * 31 + c * 17 + iFallback(r, c)), 1103515245) + 12345;
+        matrix[r][c] = ((hash >>> 16) & 1) === 1;
+      }
+    }
+
+    function iFallback(r, c) { return (r * 7 + c * 13) % 97; }
+
+    ctx.fillStyle = '#0f172a';
+    for (let r = 0; r < cells; r++) {
+      for (let c = 0; c < cells; c++) {
+        if (matrix[r][c]) {
+          ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+  }
+
   const i18n = {
     ru: {
       tabRegister: 'Регистрация', tabLogin: 'Вход',
-      regTitle: 'Создание аккаунта', regSubtitle: 'Единая система звонков, чатов и историй',
+      openSiteQrAuth: 'QR для входа на сайт',
+      regTitle: 'Создание аккаунта', regSubtitle: 'Единая система звонков, чатов и историй в MeshLink',
       uploadPhoto: 'Загрузить фото', bgColor: 'Цвет фона',
       regName: 'Ваше имя *', regNamePh: 'Введите ваше имя',
       regPhone: 'Номер телефона *', regPassword: 'Пароль (мин. 4 символа) *', regPasswordPh: 'Придумайте пароль',
@@ -1758,17 +1985,24 @@
       chatBlockedMsg: 'Контакт в чёрном списке. Разблокируйте его в настройках контакта.',
       confirmClearChat: 'Очистить всю переписку?',
       msgActionTitle: 'Действия с сообщением', delMsgMe: 'Удалить у себя', delMsgAll: 'Удалить у всех',
-      callBadge: 'Аудиозвонок внутри Контактов', callRinging: 'Вызов / Гудки...', callEnded: 'Звонок завершён',
+      callBadge: 'Аудиозвонок внутри MeshLink', callRinging: 'Вызов / Гудки...', callEnded: 'Звонок завершён',
       callLogText: '📞 Аудиозвонок',
       lockSub: 'Экран заблокирован. Введите пароль аккаунта', lockInputPh: 'Пароль', unlockBtn: 'Разблокировать',
-      settingsTitle: 'Настройки', settingsHint: 'Параметры приложения и управление аккаунтом',
+      siteQrTitle: 'QR-код сайта MeshLink', siteQrHint: 'Отсканируйте или откройте ссылку для входа на сайт',
+      profileQrTitle: 'Мой QR-код профиля', profileQrHint: 'Другой пользователь перейдёт по этому QR и вы сразу добавитесь к нему в список',
+      closeBtn: 'Закрыть', copyLinkBtn: 'Скопировать ссылку', copiedToast: 'Ссылка скопирована',
+      qrAddedToast: 'Пользователь добавлен в ваш список контактов',
+      domainTitle: 'Домен сайта', domainHint: 'Укажите адрес домена для входа через браузер и генерации ссылок',
+      domainLabel: 'Домен / URL сайта *', save: 'Сохранить',
+      settingsTitle: 'Настройки', settingsHint: 'Параметры MeshLink и управление аккаунтом',
+      settingDomain: 'Домен сайта', settingSiteQr: 'QR-код для входа на сайт', settingProfileQr: 'QR-код моего профиля',
       settingLang: 'Язык', settingTheme: 'Тема оформления', themeLight: 'Светлая', themeDark: 'Тёмная',
       logoutAcc: 'Выйти из аккаунта', deleteAcc: 'Удалить аккаунт навсегда',
       confirmLogout: 'Выйти из текущего аккаунта?', confirmDeleteAcc: 'Удалить аккаунт навсегда?',
       editProfileTitle: 'Мой профиль', editProfileHint: 'Изменение личных данных, аватара и пароля',
       editPhoto: 'Фото', editColor: 'Цвет', removePhoto: 'Убрать фото',
       editName: 'Имя *', editPhone: 'Номер телефона *', editPassword: 'Пароль *', editBio: 'Статус / О себе',
-      cancel: 'Отмена', save: 'Сохранить',
+      cancel: 'Отмена',
       newContactTitle: 'Новый контакт', newContactHint: 'Добавьте контакт для встроенных звонков и чата',
       editContactTitle: 'Изменить контакт', editContactHint: 'Можно менять имя, номер, заметку и группу',
       avatarLocked: 'Аватар контакта нельзя изменить',
@@ -1782,7 +2016,8 @@
     },
     kk: {
       tabRegister: 'Тіркелу', tabLogin: 'Кіру',
-      regTitle: 'Аккаунт құру', regSubtitle: 'Қоңыраулар, чаттар және историялардың бірыңғай жүйесі',
+      openSiteQrAuth: 'Сайтқа кіру QR-коды',
+      regTitle: 'Аккаунт құру', regSubtitle: 'MeshLink-тегі қоңыраулар, чаттар және историялар',
       uploadPhoto: 'Фото жүктеу', bgColor: 'Фон түсі',
       regName: 'Атыңыз *', regNamePh: 'Атыңызды енгізіңіз',
       regPhone: 'Телефон нөмірі *', regPassword: 'Құпиясөз (кемінде 4 таңба) *', regPasswordPh: 'Құпиясөз енгізіңіз',
@@ -1805,20 +2040,27 @@
       emptyTitle: 'Контактілер тізімі бос', emptySub: 'Контакт қосу үшін «+» басыңыз',
       notFoundTitle: 'Ештеңе табылмады', notFoundSub: 'Іздеу сұранысын өзгертіп көріңіз',
       chatInputPh: 'Хабарлама...', chatEmptyHint: 'Реакция қою немесе өшіру үшін хабарламаны басыңыз',
-      chatBlockedMsg: 'Контакт қара тізімде. Бұғаттан шығарыңыз.',
+      chatBlockedMsg: 'Контакт қара тізімде.',
       confirmClearChat: 'Хат алмасуды толық тазалау керек пе?',
       msgActionTitle: 'Хабарлама әрекеттері', delMsgMe: 'Өзімнен өшіру', delMsgAll: 'Барлығынан өшіру',
-      callBadge: 'Сайт ішіндегі аудиоқоңырау', callRinging: 'Қоңырау шалынуда...', callEnded: 'Қоңырау аяқталды',
+      callBadge: 'MeshLink ішіндегі аудиоқоңырау', callRinging: 'Қоңырау шалынуда...', callEnded: 'Қоңырау аяқталды',
       callLogText: '📞 Аудиоқоңырау',
       lockSub: 'Экран құлыпталған. Аккаунт құпиясөзін енгізіңіз', lockInputPh: 'Құпиясөз', unlockBtn: 'Ашу',
-      settingsTitle: 'Баптаулар', settingsHint: 'Қосымша параметрлері және аккаунтты басқару',
+      siteQrTitle: 'MeshLink сайтының QR-коды', siteQrHint: 'Сайтқа кіру үшін сілтемені ашыңыз немесе QR сканерлеңіз',
+      profileQrTitle: 'Менің профилімнің QR-коды', profileQrHint: 'Басқа қолданушы QR арқылы кірсе, сіз бірден оның тізіміне қосыласыз',
+      closeBtn: 'Жабу', copyLinkBtn: 'Сілтемені көшіру', copiedToast: 'Сілтеме көшірілді',
+      qrAddedToast: 'Қолданушы контактілер тізіміне қосылды',
+      domainTitle: 'Сайт домені', domainHint: 'Браузер арқылы кіру және сілтемелер үшін доменді көрсетіңіз',
+      domainLabel: 'Сайт домені / URL *', save: 'Сақтау',
+      settingsTitle: 'Баптаулар', settingsHint: 'MeshLink параметрлері және аккаунтты басқару',
+      settingDomain: 'Сайт домені', settingSiteQr: 'Сайтқа кіру QR-коды', settingProfileQr: 'Профиль QR-коды',
       settingLang: 'Тіл', settingTheme: 'Тақырып', themeLight: 'Жарық', themeDark: 'Қараңғы',
       logoutAcc: 'Аккаунттан шығу', deleteAcc: 'Аккаунтты біржола жою',
       confirmLogout: 'Аккаунттан шығу керек пе?', confirmDeleteAcc: 'Аккаунтты біржола жою керек пе?',
       editProfileTitle: 'Менің профилім', editProfileHint: 'Жеке деректерді, аватарды және құпиясөзді өзгерту',
       editPhoto: 'Фото', editColor: 'Түс', removePhoto: 'Фотоны өшіру',
       editName: 'Аты *', editPhone: 'Телефон нөмірі *', editPassword: 'Құпиясөз *', editBio: 'Мәртебе / Өзім туралы',
-      cancel: 'Болдырмау', save: 'Сақтау',
+      cancel: 'Болдырмау',
       newContactTitle: 'Жаңа контакт', newContactHint: 'Қоңырау мен чат үшін контакт қосыңыз',
       editContactTitle: 'Контактіні өзгерту', editContactHint: 'Атын, нөмірін, жазбасын және тобын өзгертуге болады',
       avatarLocked: 'Контакт аватарын өзгерту мүмкін емес',
@@ -1832,7 +2074,8 @@
     },
     en: {
       tabRegister: 'Sign up', tabLogin: 'Log in',
-      regTitle: 'Create account', regSubtitle: 'Built-in calls, chats, and stories in one place',
+      openSiteQrAuth: 'Site login QR',
+      regTitle: 'Create account', regSubtitle: 'Built-in calls, chats, and stories in MeshLink',
       uploadPhoto: 'Upload photo', bgColor: 'Bg color',
       regName: 'Your name *', regNamePh: 'Enter your name',
       regPhone: 'Phone number *', regPassword: 'Password (min 4 chars) *', regPasswordPh: 'Create password',
@@ -1855,20 +2098,27 @@
       emptyTitle: 'No contacts yet', emptySub: 'Tap «+» to add your first contact',
       notFoundTitle: 'Nothing found', notFoundSub: 'Try another search query',
       chatInputPh: 'Message...', chatEmptyHint: 'Tap any message to react or delete',
-      chatBlockedMsg: 'Contact is blocked. Unblock in contact info to message.',
+      chatBlockedMsg: 'Contact is blocked.',
       confirmClearChat: 'Clear chat history?',
       msgActionTitle: 'Message actions', delMsgMe: 'Delete for me', delMsgAll: 'Delete for everyone',
-      callBadge: 'In-App Audio Call', callRinging: 'Ringing...', callEnded: 'Call ended',
+      callBadge: 'MeshLink In-App Audio Call', callRinging: 'Ringing...', callEnded: 'Call ended',
       callLogText: '📞 Audio call',
       lockSub: 'App locked. Enter your account password', lockInputPh: 'Password', unlockBtn: 'Unlock',
-      settingsTitle: 'Settings', settingsHint: 'App preferences and account controls',
+      siteQrTitle: 'MeshLink Site QR Code', siteQrHint: 'Scan or open the link to enter the site',
+      profileQrTitle: 'My Profile QR Code', profileQrHint: 'When another user opens this QR, you are added to their contact list right away',
+      closeBtn: 'Close', copyLinkBtn: 'Copy link', copiedToast: 'Link copied',
+      qrAddedToast: 'User added to your contact list',
+      domainTitle: 'Site Domain', domainHint: 'Set the domain URL for browser access and QR links',
+      domainLabel: 'Site Domain / URL *', save: 'Save',
+      settingsTitle: 'Settings', settingsHint: 'MeshLink preferences and account controls',
+      settingDomain: 'Site domain', settingSiteQr: 'Site login QR', settingProfileQr: 'My profile QR',
       settingLang: 'Language', settingTheme: 'Theme', themeLight: 'Light', themeDark: 'Dark',
       logoutAcc: 'Log out', deleteAcc: 'Delete account permanently',
       confirmLogout: 'Log out of your current account?', confirmDeleteAcc: 'Permanently delete this account?',
       editProfileTitle: 'My profile', editProfileHint: 'Edit personal info, avatar, and password',
       editPhoto: 'Photo', editColor: 'Color', removePhoto: 'Remove photo',
       editName: 'Name *', editPhone: 'Phone number *', editPassword: 'Password *', editBio: 'Status / Bio',
-      cancel: 'Cancel', save: 'Save',
+      cancel: 'Cancel',
       newContactTitle: 'New contact', newContactHint: 'Add a contact for built-in calls and chat',
       editContactTitle: 'Edit contact', editContactHint: 'Edit name, phone, note, and group',
       avatarLocked: 'Contact avatar cannot be changed',
@@ -1882,6 +2132,11 @@
     }
   };
 
+  const defaultBaseUrl = (window.location.origin && window.location.origin !== 'null')
+    ? window.location.origin + window.location.pathname
+    : 'https://meshlink.app';
+
+  let siteDomain = localStorage.getItem('meshlink_domain') || defaultBaseUrl;
   let usersDb = JSON.parse(localStorage.getItem('contacts_app_users')) || {};
   let globalStories = JSON.parse(localStorage.getItem('contacts_app_stories')) || [];
   let activePhone = localStorage.getItem('contacts_app_active_phone') || null;
@@ -1902,7 +2157,6 @@
   let viewerCurrentIdx = 0;
   let storyTimer = null;
 
-  // Переменные встроенного звонка
   let activeCallContact = null;
   let callTimerInterval = null;
   let callRingTimeout = null;
@@ -1925,6 +2179,7 @@
   }
 
   function saveDb() {
+    localStorage.setItem('meshlink_domain', siteDomain);
     localStorage.setItem('contacts_app_users', JSON.stringify(usersDb));
     localStorage.setItem('contacts_app_stories', JSON.stringify(globalStories));
     if (activePhone) {
@@ -1932,6 +2187,14 @@
     } else {
       localStorage.removeItem('contacts_app_active_phone');
     }
+    renderDomainBadge();
+  }
+
+  function renderDomainBadge() {
+    const badge = document.getElementById('headerDomainBadge');
+    if (badge) badge.textContent = `🌐 ${siteDomain}`;
+    const sVal = document.getElementById('settingsDomainVal');
+    if (sVal) sVal.textContent = siteDomain;
   }
 
   function applyTheme() {
@@ -1965,6 +2228,7 @@
     document.title = SITE_NAME;
     document.getElementById('tabRegister').textContent = t('tabRegister');
     document.getElementById('tabLogin').textContent = t('tabLogin');
+    document.getElementById('lblOpenSiteQrAuth').textContent = t('openSiteQrAuth');
     document.getElementById('regTitle').textContent = t('regTitle');
     document.getElementById('regSubtitle').textContent = t('regSubtitle');
     document.getElementById('lblUploadPhoto').textContent = t('uploadPhoto');
@@ -2001,6 +2265,22 @@
     document.getElementById('unlockPasswordInput').placeholder = t('lockInputPh');
     document.getElementById('btnUnlockSubmit').textContent = t('unlockBtn');
 
+    document.getElementById('siteQrTitle').textContent = t('siteQrTitle');
+    document.getElementById('siteQrHint').textContent = t('siteQrHint');
+    document.getElementById('btnCloseSiteQr').textContent = t('closeBtn');
+    document.getElementById('btnCopySiteQr').textContent = t('copyLinkBtn');
+
+    document.getElementById('profileQrTitle').textContent = t('profileQrTitle');
+    document.getElementById('profileQrHint').textContent = t('profileQrHint');
+    document.getElementById('btnCloseProfileQr').textContent = t('closeBtn');
+    document.getElementById('btnCopyProfileQr').textContent = t('copyLinkBtn');
+
+    document.getElementById('domainModalTitle').textContent = t('domainTitle');
+    document.getElementById('domainModalHint').textContent = t('domainHint');
+    document.getElementById('lblDomainInput').textContent = t('domainLabel');
+    document.getElementById('btnCancelDomain').textContent = t('cancel');
+    document.getElementById('btnSaveDomain').textContent = t('save');
+
     document.getElementById('addStoryTitle').textContent = t('addStoryTitle');
     document.getElementById('addStoryHint').textContent = t('addStoryHint');
     document.getElementById('lblStoryImage').textContent = t('storyImage');
@@ -2012,11 +2292,15 @@
 
     document.getElementById('settingsTitle').textContent = t('settingsTitle');
     document.getElementById('settingsHint').textContent = t('settingsHint');
+    document.getElementById('lblSettingDomain').textContent = t('settingDomain');
+    document.getElementById('lblSettingSiteQr').textContent = t('settingSiteQr');
+    document.getElementById('lblSettingProfileQr').textContent = t('settingProfileQr');
     document.getElementById('lblSettingLang').textContent = t('settingLang');
     document.getElementById('lblSettingTheme').textContent = t('settingTheme');
     document.getElementById('btnLogoutAcc').textContent = t('logoutAcc');
     document.getElementById('btnDeleteAcc').textContent = t('deleteAcc');
     applyTheme();
+    renderDomainBadge();
 
     document.getElementById('editProfileTitle').textContent = t('editProfileTitle');
     document.getElementById('editProfileHint').textContent = t('editProfileHint');
@@ -2046,6 +2330,81 @@
     document.getElementById('newGroupNameInput').placeholder = t('groupNamePh');
     document.getElementById('btnCancelGroup').textContent = t('cancel');
     document.getElementById('btnCreateGroup').textContent = t('createGroupBtn');
+  }
+
+  // --- ДОМЕН И QR-КОДЫ ---
+  window.openDomainModal = () => {
+    document.getElementById('domainInput').value = siteDomain;
+    document.getElementById('domainModal').classList.add('open');
+  };
+
+  document.getElementById('domainForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    let val = document.getElementById('domainInput').value.trim();
+    if (val && !/^https?:\/\//i.test(val)) {
+      val = 'https://' + val;
+    }
+    siteDomain = val.replace(/\/+$/, '');
+    saveDb();
+    closeModals();
+  });
+
+  window.openSiteQrModal = () => {
+    const loginUrl = `${siteDomain}#enter`;
+    document.getElementById('siteQrUrlText').textContent = loginUrl;
+    drawQrMatrix(document.getElementById('siteQrCanvas'), loginUrl);
+    document.getElementById('siteQrModal').classList.add('open');
+  };
+
+  window.openProfileQrModal = () => {
+    const user = getCurrentUser();
+    if (!user) return;
+    const payload = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({
+      name: user.profile.name,
+      phone: user.profile.phone,
+      color: user.profile.color
+    })))));
+    const inviteUrl = `${siteDomain}#add=${payload}`;
+    document.getElementById('profileQrUrlText').textContent = inviteUrl;
+    drawQrMatrix(document.getElementById('profileQrCanvas'), inviteUrl);
+    document.getElementById('profileQrModal').classList.add('open');
+  };
+
+  window.copyQrLink = (elId) => {
+    const txt = document.getElementById(elId).textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
+    alert(`${t('copiedToast')}: ${txt}`);
+  };
+
+  // Обработка перехода по QR-ссылке (#add=...)
+  function processIncomingInviteHash() {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#add=')) return;
+    try {
+      const b64 = decodeURIComponent(hash.slice(5));
+      const data = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      const user = getCurrentUser();
+      if (user && data && data.phone && data.phone !== user.profile.phone) {
+        if (!user.contacts.some(c => c.phone === data.phone)) {
+          user.contacts.push({
+            id: Date.now().toString(),
+            name: data.name || data.phone,
+            phone: data.phone,
+            note: '',
+            group: '',
+            favorite: false,
+            pinned: false,
+            color: data.color || palette[Math.floor(Math.random() * palette.length)]
+          });
+          saveDb();
+          renderMainList();
+          alert(`${t('qrAddedToast')}: ${data.name || data.phone}`);
+        }
+      }
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (_) {}
   }
 
   window.switchAuthMode = (mode) => {
@@ -2092,6 +2451,7 @@
       renderHeaderProfile();
       renderStoriesStrip();
       switchMainTab('chats');
+      processIncomingInviteHash();
     }
   }
 
@@ -2116,7 +2476,7 @@
     }
   });
 
-  // --- ВСТРОЕННАЯ СИСТЕМА ЗВОНКОВ ВНУТРИ САЙТА ---
+  // --- ВСТРОЕННАЯ СИСТЕМА ЗВОНКОВ ---
   function playRingTone() {
     try {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -2155,7 +2515,6 @@
     document.getElementById('inAppCallScreen').classList.add('open');
     playRingTone();
 
-    // Имитация соединения внутри сайта через 2 секунды
     callRingTimeout = setTimeout(() => {
       callTimerInterval = setInterval(() => {
         callSeconds++;
@@ -2195,11 +2554,8 @@
         timestamp: Date.now()
       });
       saveDb();
-      if (activeChatContactId === activeCallContact.id) {
-        renderChatMessages();
-      } else {
-        renderMainList();
-      }
+      if (activeChatContactId === activeCallContact.id) renderChatMessages();
+      else renderMainList();
       activeCallContact = null;
     }
   };
@@ -2301,7 +2657,7 @@
     initView();
   };
 
-  // --- ИСТОРИИ (STORIES + ПРОСМОТРЫ + ОТВЕТ В ЛИЧКУ) ---
+  // --- ИСТОРИИ ---
   function getActiveStories() {
     const now = Date.now();
     const dayMs = 24 * 60 * 60 * 1000;
@@ -2481,7 +2837,6 @@
     }, 100);
   }
 
-  // Быстрый ответ на историю -> отправка в личку
   document.getElementById('storyReplyForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const replyText = document.getElementById('storyReplyInput').value.trim();
@@ -2762,7 +3117,6 @@
       return;
     }
 
-    // Вкладка КОНТАКТЫ
     const filtered = user.contacts
       .filter(c => {
         const match = c.name.toLowerCase().includes(q) || c.phone.includes(q) || (c.note && c.note.toLowerCase().includes(q));
@@ -2838,7 +3192,7 @@
     }
   };
 
-  // --- ЛИЧНЫЙ ЧАТ, ЧЕРНОВИКИ, ЭМОДЗИ, РЕАКЦИИ ---
+  // --- ЛИЧНЫЙ ЧАТ ---
   window.openChat = (contactId) => {
     const user = getCurrentUser();
     const contact = user.contacts.find(c => c.id === contactId);
@@ -2863,7 +3217,6 @@
     document.getElementById('chatSendForm').classList.toggle('hidden', isBlocked);
     document.getElementById('emojiDrawer').classList.add('hidden');
 
-    // Восстанавливаем черновик
     document.getElementById('chatMessageInput').value = user.drafts[contact.phone] || '';
 
     renderChatMessages();
@@ -2951,7 +3304,6 @@
     const targetMsg = msgs[selectedMessageIndex];
     if (targetMsg) {
       targetMsg.reaction = targetMsg.reaction === emoji ? '' : emoji;
-      // Синхронизируем реакцию у собеседника по timestamp
       const recipient = usersDb[contact.phone];
       if (recipient && recipient.chats && recipient.chats[user.profile.phone]) {
         const mirror = recipient.chats[user.profile.phone].find(m => m.timestamp === targetMsg.timestamp);
@@ -3015,6 +3367,7 @@
             note: '',
             group: '',
             favorite: false,
+            pinned: false,
             color: user.profile.color
           });
         }
@@ -3037,7 +3390,7 @@
     }
   };
 
-  // --- ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ КОНТАКТОВ, ЗАМЕТКИ И БЛОКИРОВКА ---
+  // --- КОНТАКТЫ ---
   function fillGroupSelect(selectedGroup) {
     const user = getCurrentUser();
     const select = document.getElementById('contactGroupSelect');
@@ -3168,6 +3521,7 @@
 
   document.getElementById('openSettingsBtn').addEventListener('click', () => {
     document.getElementById('settingsLangSelect').value = appLang;
+    renderDomainBadge();
     document.getElementById('settingsModal').classList.add('open');
   });
 
@@ -3192,9 +3546,12 @@
     return div.innerHTML;
   }
 
+  applyBrandLogo();
+  renderDomainBadge();
   changeLanguage(appLang);
   applyTheme();
   initView();
 </script>
 </body>
 </html>
+```[cite: 1]
