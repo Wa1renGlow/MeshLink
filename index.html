@@ -9,6 +9,9 @@
       --bg-body: #eef2f6;
       --bg-app: #ffffff;
       --bg-subtle: #f8fafc;
+      --bg-chat: #efeae2;
+      --msg-out: #dcf8c6;
+      --msg-in: #ffffff;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --primary-light: #eff6ff;
@@ -27,6 +30,9 @@
       --bg-body: #0b1120;
       --bg-app: #111827;
       --bg-subtle: #1f2937;
+      --bg-chat: #0b141a;
+      --msg-out: #1d4ed8;
+      --msg-in: #1f2937;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --primary-light: rgba(59, 130, 246, 0.15);
@@ -52,24 +58,25 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 16px 10px;
+      padding: 12px 8px;
       transition: background 0.2s, color 0.2s;
     }
 
     .app {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       background: var(--bg-app);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 32px);
-      max-height: 860px;
+      height: calc(100vh - 24px);
+      max-height: 880px;
       overflow: hidden;
       position: relative;
     }
 
+    /* ЭКРАН АВТОРИЗАЦИИ */
     .auth-screen {
       width: 100%;
       max-width: 440px;
@@ -127,12 +134,12 @@
 
     .auth-header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .auth-header h1 {
       font-size: 22px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .auth-header p {
@@ -140,8 +147,9 @@
       color: var(--text-muted);
     }
 
+    /* ШАПКА */
     header {
-      padding: 18px 18px 14px;
+      padding: 14px 16px 10px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-app);
     }
@@ -150,7 +158,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .my-profile-bar {
@@ -159,7 +167,7 @@
       align-items: center;
       justify-content: space-between;
       background: var(--bg-subtle);
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 16px;
       border: 1px solid var(--border);
       cursor: pointer;
@@ -175,18 +183,18 @@
     .my-profile-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
     .settings-trigger {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 20px;
+      font-size: 19px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -202,15 +210,15 @@
     }
 
     .avatar {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
       background-size: cover;
       background-position: center;
@@ -223,13 +231,11 @@
       object-fit: cover;
     }
 
-    .my-info {
-      min-width: 0;
-    }
+    .my-info { min-width: 0; }
 
     .my-name {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -239,40 +245,114 @@
       font-size: 10px;
       background: var(--primary);
       color: #fff;
-      padding: 2px 6px;
+      padding: 1px 6px;
       border-radius: 6px;
       font-weight: 600;
     }
 
     .my-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    /* ЛЕНТА ИСТОРИЙ (STORIES КАК В ТГ) */
+    .stories-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 64px;
+    }
+
+    .story-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .story-ring.seen {
+      background: var(--border);
+    }
+
+    .story-ring.add-ring {
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--primary);
+    }
+
+    .story-ring .avatar {
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--bg-app);
+    }
+
+    .story-plus-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-app);
+    }
+
+    .story-label {
+      font-size: 11px;
+      color: var(--text-main);
+      max-width: 64px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    /* ПОИСК И ФИЛЬТРЫ */
     .search-box {
       position: relative;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 11px 14px 11px 38px;
+      padding: 10px 14px 10px 36px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
-      transition: 0.2s;
     }
 
     .search-box input:focus {
       background: var(--bg-app);
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .search-icon {
@@ -280,30 +360,29 @@
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 15px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
     .groups-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
     .groups-bar::-webkit-scrollbar { display: none; }
 
     .group-chip {
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 20px;
       border: 1px solid var(--border);
       background: var(--bg-app);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
     }
 
     .group-chip.active {
@@ -318,16 +397,17 @@
       font-weight: 600;
     }
 
-    .contact-list {
+    /* СПИСОК КОНТАКТОВ / ЧАТОВ */
+    .main-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 10px 16px 85px;
+      padding: 8px 14px 80px;
     }
 
     .contact-card {
       display: flex;
       align-items: center;
-      padding: 11px 10px;
+      padding: 10px;
       border-radius: var(--radius-md);
       gap: 12px;
       border-bottom: 1px solid var(--border);
@@ -344,6 +424,13 @@
       cursor: pointer;
     }
 
+    .contact-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
     .contact-title {
       font-weight: 600;
       font-size: 15px;
@@ -353,10 +440,19 @@
       text-overflow: ellipsis;
     }
 
+    .chat-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
     .contact-phone {
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .contact-meta {
@@ -367,7 +463,7 @@
     }
 
     .tag-group {
-      font-size: 11px;
+      font-size: 10px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -377,13 +473,13 @@
 
     .actions {
       display: flex;
-      gap: 4px;
+      gap: 2px;
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -398,48 +494,65 @@
 
     .icon-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
     .icon-btn.call:hover { background: #dcfce7; color: #16a34a; }
+    .icon-btn.chat-btn:hover { background: var(--primary-light); color: var(--primary); }
     .icon-btn.fav.active { color: var(--star); }
     .icon-btn.del:hover { background: var(--danger-bg); color: var(--danger); }
 
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
+    /* НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ */
+    .bottom-nav {
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: var(--bg-app);
+      padding: 6px 12px;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .nav-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
       color: var(--text-muted);
+      padding: 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: 0.15s;
     }
 
-    .empty-state-icon {
-      font-size: 44px;
-      margin-bottom: 12px;
-      opacity: 0.7;
+    .nav-tab.active {
+      background: var(--primary-light);
+      color: var(--primary);
     }
 
-    .empty-state h3 {
-      font-size: 16px;
-      color: var(--text-main);
-      margin-bottom: 6px;
+    .nav-tab-icon {
+      font-size: 18px;
     }
 
-    .empty-state p {
-      font-size: 13px;
-    }
-
+    /* ПЛАВАЮЩАЯ КНОПКА + */
     .fab {
       position: absolute;
-      bottom: 22px;
-      right: 22px;
-      width: 56px;
-      height: 56px;
+      bottom: 74px;
+      right: 18px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--primary);
       color: #fff;
       border: none;
-      font-size: 28px;
+      font-size: 26px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: 0.2s;
+      z-index: 9;
     }
 
     .fab:hover {
@@ -447,6 +560,234 @@
       transform: scale(1.05);
     }
 
+    /* ЭКРАН ЛИЧНОГО ЧАТА (ПЕРЕПИСКИ) */
+    .chat-view {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      animation: slideLeft 0.2s ease;
+    }
+
+    @keyframes slideLeft {
+      from { transform: translateX(30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-app);
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-user-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .chat-user-name {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-user-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      background: var(--bg-chat);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      position: relative;
+      word-wrap: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .msg-bubble.out {
+      align-self: flex-end;
+      background: var(--msg-out);
+      color: var(--text-main);
+      border-bottom-right-radius: 4px;
+    }
+
+    body.dark .msg-bubble.out {
+      color: #ffffff;
+    }
+
+    .msg-bubble.in {
+      align-self: flex-start;
+      background: var(--msg-in);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      opacity: 0.65;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-app);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ПРОСМОТРЩИК ИСТОРИЙ (FULLSCREEN STORY VIEWER) */
+    .story-viewer {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      color: #fff;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-viewer.open { display: flex; }
+
+    .story-progress-bars {
+      display: flex;
+      gap: 4px;
+      padding: 12px 12px 8px;
+      z-index: 10;
+    }
+
+    .story-bar-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .story-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      transition: width 0.1s linear;
+    }
+
+    .story-viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 14px 12px;
+      z-index: 10;
+    }
+
+    .story-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .story-author .avatar {
+      width: 36px;
+      height: 36px;
+      font-size: 13px;
+    }
+
+    .story-canvas {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .story-text-overlay {
+      font-size: 24px;
+      font-weight: 700;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+      background: rgba(0,0,0,0.35);
+      padding: 14px 20px;
+      border-radius: 16px;
+      max-width: 90%;
+      word-wrap: break-word;
+    }
+
+    .story-tap-zones {
+      position: absolute;
+      inset: 70px 0 60px;
+      display: flex;
+      z-index: 5;
+    }
+
+    .story-tap-left, .story-tap-right { flex: 1; cursor: pointer; }
+
+    /* МОДАЛЬНЫЕ ОКНА */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -467,7 +808,7 @@
       width: 100%;
       max-width: 410px;
       border-radius: 22px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
       animation: popIn 0.2s ease;
       max-height: 90vh;
@@ -486,9 +827,7 @@
       margin-bottom: 6px;
     }
 
-    .modal h2 {
-      font-size: 19px;
-    }
+    .modal h2 { font-size: 18px; }
 
     .close-x {
       background: none;
@@ -501,7 +840,7 @@
     .modal-hint {
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       line-height: 1.4;
     }
 
@@ -509,25 +848,20 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .setting-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 14px;
+      padding: 12px 14px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 14px;
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .setting-item:hover {
-      border-color: var(--primary);
     }
 
     .setting-item-left {
@@ -543,14 +877,12 @@
       background: var(--bg-app);
       color: var(--text-main);
       font-size: 13px;
-      outline: none;
     }
 
     .setting-item.logout-btn {
-      color: var(--text-main);
       justify-content: center;
       font-weight: 600;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .setting-item.danger {
@@ -559,29 +891,26 @@
       background: var(--danger-bg);
       justify-content: center;
       font-weight: 600;
-      margin-top: 4px;
     }
 
     .avatar-editor {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       gap: 10px;
     }
 
     .avatar-large {
-      width: 84px;
-      height: 84px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-size: cover;
-      background-position: center;
       overflow: hidden;
       border: 3px solid var(--primary-light);
     }
@@ -600,7 +929,7 @@
     }
 
     .btn-small {
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -610,35 +939,21 @@
       font-weight: 500;
     }
 
-    .btn-small:hover { opacity: 0.85; }
-
     .readonly-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .readonly-info {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .readonly-info { font-size: 12px; color: var(--text-muted); }
+    .readonly-info strong { display: block; color: var(--text-main); font-size: 14px; }
 
-    .readonly-info strong {
-      display: block;
-      color: var(--text-main);
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
+    .form-group { margin-bottom: 12px; }
     .form-group label {
       display: block;
       font-size: 12px;
@@ -647,9 +962,9 @@
       margin-bottom: 5px;
     }
 
-    .form-group input, .form-group select {
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
@@ -658,20 +973,15 @@
       outline: none;
     }
 
-    .form-group input:focus, .form-group select:focus {
-      background: var(--bg-app);
-      border-color: var(--primary);
-    }
-
     .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .btn {
       flex: 1;
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
       border: none;
       font-size: 14px;
@@ -681,7 +991,33 @@
 
     .btn-cancel { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); }
     .btn-save { background: var(--primary); color: #fff; }
-    .btn-save:hover { background: var(--primary-hover); }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state-icon { font-size: 40px; margin-bottom: 10px; }
+    .empty-state h3 { font-size: 15px; color: var(--text-main); margin-bottom: 4px; }
+    .empty-state p { font-size: 12px; }
+
+    .story-preview-box {
+      width: 100%;
+      height: 180px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
 
     .hidden { display: none !important; }
   </style>
@@ -702,7 +1038,7 @@
     </select>
   </div>
 
-  <!-- Регистрация нового аккаунта -->
+  <!-- Регистрация -->
   <div id="registerBlock">
     <div class="auth-header">
       <h1 id="regTitle"></h1>
@@ -737,11 +1073,11 @@
         <label id="lblRegBio"></label>
         <input type="text" id="regBioInput">
       </div>
-      <button type="submit" class="btn btn-save" style="width: 100%; margin-top: 8px;" id="btnRegisterSubmit"></button>
+      <button type="submit" class="btn btn-save" style="width: 100%; margin-top: 6px;" id="btnRegisterSubmit"></button>
     </form>
   </div>
 
-  <!-- Вход в существующий аккаунт -->
+  <!-- Вход -->
   <div id="loginBlock" class="hidden">
     <div class="auth-header">
       <h1 id="loginTitle"></h1>
@@ -757,7 +1093,7 @@
         <label id="lblLoginPassword"></label>
         <input type="password" id="loginPasswordInput" required>
       </div>
-      <button type="submit" class="btn btn-save" style="width: 100%; margin-top: 8px;" id="btnLoginSubmit"></button>
+      <button type="submit" class="btn btn-save" style="width: 100%; margin-top: 6px;" id="btnLoginSubmit"></button>
     </form>
   </div>
 </div>
@@ -783,17 +1119,116 @@
       <button type="button" class="settings-trigger" id="openSettingsBtn">⚙️</button>
     </div>
 
+    <!-- ЛЕНТА ИСТОРИЙ (STORIES) -->
+    <div class="stories-strip" id="storiesStrip"></div>
+
+    <!-- ПОИСК -->
     <div class="search-box">
       <span class="search-icon">🔍</span>
       <input type="text" id="searchInput">
     </div>
 
+    <!-- ВКЛАДКИ ГРУПП (показываются на вкладке Контакты) -->
     <div class="groups-bar" id="groupsBar"></div>
   </header>
 
-  <div class="contact-list" id="contactList"></div>
+  <!-- ОСНОВНОЙ СПИСОК (ЧАТЫ ИЛИ КОНТАКТЫ) -->
+  <div class="main-scroll" id="mainList"></div>
 
+  <!-- КНОПКА ДОБАВИТЬ КОНТАКТ -->
   <button class="fab" id="addContactBtn">+</button>
+
+  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-tab active" id="navChats" onclick="switchMainTab('chats')">
+      <span class="nav-tab-icon">💬</span>
+      <span id="lblNavChats"></span>
+    </button>
+    <button type="button" class="nav-tab" id="navContacts" onclick="switchMainTab('contacts')">
+      <span class="nav-tab-icon">👥</span>
+      <span id="lblNavContacts"></span>
+    </button>
+  </nav>
+
+  <!-- ЭКРАН ЛИЧНОГО ЧАТА -->
+  <div class="chat-view hidden" id="chatView">
+    <div class="chat-header">
+      <button type="button" class="back-btn" onclick="closeChat()">←</button>
+      <div class="avatar" id="chatHeaderAvatar"></div>
+      <div class="chat-user-info" id="chatHeaderInfo">
+        <div class="chat-user-name" id="chatHeaderName"></div>
+        <div class="chat-user-sub" id="chatHeaderPhone"></div>
+      </div>
+      <a href="#" id="chatCallBtn" class="icon-btn call" style="font-size: 18px;">📞</a>
+      <button type="button" class="icon-btn del" onclick="clearCurrentChat()" title="Очистить чат">🗑️</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessagesBox"></div>
+
+    <form class="chat-input-bar" id="chatSendForm">
+      <input type="text" id="chatMessageInput" autocomplete="off">
+      <button type="submit" class="send-btn">➤</button>
+    </form>
+  </div>
+</div>
+
+<!-- ПРОСМОТРЩИК ИСТОРИЙ (FULLSCREEN) -->
+<div class="story-viewer" id="storyViewer">
+  <div class="story-progress-bars" id="storyProgressBars"></div>
+  <div class="story-viewer-header">
+    <div class="story-author">
+      <div class="avatar" id="storyViewerAvatar"></div>
+      <div>
+        <div style="font-weight: 700; font-size: 14px;" id="storyViewerAuthor"></div>
+        <div style="font-size: 11px; opacity: 0.75;" id="storyViewerTime"></div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <button type="button" id="deleteMyStoryBtn" class="btn-small" style="background: rgba(239,68,68,0.8); color: #fff; border: none;" onclick="deleteCurrentStory()">🗑️</button>
+      <button type="button" style="background: none; border: none; color: #fff; font-size: 24px; cursor: pointer;" onclick="closeStoryViewer()">✕</button>
+    </div>
+  </div>
+  <div class="story-canvas" id="storyCanvas">
+    <div class="story-text-overlay" id="storyTextOverlay"></div>
+  </div>
+  <div class="story-tap-zones">
+    <div class="story-tap-left" onclick="prevStory()"></div>
+    <div class="story-tap-right" onclick="nextStory()"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: СОЗДАНИЕ ИСТОРИИ -->
+<div class="modal-overlay" id="addStoryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="addStoryTitle"></h2>
+      <button type="button" class="close-x" onclick="closeModals()">✕</button>
+    </div>
+    <p class="modal-hint" id="addStoryHint"></p>
+
+    <div class="story-preview-box" id="storyPreviewBox" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">
+      <span id="storyPreviewText"></span>
+    </div>
+
+    <div class="avatar-controls" style="margin-bottom: 12px;">
+      <label class="btn-small">
+        🖼️ <span id="lblStoryImage"></span>
+        <input type="file" id="storyFileInput" accept="image/*" hidden>
+      </label>
+      <button type="button" class="btn-small" onclick="cycleStoryBg()">🎨 <span id="lblStoryBg"></span></button>
+    </div>
+
+    <form id="storyForm">
+      <div class="form-group">
+        <label id="lblStoryCaption"></label>
+        <input type="text" id="storyCaptionInput" maxlength="120">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeModals()" id="btnCancelStory"></button>
+        <button type="submit" class="btn btn-save" id="btnPublishStory"></button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <!-- МОДАЛКА: НАСТРОЙКИ -->
@@ -827,7 +1262,6 @@
       </div>
 
       <button type="button" class="setting-item logout-btn" onclick="logoutAccount()" id="btnLogoutAcc"></button>
-
       <button type="button" class="setting-item danger" onclick="deleteAccount()" id="btnDeleteAcc"></button>
     </div>
   </div>
@@ -879,7 +1313,7 @@
   </div>
 </div>
 
-<!-- МОДАЛКА: ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ КОНТАКТА -->
+<!-- МОДАЛКА: КОНТАКТ -->
 <div class="modal-overlay" id="contactModal">
   <div class="modal">
     <div class="modal-header">
@@ -942,227 +1376,156 @@
 <script>
   const SITE_NAME = 'Контакты';
   const palette = ['#2563eb', '#0891b2', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777'];
+  const storyGradients = [
+    'linear-gradient(135deg, #2563eb, #7c3aed)',
+    'linear-gradient(135deg, #059669, #0891b2)',
+    'linear-gradient(135deg, #db2777, #f59e0b)',
+    'linear-gradient(135deg, #111827, #374151)'
+  ];
 
   const i18n = {
     ru: {
-      tabRegister: 'Регистрация',
-      tabLogin: 'Вход',
-      regTitle: 'Создание аккаунта',
-      regSubtitle: 'Придумайте пароль для входа в свой профиль',
-      uploadPhoto: 'Загрузить фото',
-      bgColor: 'Цвет фона',
-      regName: 'Ваше имя *',
-      regNamePh: 'Введите ваше имя',
-      regPhone: 'Номер телефона *',
-      regPassword: 'Пароль (минимум 4 символа) *',
-      regPasswordPh: 'Придумайте пароль',
-      regBio: 'Статус / О себе',
-      regBioPh: 'Например: На связи',
-      regSubmit: 'Зарегистрироваться',
-      loginTitle: 'Вход в аккаунт',
-      loginSubtitle: 'Введите номер телефона и пароль',
-      loginPhone: 'Номер телефона *',
-      loginPassword: 'Пароль *',
-      loginPasswordPh: 'Введите пароль',
-      loginSubmit: 'Войти',
-      errPhoneExists: 'Аккаунт с таким номером уже зарегистрирован',
+      tabRegister: 'Регистрация', tabLogin: 'Вход',
+      regTitle: 'Создание аккаунта', regSubtitle: 'Единый профиль для звонков, чатов и историй',
+      uploadPhoto: 'Загрузить фото', bgColor: 'Цвет фона',
+      regName: 'Ваше имя *', regNamePh: 'Введите ваше имя',
+      regPhone: 'Номер телефона *', regPassword: 'Пароль (мин. 4 символа) *', regPasswordPh: 'Придумайте пароль',
+      regBio: 'Статус / О себе', regBioPh: 'Например: На связи', regSubmit: 'Зарегистрироваться',
+      loginTitle: 'Вход в аккаунт', loginSubtitle: 'Введите номер телефона и пароль',
+      loginPhone: 'Номер телефона *', loginPassword: 'Пароль *', loginPasswordPh: 'Введите пароль', loginSubmit: 'Войти',
+      errPhoneExists: 'Аккаунт с таким номером уже существует',
       errWrongCreds: 'Неверный номер телефона или пароль',
-      badgeYou: 'Вы',
-      searchPh: 'Поиск по имени или номеру...',
-      favorites: '★ Избранные',
-      createGroupChip: '+ Создать группу',
-      emptyTitle: 'Список контактов пуст',
-      emptySub: 'Нажмите «+» внизу справа, чтобы добавить контакт',
-      notFoundTitle: 'Ничего не найдено',
-      notFoundSub: 'В этой вкладке нет подходящих контактов',
-      settingsTitle: 'Настройки',
-      settingsHint: 'Параметры приложения и управление аккаунтом',
-      settingLang: 'Язык',
-      settingTheme: 'Тема оформления',
-      themeLight: 'Светлая',
-      themeDark: 'Тёмная',
-      logoutAcc: 'Выйти из аккаунта',
-      deleteAcc: 'Удалить аккаунт навсегда',
+      badgeYou: 'Вы', searchPh: 'Поиск чатов и контактов...',
+      navChats: 'Чаты', navContacts: 'Контакты',
+      myStory: 'Моя история', addStoryTitle: 'Новая история',
+      addStoryHint: 'Опубликуйте фото или текстовую историю на 24 часа',
+      storyImage: 'Выбрать фото', storyBg: 'Сменить фон',
+      storyCaption: 'Текст истории', storyCaptionPh: 'Что нового?', publishStory: 'Опубликовать',
+      favorites: '★ Избранные', createGroupChip: '+ Группа',
+      emptyChatsTitle: 'Нет активных чатов', emptyChatsSub: 'Нажмите на любой контакт или «+», чтобы начать переписку',
+      emptyTitle: 'Список контактов пуст', emptySub: 'Нажмите «+», чтобы добавить первый контакт',
+      notFoundTitle: 'Ничего не найдено', notFoundSub: 'Попробуйте изменить запрос или вкладку',
+      chatInputPh: 'Сообщение...', chatEmptyHint: 'Напишите первое сообщение в личный чат',
+      confirmClearChat: 'Очистить всю переписку с этим контактом?',
+      settingsTitle: 'Настройки', settingsHint: 'Параметры приложения и управление аккаунтом',
+      settingLang: 'Язык', settingTheme: 'Тема оформления', themeLight: 'Светлая', themeDark: 'Тёмная',
+      logoutAcc: 'Выйти из аккаунта', deleteAcc: 'Удалить аккаунт навсегда',
       confirmLogout: 'Выйти из текущего аккаунта?',
-      confirmDeleteAcc: 'Удалить аккаунт и все контакты без возможности восстановления?',
-      editProfileTitle: 'Мой профиль',
-      editProfileHint: 'Изменение личных данных, аватара и пароля',
-      editPhoto: 'Фото',
-      editColor: 'Цвет',
-      removePhoto: 'Убрать фото',
-      editName: 'Имя *',
-      editPhone: 'Номер телефона *',
-      editPassword: 'Пароль *',
-      editBio: 'Статус / О себе',
-      cancel: 'Отмена',
-      save: 'Сохранить',
-      newContactTitle: 'Новый контакт',
-      newContactHint: 'Добавьте имя и номер телефона в список',
-      editContactTitle: 'Изменить контакт',
-      editContactHint: 'Можно изменять только имя, номер и группу контакта',
+      confirmDeleteAcc: 'Удалить аккаунт, чаты и контакты навсегда?',
+      editProfileTitle: 'Мой профиль', editProfileHint: 'Изменение личных данных, аватара и пароля',
+      editPhoto: 'Фото', editColor: 'Цвет', removePhoto: 'Убрать фото',
+      editName: 'Имя *', editPhone: 'Номер телефона *', editPassword: 'Пароль *', editBio: 'Статус / О себе',
+      cancel: 'Отмена', save: 'Сохранить',
+      newContactTitle: 'Новый контакт', newContactHint: 'Добавьте контакт для звонков и переписки',
+      editContactTitle: 'Изменить контакт', editContactHint: 'Можно менять только имя, номер и группу',
       avatarLocked: 'Аватар контакта нельзя изменить',
-      contactName: 'Имя *',
-      contactNamePh: 'Имя контакта',
-      contactPhone: 'Номер телефона *',
-      contactGroup: 'Группа',
-      groupModalTitle: 'Новая группа',
-      groupModalHint: 'Создайте группу для фильтрации контактов',
-      groupName: 'Название группы *',
-      groupNamePh: 'Название группы',
-      createGroupBtn: 'Создать',
-      groupExists: 'Такая группа уже существует',
-      confirmDelContact: 'Удалить этот контакт?'
+      contactName: 'Имя *', contactNamePh: 'Имя контакта', contactPhone: 'Номер телефона *', contactGroup: 'Группа',
+      groupModalTitle: 'Новая группа', groupModalHint: 'Создайте группу для фильтрации контактов',
+      groupName: 'Название группы *', groupNamePh: 'Название группы', createGroupBtn: 'Создать',
+      groupExists: 'Такая группа уже существует', confirmDelContact: 'Удалить этот контакт?'
     },
     kk: {
-      tabRegister: 'Тіркелу',
-      tabLogin: 'Кіру',
-      regTitle: 'Аккаунт құру',
-      regSubtitle: 'Профильге кіру үшін құпиясөз ойлап табыңыз',
-      uploadPhoto: 'Фото жүктеу',
-      bgColor: 'Фон түсі',
-      regName: 'Атыңыз *',
-      regNamePh: 'Атыңызды енгізіңіз',
-      regPhone: 'Телефон нөмірі *',
-      regPassword: 'Құпиясөз (кемінде 4 таңба) *',
-      regPasswordPh: 'Құпиясөз енгізіңіз',
-      regBio: 'Мәртебе / Өзім туралы',
-      regBioPh: 'Мысалы: Желідемін',
-      regSubmit: 'Тіркелу',
-      loginTitle: 'Аккаунтқа кіру',
-      loginSubtitle: 'Телефон нөмірі мен құпиясөзді енгізіңіз',
-      loginPhone: 'Телефон нөмірі *',
-      loginPassword: 'Құпиясөз *',
-      loginPasswordPh: 'Құпиясөзді жазыңыз',
-      loginSubmit: 'Кіру',
+      tabRegister: 'Тіркелу', tabLogin: 'Кіру',
+      regTitle: 'Аккаунт құру', regSubtitle: 'Қоңыраулар, чаттар және историялар үшін бірыңғай профиль',
+      uploadPhoto: 'Фото жүктеу', bgColor: 'Фон түсі',
+      regName: 'Атыңыз *', regNamePh: 'Атыңызды енгізіңіз',
+      regPhone: 'Телефон нөмірі *', regPassword: 'Құпиясөз (кемінде 4 таңба) *', regPasswordPh: 'Құпиясөз енгізіңіз',
+      regBio: 'Мәртебе / Өзім туралы', regBioPh: 'Мысалы: Желідемін', regSubmit: 'Тіркелу',
+      loginTitle: 'Аккаунтқа кіру', loginSubtitle: 'Телефон нөмірі мен құпиясөзді енгізіңіз',
+      loginPhone: 'Телефон нөмірі *', loginPassword: 'Құпиясөз *', loginPasswordPh: 'Құпиясөзді жазыңыз', loginSubmit: 'Кіру',
       errPhoneExists: 'Бұл нөмірмен аккаунт тіркелген',
       errWrongCreds: 'Телефон нөмірі немесе құпиясөз қате',
-      badgeYou: 'Сіз',
-      searchPh: 'Аты немесе нөмірі бойынша іздеу...',
-      favorites: '★ Таңдаулылар',
-      createGroupChip: '+ Топ құру',
-      emptyTitle: 'Контактілер тізімі бос',
-      emptySub: 'Контакт қосу үшін төмендегі «+» батырмасын басыңыз',
-      notFoundTitle: 'Ештеңе табылмады',
-      notFoundSub: 'Бұл бөлімде контактілер жоқ',
-      settingsTitle: 'Баптаулар',
-      settingsHint: 'Қосымша параметрлері және аккаунтты басқару',
-      settingLang: 'Тіл',
-      settingTheme: 'Безендіру тақырыбы',
-      themeLight: 'Жарық',
-      themeDark: 'Қараңғы',
-      logoutAcc: 'Аккаунттан шығу',
-      deleteAcc: 'Аккаунтты біржола жою',
+      badgeYou: 'Сіз', searchPh: 'Чаттар мен контактілерді іздеу...',
+      navChats: 'Чаттар', navContacts: 'Контактілер',
+      myStory: 'Менің историям', addStoryTitle: 'Жаңа история',
+      addStoryHint: '24 сағатқа фото немесе мәтіндік история жариялаңыз',
+      storyImage: 'Фото таңдау', storyBg: 'Фонды ауыстыру',
+      storyCaption: 'История мәтіні', storyCaptionPh: 'Не жаңалық?', publishStory: 'Жариялау',
+      favorites: '★ Таңдаулылар', createGroupChip: '+ Топ',
+      emptyChatsTitle: 'Белсенді чаттар жоқ', emptyChatsSub: 'Хат жазу үшін контактіні таңдаңыз немесе «+» басыңыз',
+      emptyTitle: 'Контактілер тізімі бос', emptySub: 'Алғашқы контактіні қосу үшін «+» басыңыз',
+      notFoundTitle: 'Ештеңе табылмады', notFoundSub: 'Іздеу сұранысын өзгертіп көріңіз',
+      chatInputPh: 'Хабарлама...', chatEmptyHint: 'Жеке чатқа алғашқы хабарлама жазыңыз',
+      confirmClearChat: 'Осы контактімен хат алмасуды тазалау керек пе?',
+      settingsTitle: 'Баптаулар', settingsHint: 'Қосымша параметрлері және аккаунтты басқару',
+      settingLang: 'Тіл', settingTheme: 'Безендіру тақырыбы', themeLight: 'Жарық', themeDark: 'Қараңғы',
+      logoutAcc: 'Аккаунттан шығу', deleteAcc: 'Аккаунтты біржола жою',
       confirmLogout: 'Ағымдағы аккаунттан шығу керек пе?',
-      confirmDeleteAcc: 'Аккаунт пен барлық контактілерді қайтару мүмкінсіз жою керек пе?',
-      editProfileTitle: 'Менің профилім',
-      editProfileHint: 'Жеке деректерді, аватарды және құпиясөзді өзгерту',
-      editPhoto: 'Фото',
-      editColor: 'Түс',
-      removePhoto: 'Фотоны өшіру',
-      editName: 'Аты *',
-      editPhone: 'Телефон нөмірі *',
-      editPassword: 'Құпиясөз *',
-      editBio: 'Мәртебе / Өзім туралы',
-      cancel: 'Болдырмау',
-      save: 'Сақтау',
-      newContactTitle: 'Жаңа контакт',
-      newContactHint: 'Тізімге аты мен телефон нөмірін енгізіңіз',
-      editContactTitle: 'Контактіні өзгерту',
-      editContactHint: 'Контактінің тек атын, нөмірін және тобын өзгертуге болады',
+      confirmDeleteAcc: 'Аккаунтты, чаттарды және контактілерді біржола жою керек пе?',
+      editProfileTitle: 'Менің профилім', editProfileHint: 'Жеке деректерді, аватарды және құпиясөзді өзгерту',
+      editPhoto: 'Фото', editColor: 'Түс', removePhoto: 'Фотоны өшіру',
+      editName: 'Аты *', editPhone: 'Телефон нөмірі *', editPassword: 'Құпиясөз *', editBio: 'Мәртебе / Өзім туралы',
+      cancel: 'Болдырмау', save: 'Сақтау',
+      newContactTitle: 'Жаңа контакт', newContactHint: 'Қоңырау мен хат алмасу үшін контакт қосыңыз',
+      editContactTitle: 'Контактіні өзгерту', editContactHint: 'Тек атын, нөмірін және тобын өзгертуге болады',
       avatarLocked: 'Контакт аватарын өзгерту мүмкін емес',
-      contactName: 'Аты *',
-      contactNamePh: 'Контакт аты',
-      contactPhone: 'Телефон нөмірі *',
-      contactGroup: 'Топ',
-      groupModalTitle: 'Жаңа топ',
-      groupModalHint: 'Контактілерді сұрыптау үшін топ құрыңыз',
-      groupName: 'Топ атауы *',
-      groupNamePh: 'Топ атауы',
-      createGroupBtn: 'Құру',
-      groupExists: 'Мұндай топ бар',
-      confirmDelContact: 'Бұл контактіні жою керек пе?'
+      contactName: 'Аты *', contactNamePh: 'Контакт аты', contactPhone: 'Телефон нөмірі *', contactGroup: 'Топ',
+      groupModalTitle: 'Жаңа топ', groupModalHint: 'Контактілерді сұрыптау үшін топ құрыңыз',
+      groupName: 'Топ атауы *', groupNamePh: 'Топ атауы', createGroupBtn: 'Құру',
+      groupExists: 'Мұндай топ бар', confirmDelContact: 'Бұл контактіні жою керек пе?'
     },
     en: {
-      tabRegister: 'Sign up',
-      tabLogin: 'Log in',
-      regTitle: 'Create account',
-      regSubtitle: 'Set a password to protect your profile',
-      uploadPhoto: 'Upload photo',
-      bgColor: 'Bg color',
-      regName: 'Your name *',
-      regNamePh: 'Enter your name',
-      regPhone: 'Phone number *',
-      regPassword: 'Password (min 4 chars) *',
-      regPasswordPh: 'Create password',
-      regBio: 'Status / Bio',
-      regBioPh: 'e.g. Available',
-      regSubmit: 'Sign up',
-      loginTitle: 'Log in',
-      loginSubtitle: 'Enter your phone number and password',
-      loginPhone: 'Phone number *',
-      loginPassword: 'Password *',
-      loginPasswordPh: 'Enter password',
-      loginSubmit: 'Log in',
+      tabRegister: 'Sign up', tabLogin: 'Log in',
+      regTitle: 'Create account', regSubtitle: 'All-in-one profile for calls, chats, and stories',
+      uploadPhoto: 'Upload photo', bgColor: 'Bg color',
+      regName: 'Your name *', regNamePh: 'Enter your name',
+      regPhone: 'Phone number *', regPassword: 'Password (min 4 chars) *', regPasswordPh: 'Create password',
+      regBio: 'Status / Bio', regBioPh: 'e.g. Available', regSubmit: 'Sign up',
+      loginTitle: 'Log in', loginSubtitle: 'Enter your phone number and password',
+      loginPhone: 'Phone number *', loginPassword: 'Password *', loginPasswordPh: 'Enter password', loginSubmit: 'Log in',
       errPhoneExists: 'An account with this phone number already exists',
       errWrongCreds: 'Invalid phone number or password',
-      badgeYou: 'You',
-      searchPh: 'Search by name or number...',
-      favorites: '★ Favorites',
-      createGroupChip: '+ New group',
-      emptyTitle: 'No contacts yet',
-      emptySub: 'Tap «+» at the bottom right to add a contact',
-      notFoundTitle: 'Nothing found',
-      notFoundSub: 'No contacts match this filter',
-      settingsTitle: 'Settings',
-      settingsHint: 'App preferences and account controls',
-      settingLang: 'Language',
-      settingTheme: 'Theme',
-      themeLight: 'Light',
-      themeDark: 'Dark',
-      logoutAcc: 'Log out',
-      deleteAcc: 'Delete account permanently',
+      badgeYou: 'You', searchPh: 'Search chats and contacts...',
+      navChats: 'Chats', navContacts: 'Contacts',
+      myStory: 'My story', addStoryTitle: 'New story',
+      addStoryHint: 'Share a photo or text story for 24 hours',
+      storyImage: 'Pick photo', storyBg: 'Change bg',
+      storyCaption: 'Story caption', storyCaptionPh: 'What’s new?', publishStory: 'Publish',
+      favorites: '★ Favorites', createGroupChip: '+ Group',
+      emptyChatsTitle: 'No chats yet', emptyChatsSub: 'Tap any contact or «+» to start messaging',
+      emptyTitle: 'No contacts yet', emptySub: 'Tap «+» to add your first contact',
+      notFoundTitle: 'Nothing found', notFoundSub: 'Try another search or filter',
+      chatInputPh: 'Message...', chatEmptyHint: 'Send your first direct message',
+      confirmClearChat: 'Clear chat history with this contact?',
+      settingsTitle: 'Settings', settingsHint: 'App preferences and account controls',
+      settingLang: 'Language', settingTheme: 'Theme', themeLight: 'Light', themeDark: 'Dark',
+      logoutAcc: 'Log out', deleteAcc: 'Delete account permanently',
       confirmLogout: 'Log out of your current account?',
-      confirmDeleteAcc: 'Permanently delete this account and all its contacts?',
-      editProfileTitle: 'My profile',
-      editProfileHint: 'Edit your profile info, avatar, and password',
-      editPhoto: 'Photo',
-      editColor: 'Color',
-      removePhoto: 'Remove photo',
-      editName: 'Name *',
-      editPhone: 'Phone number *',
-      editPassword: 'Password *',
-      editBio: 'Status / Bio',
-      cancel: 'Cancel',
-      save: 'Save',
-      newContactTitle: 'New contact',
-      newContactHint: 'Add a name and phone number',
-      editContactTitle: 'Edit contact',
-      editContactHint: 'You can only edit the contact name, phone, and group',
+      confirmDeleteAcc: 'Permanently delete account, chats, and contacts?',
+      editProfileTitle: 'My profile', editProfileHint: 'Edit personal info, avatar, and password',
+      editPhoto: 'Photo', editColor: 'Color', removePhoto: 'Remove photo',
+      editName: 'Name *', editPhone: 'Phone number *', editPassword: 'Password *', editBio: 'Status / Bio',
+      cancel: 'Cancel', save: 'Save',
+      newContactTitle: 'New contact', newContactHint: 'Add a contact for calls and chat',
+      editContactTitle: 'Edit contact', editContactHint: 'You can only edit name, phone, and group',
       avatarLocked: 'Contact avatar cannot be changed',
-      contactName: 'Name *',
-      contactNamePh: 'Contact name',
-      contactPhone: 'Phone number *',
-      contactGroup: 'Group',
-      groupModalTitle: 'New group',
-      groupModalHint: 'Create a group to organize contacts',
-      groupName: 'Group name *',
-      groupNamePh: 'Group name',
-      createGroupBtn: 'Create',
-      groupExists: 'This group already exists',
-      confirmDelContact: 'Delete this contact?'
+      contactName: 'Name *', contactNamePh: 'Contact name', contactPhone: 'Phone number *', contactGroup: 'Group',
+      groupModalTitle: 'New group', groupModalHint: 'Create a group to organize contacts',
+      groupName: 'Group name *', groupNamePh: 'Group name', createGroupBtn: 'Create',
+      groupExists: 'This group already exists', confirmDelContact: 'Delete this contact?'
     }
   };
 
-  // Хранилище пользователей (ключ — телефон) и активной сессии
   let usersDb = JSON.parse(localStorage.getItem('contacts_app_users')) || {};
+  let globalStories = JSON.parse(localStorage.getItem('contacts_app_stories')) || [];
   let activePhone = localStorage.getItem('contacts_app_active_phone') || null;
   let appLang = localStorage.getItem('contacts_app_lang') || 'ru';
   let appTheme = localStorage.getItem('contacts_app_theme') || 'light';
 
+  let mainTab = 'chats'; // 'chats' | 'contacts'
   let activeGroup = 'site';
   let searchQuery = '';
+  let activeChatContactId = null;
+
   let tempPhoto = '';
   let tempColor = '#2563eb';
+
+  // Переменные для историй
+  let tempStoryImage = '';
+  let tempStoryBgIdx = 0;
+  let viewerStoriesList = [];
+  let viewerCurrentIdx = 0;
+  let storyTimer = null;
 
   function t(key) {
     return (i18n[appLang] && i18n[appLang][key]) || i18n.ru[key] || key;
@@ -1170,11 +1533,13 @@
 
   function getCurrentUser() {
     if (!activePhone || !usersDb[activePhone]) return null;
+    if (!usersDb[activePhone].chats) usersDb[activePhone].chats = {};
     return usersDb[activePhone];
   }
 
   function saveDb() {
     localStorage.setItem('contacts_app_users', JSON.stringify(usersDb));
+    localStorage.setItem('contacts_app_stories', JSON.stringify(globalStories));
     if (activePhone) {
       localStorage.setItem('contacts_app_active_phone', activePhone);
     } else {
@@ -1203,8 +1568,9 @@
     applyTexts();
     if (getCurrentUser()) {
       renderHeaderProfile();
+      renderStoriesStrip();
       renderGroups();
-      renderContacts();
+      renderMainList();
     }
   };
 
@@ -1234,6 +1600,18 @@
 
     document.getElementById('badgeYou').textContent = t('badgeYou');
     document.getElementById('searchInput').placeholder = t('searchPh');
+    document.getElementById('lblNavChats').textContent = t('navChats');
+    document.getElementById('lblNavContacts').textContent = t('navContacts');
+    document.getElementById('chatMessageInput').placeholder = t('chatInputPh');
+
+    document.getElementById('addStoryTitle').textContent = t('addStoryTitle');
+    document.getElementById('addStoryHint').textContent = t('addStoryHint');
+    document.getElementById('lblStoryImage').textContent = t('storyImage');
+    document.getElementById('lblStoryBg').textContent = t('storyBg');
+    document.getElementById('lblStoryCaption').textContent = t('storyCaption');
+    document.getElementById('storyCaptionInput').placeholder = t('storyCaptionPh');
+    document.getElementById('btnCancelStory').textContent = t('cancel');
+    document.getElementById('btnPublishStory').textContent = t('publishStory');
 
     document.getElementById('settingsTitle').textContent = t('settingsTitle');
     document.getElementById('settingsHint').textContent = t('settingsHint');
@@ -1306,16 +1684,27 @@
     } else {
       activeGroup = 'site';
       searchQuery = '';
+      activeChatContactId = null;
+      document.getElementById('chatView').classList.add('hidden');
       document.getElementById('searchInput').value = '';
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('mainApp').classList.remove('hidden');
       renderHeaderProfile();
-      renderGroups();
-      renderContacts();
+      renderStoriesStrip();
+      switchMainTab('chats');
     }
   }
 
-  // Регистрация
+  window.switchMainTab = (tab) => {
+    mainTab = tab;
+    document.getElementById('navChats').classList.toggle('active', tab === 'chats');
+    document.getElementById('navContacts').classList.toggle('active', tab === 'contacts');
+    document.getElementById('groupsBar').classList.toggle('hidden', tab === 'chats');
+    if (tab === 'contacts') renderGroups();
+    renderMainList();
+  };
+
+  // --- РЕГИСТРАЦИЯ И ВХОД ---
   document.getElementById('regNameInput').addEventListener('input', () => {
     if (!tempPhoto) {
       document.getElementById('initAvatarPreview').textContent = getInitials(document.getElementById('regNameInput').value);
@@ -1357,7 +1746,8 @@
         color: tempColor
       },
       groups: [],
-      contacts: []
+      contacts: [],
+      chats: {}
     };
     activePhone = phone;
     saveDb();
@@ -1365,7 +1755,6 @@
     initView();
   });
 
-  // Вход
   document.getElementById('loginForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const phone = document.getElementById('loginPhoneInput').value.trim();
@@ -1381,7 +1770,6 @@
     initView();
   });
 
-  // Выход и удаление аккаунта
   window.logoutAccount = () => {
     if (!confirm(t('confirmLogout'))) return;
     activePhone = null;
@@ -1394,6 +1782,7 @@
     if (!confirm(t('confirmDeleteAcc'))) return;
     if (activePhone && usersDb[activePhone]) {
       delete usersDb[activePhone];
+      globalStories = globalStories.filter(s => s.authorPhone !== activePhone);
     }
     activePhone = null;
     saveDb();
@@ -1401,7 +1790,224 @@
     initView();
   };
 
-  // Профиль в шапке
+  // --- ИСТОРИИ (STORIES КАК В ТГ) ---
+  function getActiveStories() {
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+    globalStories = globalStories.filter(s => now - s.createdAt < dayMs);
+    return globalStories;
+  }
+
+  function renderStoriesStrip() {
+    const user = getCurrentUser();
+    const strip = document.getElementById('storiesStrip');
+    const validStories = getActiveStories();
+
+    const myStories = validStories.filter(s => s.authorPhone === user.profile.phone);
+    const contactPhones = new Set(user.contacts.map(c => c.phone));
+
+    // Группируем истории контактов по автору
+    const byAuthor = {};
+    validStories.forEach(s => {
+      if (s.authorPhone !== user.profile.phone && contactPhones.has(s.authorPhone)) {
+        if (!byAuthor[s.authorPhone]) byAuthor[s.authorPhone] = [];
+        byAuthor[s.authorPhone].push(s);
+      }
+    });
+
+    let html = `
+      <div class="story-item" onclick="${myStories.length ? `openStoriesForAuthor('${escapeHtml(user.profile.phone)}')` : 'openAddStoryModal()'}">
+        <div class="story-ring ${myStories.length ? '' : 'add-ring'}">
+          <div class="avatar" id="storyMyAvatarEl"></div>
+          <div class="story-plus-badge" onclick="event.stopPropagation(); openAddStoryModal()">+</div>
+        </div>
+        <div class="story-label">${escapeHtml(t('myStory'))}</div>
+      </div>
+    `;
+
+    Object.keys(byAuthor).forEach(phone => {
+      const contact = user.contacts.find(c => c.phone === phone);
+      const authorProfile = usersDb[phone] ? usersDb[phone].profile : null;
+      const displayName = contact ? contact.name : (authorProfile ? authorProfile.name : phone);
+      const photo = authorProfile ? authorProfile.photo : '';
+      const color = authorProfile ? authorProfile.color : (contact ? contact.color : '#2563eb');
+
+      html += `
+        <div class="story-item" onclick="openStoriesForAuthor('${escapeHtml(phone)}')">
+          <div class="story-ring">
+            <div class="avatar" style="background-color: ${color}">
+              ${photo ? `<img src="${photo}" alt="">` : getInitials(displayName)}
+            </div>
+          </div>
+          <div class="story-label">${escapeHtml(displayName)}</div>
+        </div>
+      `;
+    });
+
+    strip.innerHTML = html;
+    renderAvatar(document.getElementById('storyMyAvatarEl'), user.profile.photo, user.profile.color, user.profile.name);
+  }
+
+  window.openAddStoryModal = () => {
+    tempStoryImage = '';
+    tempStoryBgIdx = 0;
+    document.getElementById('storyForm').reset();
+    updateStoryPreview();
+    document.getElementById('addStoryModal').classList.add('open');
+  };
+
+  window.cycleStoryBg = () => {
+    tempStoryImage = '';
+    tempStoryBgIdx = (tempStoryBgIdx + 1) % storyGradients.length;
+    updateStoryPreview();
+  };
+
+  function updateStoryPreview() {
+    const box = document.getElementById('storyPreviewBox');
+    const txt = document.getElementById('storyCaptionInput').value.trim();
+    document.getElementById('storyPreviewText').textContent = txt || '...';
+    if (tempStoryImage) {
+      box.style.backgroundImage = `url(${tempStoryImage})`;
+    } else {
+      box.style.backgroundImage = storyGradients[tempStoryBgIdx];
+    }
+  }
+
+  document.getElementById('storyCaptionInput').addEventListener('input', updateStoryPreview);
+
+  document.getElementById('storyFileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      tempStoryImage = ev.target.result;
+      updateStoryPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('storyForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const user = getCurrentUser();
+    const caption = document.getElementById('storyCaptionInput').value.trim();
+    if (!caption && !tempStoryImage) return;
+
+    globalStories.push({
+      id: Date.now().toString(),
+      authorPhone: user.profile.phone,
+      caption,
+      image: tempStoryImage,
+      bg: storyGradients[tempStoryBgIdx],
+      createdAt: Date.now()
+    });
+    saveDb();
+    renderStoriesStrip();
+    closeModals();
+  });
+
+  window.openStoriesForAuthor = (authorPhone) => {
+    const valid = getActiveStories().filter(s => s.authorPhone === authorPhone);
+    if (!valid.length) return;
+    viewerStoriesList = valid;
+    viewerCurrentIdx = 0;
+    document.getElementById('storyViewer').classList.add('open');
+    showStorySlide();
+  };
+
+  function showStorySlide() {
+    clearInterval(storyTimer);
+    const story = viewerStoriesList[viewerCurrentIdx];
+    if (!story) {
+      closeStoryViewer();
+      return;
+    }
+
+    const user = getCurrentUser();
+    const isMine = story.authorPhone === user.profile.phone;
+    document.getElementById('deleteMyStoryBtn').classList.toggle('hidden', !isMine);
+
+    const authorUser = usersDb[story.authorPhone];
+    const contact = user.contacts.find(c => c.phone === story.authorPhone);
+    const authorName = isMine ? user.profile.name : (contact ? contact.name : (authorUser ? authorUser.profile.name : story.authorPhone));
+    const authorPhoto = authorUser ? authorUser.profile.photo : '';
+    const authorColor = authorUser ? authorUser.profile.color : '#2563eb';
+
+    renderAvatar(document.getElementById('storyViewerAvatar'), authorPhoto, authorColor, authorName);
+    document.getElementById('storyViewerAuthor').textContent = authorName;
+    document.getElementById('storyViewerTime').textContent = new Date(story.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    const canvas = document.getElementById('storyCanvas');
+    if (story.image) {
+      canvas.style.backgroundImage = `url(${story.image})`;
+    } else {
+      canvas.style.backgroundImage = story.bg || storyGradients[0];
+    }
+
+    const textEl = document.getElementById('storyTextOverlay');
+    if (story.caption) {
+      textEl.textContent = story.caption;
+      textEl.classList.remove('hidden');
+    } else {
+      textEl.classList.add('hidden');
+    }
+
+    const barsContainer = document.getElementById('storyProgressBars');
+    barsContainer.innerHTML = viewerStoriesList.map((_, idx) => `
+      <div class="story-bar-track">
+        <div class="story-bar-fill" id="sbar_${idx}" style="width: ${idx < viewerCurrentIdx ? '100%' : '0%'}"></div>
+      </div>
+    `).join('');
+
+    let progress = 0;
+    storyTimer = setInterval(() => {
+      progress += 2;
+      const bar = document.getElementById(`sbar_${viewerCurrentIdx}`);
+      if (bar) bar.style.width = `${progress}%`;
+      if (progress >= 100) {
+        nextStory();
+      }
+    }, 100);
+  }
+
+  window.nextStory = () => {
+    if (viewerCurrentIdx + 1 < viewerStoriesList.length) {
+      viewerCurrentIdx++;
+      showStorySlide();
+    } else {
+      closeStoryViewer();
+    }
+  };
+
+  window.prevStory = () => {
+    if (viewerCurrentIdx > 0) {
+      viewerCurrentIdx--;
+      showStorySlide();
+    } else {
+      showStorySlide();
+    }
+  };
+
+  window.deleteCurrentStory = () => {
+    const story = viewerStoriesList[viewerCurrentIdx];
+    if (!story) return;
+    globalStories = globalStories.filter(s => s.id !== story.id);
+    saveDb();
+    viewerStoriesList.splice(viewerCurrentIdx, 1);
+    renderStoriesStrip();
+    if (viewerStoriesList.length === 0) {
+      closeStoryViewer();
+    } else {
+      if (viewerCurrentIdx >= viewerStoriesList.length) viewerCurrentIdx = viewerStoriesList.length - 1;
+      showStorySlide();
+    }
+  };
+
+  window.closeStoryViewer = () => {
+    clearInterval(storyTimer);
+    document.getElementById('storyViewer').classList.remove('open');
+  };
+
+  // --- ПРОФИЛЬ В ШАПКЕ ---
   function renderHeaderProfile() {
     const p = getCurrentUser().profile;
     document.getElementById('headerMyName').textContent = p.name;
@@ -1477,15 +2083,17 @@
     if (newPhone !== oldPhone) {
       usersDb[newPhone] = user;
       delete usersDb[oldPhone];
+      globalStories.forEach(s => { if (s.authorPhone === oldPhone) s.authorPhone = newPhone; });
       activePhone = newPhone;
     }
 
     saveDb();
     renderHeaderProfile();
+    renderStoriesStrip();
     closeModals();
   });
 
-  // Группы
+  // --- ГРУППЫ ---
   function renderGroups() {
     const user = getCurrentUser();
     const bar = document.getElementById('groupsBar');
@@ -1505,7 +2113,7 @@
   window.selectGroup = (grp) => {
     activeGroup = grp;
     renderGroups();
-    renderContacts();
+    renderMainList();
   };
 
   window.openGroupModal = () => {
@@ -1522,20 +2130,84 @@
       activeGroup = name;
       saveDb();
       renderGroups();
-      renderContacts();
+      renderMainList();
       closeModals();
     } else {
       alert(t('groupExists'));
     }
   });
 
-  // Контакты
-  function renderContacts() {
+  // --- СПИСОК ЧАТОВ И КОНТАКТОВ ---
+  function getContactDisplayMedia(contact) {
+    const regUser = usersDb[contact.phone];
+    if (regUser && regUser.profile.photo) {
+      return { photo: regUser.profile.photo, color: regUser.profile.color };
+    }
+    return { photo: '', color: contact.color };
+  }
+
+  function renderMainList() {
     const user = getCurrentUser();
-    const list = document.getElementById('contactList');
+    const list = document.getElementById('mainList');
+    const q = searchQuery.toLowerCase();
+
+    if (mainTab === 'chats') {
+      // Вкладка ЧАТЫ: показываем контакты с перепиской + все остальные контакты для быстрого начала чата
+      const chatContacts = user.contacts
+        .filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q))
+        .map(c => {
+          const msgs = user.chats[c.phone] || [];
+          const lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+          return { contact: c, lastMsg };
+        })
+        .sort((a, b) => {
+          const tA = a.lastMsg ? a.lastMsg.timestamp : 0;
+          const tB = b.lastMsg ? b.lastMsg.timestamp : 0;
+          return tB - tA || a.contact.name.localeCompare(b.contact.name);
+        });
+
+      if (chatContacts.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">💬</div>
+            <h3>${escapeHtml(t('emptyChatsTitle'))}</h3>
+            <p>${escapeHtml(t('emptyChatsSub'))}</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = chatContacts.map(({ contact: c, lastMsg }) => {
+        const media = getContactDisplayMedia(c);
+        const timeStr = lastMsg ? new Date(lastMsg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+        const previewText = lastMsg
+          ? `${lastMsg.fromMe ? '✓ ' : ''}${lastMsg.text}`
+          : c.phone;
+
+        return `
+          <div class="contact-card">
+            <div class="avatar" style="background-color: ${media.color}" onclick="openChat('${c.id}')">
+              ${media.photo ? `<img src="${media.photo}" alt="">` : getInitials(c.name)}
+            </div>
+            <div class="contact-body" onclick="openChat('${c.id}')">
+              <div class="contact-top-line">
+                <div class="contact-title">${escapeHtml(c.name)}</div>
+                <span class="chat-time">${timeStr}</span>
+              </div>
+              <div class="contact-phone">${escapeHtml(previewText)}</div>
+            </div>
+            <div class="actions">
+              <a href="tel:${c.phone.replace(/[^+\d]/g, '')}" class="icon-btn call">📞</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    // Вкладка КОНТАКТЫ
     const filtered = user.contacts
       .filter(c => {
-        const q = searchQuery.toLowerCase();
         const match = c.name.toLowerCase().includes(q) || c.phone.includes(q);
         if (!match) return false;
         if (activeGroup === 'favorites') return c.favorite;
@@ -1565,30 +2237,137 @@
       return;
     }
 
-    list.innerHTML = filtered.map(c => `
-      <div class="contact-card">
-        <div class="avatar" style="background-color: ${c.color}">${getInitials(c.name)}</div>
-        <div class="contact-body" onclick="openEditContact('${c.id}')">
-          <div class="contact-title">${escapeHtml(c.name)}</div>
-          <div class="contact-phone">${escapeHtml(c.phone)}</div>
-          ${c.group ? `
-            <div class="contact-meta">
-              <span class="tag-group">${escapeHtml(c.group)}</span>
-            </div>
-          ` : ''}
+    list.innerHTML = filtered.map(c => {
+      const media = getContactDisplayMedia(c);
+      return `
+        <div class="contact-card">
+          <div class="avatar" style="background-color: ${media.color}" onclick="openChat('${c.id}')">
+            ${media.photo ? `<img src="${media.photo}" alt="">` : getInitials(c.name)}
+          </div>
+          <div class="contact-body" onclick="openChat('${c.id}')">
+            <div class="contact-title">${escapeHtml(c.name)}</div>
+            <div class="contact-phone">${escapeHtml(c.phone)}</div>
+            ${c.group ? `
+              <div class="contact-meta">
+                <span class="tag-group">${escapeHtml(c.group)}</span>
+              </div>
+            ` : ''}
+          </div>
+          <div class="actions">
+            <button type="button" class="icon-btn chat-btn" onclick="openChat('${c.id}')">💬</button>
+            <a href="tel:${c.phone.replace(/[^+\d]/g, '')}" class="icon-btn call">📞</a>
+            <button type="button" class="icon-btn fav ${c.favorite ? 'active' : ''}" onclick="toggleFav('${c.id}')">
+              ${c.favorite ? '★' : '☆'}
+            </button>
+            <button type="button" class="icon-btn" onclick="openEditContact('${c.id}')">✏️</button>
+            <button type="button" class="icon-btn del" onclick="removeContact('${c.id}')">🗑️</button>
+          </div>
         </div>
-        <div class="actions">
-          <a href="tel:${c.phone.replace(/[^+\d]/g, '')}" class="icon-btn call">📞</a>
-          <button type="button" class="icon-btn fav ${c.favorite ? 'active' : ''}" onclick="toggleFav('${c.id}')">
-            ${c.favorite ? '★' : '☆'}
-          </button>
-          <button type="button" class="icon-btn" onclick="openEditContact('${c.id}')">✏️</button>
-          <button type="button" class="icon-btn del" onclick="removeContact('${c.id}')">🗑️</button>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
+  // --- ЛИЧНЫЙ ЧАТ (СООБЩЕНИЯ) ---
+  window.openChat = (contactId) => {
+    const user = getCurrentUser();
+    const contact = user.contacts.find(c => c.id === contactId);
+    if (!contact) return;
+
+    activeChatContactId = contactId;
+    const media = getContactDisplayMedia(contact);
+
+    renderAvatar(document.getElementById('chatHeaderAvatar'), media.photo, media.color, contact.name);
+    document.getElementById('chatHeaderName').textContent = contact.name;
+    document.getElementById('chatHeaderPhone').textContent = contact.phone;
+    document.getElementById('chatCallBtn').href = `tel:${contact.phone.replace(/[^+\d]/g, '')}`;
+    document.getElementById('chatHeaderInfo').onclick = () => openEditContact(contact.id);
+
+    renderChatMessages();
+    document.getElementById('chatView').classList.remove('hidden');
+  };
+
+  window.closeChat = () => {
+    activeChatContactId = null;
+    document.getElementById('chatView').classList.add('hidden');
+    renderMainList();
+  };
+
+  function renderChatMessages() {
+    const user = getCurrentUser();
+    const contact = user.contacts.find(c => c.id === activeChatContactId);
+    if (!contact) return;
+
+    const box = document.getElementById('chatMessagesBox');
+    const msgs = user.chats[contact.phone] || [];
+
+    if (msgs.length === 0) {
+      box.innerHTML = `<div style="text-align:center; margin: auto; font-size: 12px; color: var(--text-muted); background: var(--bg-app); padding: 8px 14px; border-radius: 12px;">${escapeHtml(t('chatEmptyHint'))}</div>`;
+      return;
+    }
+
+    box.innerHTML = msgs.map(m => {
+      const time = new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      return `
+        <div class="msg-bubble ${m.fromMe ? 'out' : 'in'}">
+          <div>${escapeHtml(m.text)}</div>
+          <div class="msg-time">${time}</div>
+        </div>
+      `;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  document.getElementById('chatSendForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('chatMessageInput');
+    const text = input.value.trim();
+    if (!text || !activeChatContactId) return;
+
+    const user = getCurrentUser();
+    const contact = user.contacts.find(c => c.id === activeChatContactId);
+    if (!contact) return;
+
+    if (!user.chats[contact.phone]) user.chats[contact.phone] = [];
+    const now = Date.now();
+    user.chats[contact.phone].push({ fromMe: true, text, timestamp: now });
+
+    // Если собеседник зарегистрирован в этом браузере — доставляем ему входящее сообщение
+    const recipient = usersDb[contact.phone];
+    if (recipient && contact.phone !== user.profile.phone) {
+      if (!recipient.chats) recipient.chats = {};
+      if (!recipient.chats[user.profile.phone]) recipient.chats[user.profile.phone] = [];
+      recipient.chats[user.profile.phone].push({ fromMe: false, text, timestamp: now });
+
+      // Автоматически добавляем отправителя в контакты получателя, если его там нет
+      if (!recipient.contacts.some(c => c.phone === user.profile.phone)) {
+        recipient.contacts.push({
+          id: (now + 1).toString(),
+          name: user.profile.name,
+          phone: user.profile.phone,
+          group: '',
+          favorite: false,
+          color: user.profile.color
+        });
+      }
+    }
+
+    input.value = '';
+    saveDb();
+    renderChatMessages();
+  });
+
+  window.clearCurrentChat = () => {
+    if (!confirm(t('confirmClearChat'))) return;
+    const user = getCurrentUser();
+    const contact = user.contacts.find(c => c.id === activeChatContactId);
+    if (contact && user.chats[contact.phone]) {
+      delete user.chats[contact.phone];
+      saveDb();
+      renderChatMessages();
+    }
+  };
+
+  // --- ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ КОНТАКТОВ ---
   function fillGroupSelect(selectedGroup) {
     const user = getCurrentUser();
     const select = document.getElementById('contactGroupSelect');
@@ -1616,9 +2395,10 @@
     document.getElementById('contactModalTitle').textContent = t('editContactTitle');
     document.getElementById('contactModalHint').textContent = t('editContactHint');
 
+    const media = getContactDisplayMedia(c);
     const roBox = document.getElementById('readonlyUserBox');
     roBox.style.display = 'flex';
-    renderAvatar(document.getElementById('readonlyAvatar'), '', c.color, c.name);
+    renderAvatar(document.getElementById('readonlyAvatar'), media.photo, media.color, c.name);
     document.getElementById('readonlyOriginalName').textContent = c.name;
 
     document.getElementById('editContactId').value = c.id;
@@ -1639,9 +2419,18 @@
     if (id) {
       const idx = user.contacts.findIndex(c => c.id === id);
       if (idx !== -1) {
+        const oldPhone = user.contacts[idx].phone;
+        if (oldPhone !== phone && user.chats[oldPhone]) {
+          user.chats[phone] = user.chats[oldPhone];
+          delete user.chats[oldPhone];
+        }
         user.contacts[idx].name = name;
         user.contacts[idx].phone = phone;
         user.contacts[idx].group = group;
+        if (activeChatContactId === id) {
+          document.getElementById('chatHeaderName').textContent = name;
+          document.getElementById('chatHeaderPhone').textContent = phone;
+        }
       }
     } else {
       user.contacts.push({
@@ -1655,7 +2444,8 @@
     }
 
     saveDb();
-    renderContacts();
+    renderStoriesStrip();
+    renderMainList();
     closeModals();
   });
 
@@ -1665,7 +2455,7 @@
     if (c) {
       c.favorite = !c.favorite;
       saveDb();
-      renderContacts();
+      renderMainList();
     }
   };
 
@@ -1674,7 +2464,8 @@
     const user = getCurrentUser();
     user.contacts = user.contacts.filter(c => c.id !== id);
     saveDb();
-    renderContacts();
+    renderStoriesStrip();
+    renderMainList();
   };
 
   document.getElementById('openSettingsBtn').addEventListener('click', () => {
@@ -1694,7 +2485,7 @@
 
   document.getElementById('searchInput').addEventListener('input', (e) => {
     searchQuery = e.target.value;
-    renderContacts();
+    renderMainList();
   });
 
   function escapeHtml(str) {
