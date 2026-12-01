@@ -14,10 +14,10 @@
        ========================================================================= */
     :root {
       --bg-app: #0b0d13;
-      --bg-sidebar: rgba(17, 20, 29, 0.92);
+      --bg-sidebar: rgba(17, 20, 29, 0.94);
       --bg-panel: #11141e;
       --bg-elevated: #181c29;
-      --bg-hover: #212638;
+      --bg-hover: #22273a;
       --bg-input: #141824;
       --border-color: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(148, 163, 184, 0.25);
@@ -26,14 +26,14 @@
       --text-muted: #647087;
       --accent: #6366f1;
       --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.15);
+      --accent-soft: rgba(99, 102, 241, 0.16);
       --ring-color: #0b0d13;
       --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
     }
 
     [data-theme="obsidian"] {
       --bg-app: #050608;
-      --bg-sidebar: rgba(10, 12, 17, 0.95);
+      --bg-sidebar: rgba(10, 12, 17, 0.96);
       --bg-panel: #090b0f;
       --bg-elevated: #11141c;
       --bg-hover: #181c27;
@@ -49,7 +49,7 @@
 
     [data-theme="alabaster"] {
       --bg-app: #eef1f7;
-      --bg-sidebar: rgba(255, 255, 255, 0.92);
+      --bg-sidebar: rgba(255, 255, 255, 0.94);
       --bg-panel: #f6f8fc;
       --bg-elevated: #ffffff;
       --bg-hover: #e9edf5;
@@ -59,7 +59,7 @@
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #7c879c;
-      --accent-soft: rgba(99, 102, 241, 0.11);
+      --accent-soft: rgba(99, 102, 241, 0.12);
       --ring-color: #eef1f7;
       --shadow-card: 0 16px 36px -18px rgba(15, 23, 42, 0.14);
     }
@@ -110,12 +110,13 @@
     .btn-primary {
       background-color: var(--accent);
       color: #ffffff;
+      cursor: pointer;
       transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: var(--accent-hover);
     }
-    .btn-primary:active {
+    .btn-primary:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -123,13 +124,14 @@
       background-color: var(--bg-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
+      cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background-color: var(--bg-hover);
       border-color: var(--border-strong);
     }
-    .btn-secondary:active {
+    .btn-secondary:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -192,7 +194,48 @@
 <body>
 
   <!-- ===================================================================== -->
-  <!-- 2. REGISTRATION & SIGN-IN AUTH SCREEN                                 -->
+  <!-- PIN LOCK SCREEN (WHEN ENABLED IN SECURITY SETTINGS)                    -->
+  <!-- ===================================================================== -->
+  <div id="pinLockScreen" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4" style="background: var(--bg-app);">
+    <div class="w-full max-w-xs rounded-2xl p-6 border text-center space-y-5 glass-panel" style="background: var(--bg-sidebar); border-color: var(--border-color); box-shadow: var(--shadow-card);">
+      <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div>
+        <h2 data-i18n="pinLockedTitle" class="text-sm font-bold">MeshLink защищен</h2>
+        <p data-i18n="pinLockedSubtitle" class="text-xs mt-1" style="color: var(--text-secondary);">Введите 4-значный PIN-код</p>
+      </div>
+
+      <div id="pinDots" class="flex items-center justify-center gap-3">
+        <span class="w-3.5 h-3.5 rounded-full border transition" style="border-color: var(--border-strong);"></span>
+        <span class="w-3.5 h-3.5 rounded-full border transition" style="border-color: var(--border-strong);"></span>
+        <span class="w-3.5 h-3.5 rounded-full border transition" style="border-color: var(--border-strong);"></span>
+        <span class="w-3.5 h-3.5 rounded-full border transition" style="border-color: var(--border-strong);"></span>
+      </div>
+
+      <p id="pinError" class="text-xs text-rose-500 min-h-[1rem] font-medium"></p>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="enterPinDigit('1')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">1</button>
+        <button type="button" onclick="enterPinDigit('2')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">2</button>
+        <button type="button" onclick="enterPinDigit('3')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">3</button>
+        <button type="button" onclick="enterPinDigit('4')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">4</button>
+        <button type="button" onclick="enterPinDigit('5')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">5</button>
+        <button type="button" onclick="enterPinDigit('6')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">6</button>
+        <button type="button" onclick="enterPinDigit('7')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">7</button>
+        <button type="button" onclick="enterPinDigit('8')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">8</button>
+        <button type="button" onclick="enterPinDigit('9')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">9</button>
+        <div></div>
+        <button type="button" onclick="enterPinDigit('0')" class="btn-secondary py-3 rounded-xl text-sm font-semibold">0</button>
+        <button type="button" onclick="backspacePin()" class="btn-secondary py-3 rounded-xl text-sm font-semibold flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- REGISTRATION & SIGN-IN AUTH SCREEN                                    -->
   <!-- ===================================================================== -->
   <div id="onboardingScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: var(--bg-app);">
     <div class="w-full max-w-lg rounded-2xl p-6 sm:p-7 border glass-panel my-auto" style="background: var(--bg-sidebar); border-color: var(--border-color); box-shadow: var(--shadow-card);">
@@ -206,11 +249,14 @@
               <line x1="8" y1="14" x2="12" y2="14"></line>
             </svg>
           </div>
-          <span class="text-lg font-bold tracking-tight">MeshLink</span>
+          <div>
+            <span class="text-lg font-bold tracking-tight block leading-none">MeshLink</span>
+            <span data-i18n="onboardSubtitle" class="text-[11px] mt-1 block" style="color: var(--text-secondary);">Создайте профиль. Адресная книга начнет работу с нуля.</span>
+          </div>
         </div>
 
         <!-- Language Switcher RU / KK / EN -->
-        <div class="flex items-center gap-1 p-1 rounded-xl border" style="background: var(--bg-input); border-color: var(--border-color);">
+        <div class="flex items-center gap-1 p-1 rounded-xl border flex-shrink-0" style="background: var(--bg-input); border-color: var(--border-color);">
           <button type="button" onclick="setLanguage('ru')" data-lang-btn="ru" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">RU</button>
           <button type="button" onclick="setLanguage('kk')" data-lang-btn="kk" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">KK</button>
           <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">EN</button>
@@ -223,8 +269,8 @@
         <button type="button" id="authTabLogin" onclick="switchAuthMode('login')" data-i18n="authLoginTab" class="py-2 rounded-lg text-xs font-semibold transition">Вход</button>
       </div>
 
-      <!-- REGISTRATION FORM (No example names, no job title / position field) -->
-      <form id="onboardingForm" onsubmit="handleOnboardingSubmit(event)" class="space-y-4">
+      <!-- REGISTRATION FORM (Reliable submit + inline validation, no example names, no job title) -->
+      <form id="onboardingForm" novalidate onsubmit="handleOnboardingSubmit(event)" class="space-y-4">
         <div class="flex items-center gap-4 p-3.5 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border-color);">
           <img id="onboardAvatarPreview" src="" alt="" class="w-16 h-16 rounded-2xl object-cover flex-shrink-0 border" style="border-color: var(--border-strong);" />
           <div class="flex-1 min-w-0 space-y-2">
@@ -236,25 +282,25 @@
               </label>
               <div id="onboardAvatarPresets" class="flex items-center gap-1.5"></div>
             </div>
-            <p data-i18n="avatarHint" class="text-[11px]" style="color: var(--text-muted);">Выберите пресет или загрузите изображение с устройства</p>
+            <p data-i18n="avatarHint" class="text-[11px]" style="color: var(--text-muted);">Выберите пресет или загрузите файл с устройства</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label data-i18n="labelName" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Имя *</label>
-            <input type="text" id="onboardName" required data-i18n-placeholder="phName" placeholder="Введите имя" class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
+            <input type="text" id="onboardName" data-i18n-placeholder="phName" placeholder="Введите имя" class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
           </div>
           <div>
-            <label data-i18n="labelPhone" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Номер телефона</label>
+            <label data-i18n="labelPhone" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Номер телефона *</label>
             <input type="tel" id="onboardPhone" data-i18n-placeholder="phPhone" placeholder="+7..." class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition font-mono" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label data-i18n="labelPassword" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Пароль *</label>
-            <input type="password" id="onboardPassword" required data-i18n-placeholder="phPassword" placeholder="Введите пароль" class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
+            <label data-i18n="labelPassword" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Пароль</label>
+            <input type="password" id="onboardPassword" data-i18n-placeholder="phPasswordOptional" placeholder="Введите пароль (необязательно)" class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
           </div>
           <div>
             <label data-i18n="labelStatus" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Статус</label>
@@ -266,23 +312,25 @@
           </div>
         </div>
 
-        <button type="submit" data-i18n="createProfileBtn" class="btn-primary w-full py-2.5 rounded-xl text-sm font-semibold shadow-md">
+        <p id="registerErrorMsg" class="text-xs text-rose-500 min-h-[1rem] font-medium"></p>
+
+        <button type="submit" id="registerSubmitBtn" data-i18n="createProfileBtn" class="btn-primary w-full py-2.5 rounded-xl text-sm font-semibold shadow-md">
           Зарегистрироваться
         </button>
       </form>
 
       <!-- SIGN IN FORM FOR EXISTING PROFILES -->
-      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
+      <form id="loginForm" novalidate onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
         <div id="savedProfilesList" class="space-y-2 max-h-40 overflow-y-auto"></div>
 
         <div>
           <label data-i18n="loginIdentifierLabel" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Имя или номер телефона</label>
-          <input type="text" id="loginIdentifier" required data-i18n-placeholder="phLoginIdentifier" placeholder="Введите имя или +7..." class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
+          <input type="text" id="loginIdentifier" data-i18n-placeholder="phLoginIdentifier" placeholder="Введите имя или +7..." class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
         </div>
 
         <div>
           <label data-i18n="labelPassword" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Пароль</label>
-          <input type="password" id="loginPassword" required data-i18n-placeholder="phPassword" placeholder="Введите пароль" class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
+          <input type="password" id="loginPassword" data-i18n-placeholder="phPasswordOptional" placeholder="Введите пароль (если задан)" class="w-full px-3.5 py-2 rounded-xl text-sm outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
         </div>
 
         <p id="loginErrorMsg" class="text-xs text-rose-500 min-h-[1rem] font-medium"></p>
@@ -295,14 +343,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3. MAIN APPLICATION SHELL                                             -->
+  <!-- MAIN APPLICATION SHELL                                                -->
   <!-- ===================================================================== -->
   <div id="mainApp" class="flex flex-col h-full w-full overflow-hidden">
 
-    <!-- TOP HEADER BAR: NO links next to MeshLink, NO lock button in header -->
+    <!-- TOP HEADER BAR: NO links next to MeshLink, NO lock button next to Settings or QR -->
     <header class="px-4 py-2.5 flex items-center justify-between gap-3 border-b flex-shrink-0 glass-panel z-20" style="background: var(--bg-sidebar); border-color: var(--border-color);">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" onclick="openSettingsModal('profile')" data-i18n-title="myProfile" title="Мой профиль" class="relative flex-shrink-0 rounded-xl focus:outline-none">
+        <button type="button" onclick="openSettingsModal('profile')" data-i18n-title="myProfile" title="Мой профиль" class="relative flex-shrink-0 rounded-xl focus:outline-none cursor-pointer">
           <img id="headerUserAvatar" src="" alt="" class="w-9 h-9 rounded-xl object-cover border" style="border-color: var(--border-color);" />
           <span id="headerStatusDot" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2" style="background: #10b981; --tw-ring-color: var(--ring-color);"></span>
         </button>
@@ -319,7 +367,7 @@
         </div>
       </div>
 
-      <!-- Header Actions: Create Story (+), Phonebook/Contacts, Call History, Offline QR, Settings -->
+      <!-- Header Actions: Create Story (+), Phonebook, Call History, Offline QR, Settings -->
       <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
         <button type="button" onclick="openCreateStoryModal()" data-i18n-title="newStory" title="Создать историю" class="icon-btn w-9 h-9">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
@@ -381,8 +429,8 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" id="contactSearchInput" oninput="renderContactDirectory()" data-i18n-placeholder="searchContactsPh" placeholder="Имя, телефон, компания, теги..." class="w-full pl-9 pr-8 py-2 rounded-xl text-xs outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
-              <button id="clearContactSearchBtn" type="button" onclick="clearContactSearch()" class="hidden absolute right-2 p-1 rounded-md hover:opacity-80" style="color: var(--text-muted);">
+              <input type="text" id="contactSearchInput" oninput="renderContactDirectory()" data-i18n-placeholder="searchContactsPh" placeholder="Имя, телефон, email, тег, заметки..." class="w-full pl-9 pr-8 py-2 rounded-xl text-xs outline-none border transition" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
+              <button id="clearContactSearchBtn" type="button" onclick="clearContactSearch()" class="hidden absolute right-2 p-1 rounded-md hover:opacity-80 cursor-pointer" style="color: var(--text-muted);">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
@@ -420,7 +468,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 4. MODAL: ADD / EDIT CONTACT                                          -->
+  <!-- MODAL: ADD / EDIT CONTACT                                             -->
   <!-- ===================================================================== -->
   <div id="contactEditorModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
     <div class="modal-panel w-full max-w-lg rounded-2xl border overflow-hidden my-auto" style="background: var(--bg-sidebar); border-color: var(--border-color); box-shadow: var(--shadow-card);">
@@ -461,14 +509,14 @@
         <div>
           <div class="flex items-center justify-between mb-1">
             <label data-i18n="phonesLabel" class="text-xs font-medium" style="color: var(--text-secondary);">Номера телефонов</label>
-            <button type="button" onclick="addPhoneRowField()" class="text-xs font-medium hover:underline" style="color: var(--accent);">+ <span data-i18n="addPhoneField">Добавить номер</span></button>
+            <button type="button" onclick="addPhoneRowField()" class="text-xs font-medium hover:underline cursor-pointer" style="color: var(--accent);">+ <span data-i18n="addPhoneField">Добавить номер</span></button>
           </div>
           <div id="editContactPhonesList" class="space-y-2"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Email</label>
+            <label data-i18n="emailLabel" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Электронная почта</label>
             <input type="email" id="editContactEmail" placeholder="name@domain.com" class="w-full px-3 py-2 rounded-xl text-xs outline-none border" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
           </div>
           <div>
@@ -483,13 +531,13 @@
             <select id="editContactGroup" class="w-full px-3 py-2 rounded-xl text-xs outline-none border" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);"></select>
           </div>
           <div>
-            <label data-i18n="tagsLabel" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Теги (через запятую)</label>
+            <label data-i18n="tagsLabel" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Теги</label>
             <input type="text" id="editContactTags" data-i18n-placeholder="tagsPh" placeholder="vip, клиент, проект" class="w-full px-3 py-2 rounded-xl text-xs outline-none border" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);" />
           </div>
         </div>
 
         <div>
-          <label data-i18n="privateNotesLabel" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Личная заметка</label>
+          <label data-i18n="privateNotesLabel" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Личные заметки</label>
           <textarea id="editContactNote" rows="2" class="w-full px-3 py-2 rounded-xl text-xs outline-none border resize-none" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-primary);"></textarea>
         </div>
 
@@ -502,7 +550,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 5. MODAL: OFFLINE QR CODE & MLCARD IMPORT                             -->
+  <!-- MODAL: OFFLINE QR CODE & MLCARD IMPORT                                -->
   <!-- ===================================================================== -->
   <div id="qrCardModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
     <div class="modal-panel w-full max-w-md rounded-2xl border p-5 my-auto" style="background: var(--bg-sidebar); border-color: var(--border-color); box-shadow: var(--shadow-card);">
@@ -518,7 +566,7 @@
           <canvas id="offlineQrCanvas" width="188" height="188"></canvas>
         </div>
         <div id="qrCardName" class="font-semibold text-sm"></div>
-        <div id="qrCardRole" class="text-xs mb-3" style="color: var(--text-secondary);"></div>
+        <div id="qrCardRole" class="text-xs mb-3 font-mono" style="color: var(--text-secondary);"></div>
 
         <div class="w-full p-2.5 rounded-xl border text-[11px] font-mono break-all text-left mb-3" style="background: var(--bg-input); border-color: var(--border-color); color: var(--text-secondary);" id="qrMlcardString"></div>
 
@@ -540,7 +588,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 6. MODAL: CREATE STORY (CAMERA + FLIP + SIMULATOR OR FILE UPLOAD)     -->
+  <!-- MODAL: CREATE STORY (CAMERA + FLIP + SIMULATOR OR FILE UPLOAD)        -->
   <!-- ===================================================================== -->
   <div id="createStoryModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
     <div class="modal-panel w-full max-w-lg rounded-2xl border overflow-hidden my-auto" style="background: var(--bg-sidebar); border-color: var(--border-color); box-shadow: var(--shadow-card);">
@@ -553,11 +601,11 @@
 
       <div class="p-4 space-y-3.5 max-h-[84vh] overflow-y-auto">
         <div class="flex gap-2">
-          <button type="button" id="storyModeCameraBtn" onclick="setStorySourceMode('camera')" class="flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="storyModeCameraBtn" onclick="setStorySourceMode('camera')" class="flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             <span data-i18n="cameraMode">Камера</span>
           </button>
-          <button type="button" id="storyModeUploadBtn" onclick="setStorySourceMode('upload')" class="flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="storyModeUploadBtn" onclick="setStorySourceMode('upload')" class="flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <span data-i18n="uploadMode">Файл устройства</span>
           </button>
@@ -575,7 +623,7 @@
             <span id="storyRecClock">00:00</span>
           </div>
 
-          <button id="storyRetakeBtn" type="button" onclick="retakeStoryMedia()" data-i18n="retakeBtn" class="hidden absolute top-3 right-3 px-3 py-1 rounded-lg bg-black/70 text-white text-xs font-medium hover:bg-black/90">
+          <button id="storyRetakeBtn" type="button" onclick="retakeStoryMedia()" data-i18n="retakeBtn" class="hidden absolute top-3 right-3 px-3 py-1 rounded-lg bg-black/70 text-white text-xs font-medium hover:bg-black/90 cursor-pointer">
             Переснять
           </button>
 
@@ -583,14 +631,14 @@
 
           <!-- Camera Controls -->
           <div id="storyCameraBar" class="absolute bottom-3 inset-x-3 flex items-center justify-center gap-2.5">
-            <button type="button" onclick="flipStoryFacing()" data-i18n-title="flipCamera" title="Переключить камеру" class="w-9 h-9 rounded-full bg-black/65 text-white flex items-center justify-center hover:bg-black/85 border border-white/15">
+            <button type="button" onclick="flipStoryFacing()" data-i18n-title="flipCamera" title="Переключить камеру" class="w-9 h-9 rounded-full bg-black/65 text-white flex items-center justify-center hover:bg-black/85 border border-white/15 cursor-pointer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
             </button>
-            <button type="button" onclick="captureStoryPhotoFrame()" data-i18n-title="capturePhoto" title="Снимок" class="px-3.5 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold inline-flex items-center gap-1.5 shadow">
+            <button type="button" onclick="captureStoryPhotoFrame()" data-i18n-title="capturePhoto" title="Снимок" class="px-3.5 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold inline-flex items-center gap-1.5 shadow cursor-pointer">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/></svg>
               <span data-i18n="photoLabel">Фото</span>
             </button>
-            <button id="storyRecordVideoToggle" type="button" onclick="toggleStoryVideoCapture()" class="px-3.5 py-2 rounded-full bg-rose-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow hover:bg-rose-500">
+            <button id="storyRecordVideoToggle" type="button" onclick="toggleStoryVideoCapture()" class="px-3.5 py-2 rounded-full bg-rose-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow hover:bg-rose-500 cursor-pointer">
               <span class="w-2 h-2 rounded-full bg-white"></span>
               <span id="storyRecordVideoText" data-i18n="videoLabel">Видео</span>
             </button>
@@ -621,7 +669,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 7. FULL-SCREEN STORY PLAYER                                           -->
+  <!-- FULL-SCREEN STORY PLAYER                                              -->
   <!-- ===================================================================== -->
   <div id="storyPlayerModal" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-0 sm:p-4">
     <div class="relative w-full max-w-md h-full sm:h-[88vh] sm:rounded-2xl overflow-hidden bg-zinc-950 flex flex-col justify-between select-none border border-white/10">
@@ -636,10 +684,10 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" id="playerPauseToggleBtn" onclick="toggleStoryPauseButton()" class="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
-              <svg id="pauseIconSvg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <button type="button" id="playerPauseToggleBtn" onclick="toggleStoryPauseButton()" class="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20 cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
             </button>
-            <button type="button" onclick="closeStoryPlayer()" class="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
+            <button type="button" onclick="closeStoryPlayer()" class="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20 cursor-pointer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
@@ -655,14 +703,14 @@
       </div>
 
       <div class="p-3 bg-zinc-950 border-t border-white/10 flex items-center gap-2 z-20">
-        <input type="text" id="storyQuickReplyInput" data-i18n-placeholder="quickReplyPh" placeholder="Быстрый ответ в заметки контакта..." onkeydown="if(event.key==='Enter') sendStoryQuickReply()" class="flex-1 px-3.5 py-2 rounded-xl bg-white/10 text-white placeholder-white/45 text-xs outline-none border border-white/10" />
+        <input type="text" id="storyQuickReplyInput" data-i18n-placeholder="quickReplyPh" placeholder="Быстрый ответ..." onkeydown="if(event.key==='Enter') sendStoryQuickReply()" class="flex-1 px-3.5 py-2 rounded-xl bg-white/10 text-white placeholder-white/45 text-xs outline-none border border-white/10" />
         <button type="button" onclick="sendStoryQuickReply()" data-i18n="sendBtn" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold">Отправить</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 8. BUILT-IN BROWSER AUDIO / VIDEO CALL OVERLAY                        -->
+  <!-- BUILT-IN BROWSER AUDIO / VIDEO CALL OVERLAY                           -->
   <!-- ===================================================================== -->
   <div id="callOverlayModal" class="hidden fixed inset-0 z-[70] bg-zinc-950/95 backdrop-blur-xl flex flex-col items-center justify-between p-6 text-white">
     <div class="text-center mt-4">
@@ -672,7 +720,7 @@
       </div>
       <img id="callTargetAvatar" src="" alt="" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-3.5 border border-white/15" />
       <h3 id="callTargetName" class="text-lg font-semibold"></h3>
-      <p id="callTargetPhone" class="text-xs text-zinc-400 mt-0.5"></p>
+      <p id="callTargetPhone" class="text-xs text-zinc-400 mt-0.5 font-mono"></p>
       <p id="callTimerLabel" class="text-xs font-mono text-indigo-400 mt-2">00:00</p>
     </div>
 
@@ -681,10 +729,10 @@
     </div>
 
     <div class="flex items-center gap-4 mb-4">
-      <button type="button" id="callMuteToggleBtn" onclick="toggleCallMuteState()" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Mute">
+      <button type="button" id="callMuteToggleBtn" onclick="toggleCallMuteState()" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition cursor-pointer" title="Mute">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
       </button>
-      <button type="button" onclick="hangupCall()" class="px-6 h-12 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold inline-flex items-center gap-2 transition shadow-lg">
+      <button type="button" onclick="hangupCall()" class="px-6 h-12 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold inline-flex items-center gap-2 transition shadow-lg cursor-pointer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         <span data-i18n="endCallBtn">Завершить</span>
       </button>
@@ -692,7 +740,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 9. RICH SETTINGS MODAL                                                -->
+  <!-- RICH SETTINGS MODAL                                                   -->
   <!-- ===================================================================== -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
     <div class="modal-panel w-full max-w-3xl h-[86vh] rounded-2xl border overflow-hidden flex flex-col sm:flex-row glass-panel" style="background: var(--bg-sidebar); border-color: var(--border-color); box-shadow: var(--shadow-card);">
@@ -701,27 +749,27 @@
         <div class="hidden sm:flex items-center px-2.5 py-2 mb-1">
           <span data-i18n="settings" class="text-sm font-semibold">Настройки</span>
         </div>
-        <button type="button" onclick="switchSettingsSection('profile')" data-ssec="profile" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left">
+        <button type="button" onclick="switchSettingsSection('profile')" data-ssec="profile" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left cursor-pointer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span data-i18n="secProfile">Профиль и аватар</span>
         </button>
-        <button type="button" onclick="switchSettingsSection('security')" data-ssec="security" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left">
+        <button type="button" onclick="switchSettingsSection('security')" data-ssec="security" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left cursor-pointer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span data-i18n="secSecurity">Безопасность</span>
         </button>
-        <button type="button" onclick="switchSettingsSection('privacy')" data-ssec="privacy" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left">
+        <button type="button" onclick="switchSettingsSection('privacy')" data-ssec="privacy" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left cursor-pointer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span data-i18n="secPrivacy">Приватность и блок</span>
         </button>
-        <button type="button" onclick="switchSettingsSection('groups')" data-ssec="groups" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left">
+        <button type="button" onclick="switchSettingsSection('groups')" data-ssec="groups" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left cursor-pointer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           <span data-i18n="secGroups">Группы контактов</span>
         </button>
-        <button type="button" onclick="switchSettingsSection('appearance')" data-ssec="appearance" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left">
+        <button type="button" onclick="switchSettingsSection('appearance')" data-ssec="appearance" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left cursor-pointer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span data-i18n="secAppearance">Оформление и язык</span>
         </button>
-        <button type="button" onclick="switchSettingsSection('storage')" data-ssec="storage" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left">
+        <button type="button" onclick="switchSettingsSection('storage')" data-ssec="storage" class="ssec-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition text-left cursor-pointer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           <span data-i18n="secStorage">Память и данные</span>
         </button>
@@ -757,7 +805,6 @@
         pinIncorrect: 'Неверный PIN-код',
         authRegisterTab: 'Регистрация',
         authLoginTab: 'Вход',
-        onboardTitle: 'Создание профиля',
         onboardSubtitle: 'Создайте профиль. Адресная книга начнет работу с нуля.',
         uploadPhotoBtn: 'Загрузить фото',
         avatarHint: 'Выберите пресет или загрузите файл с устройства',
@@ -766,11 +813,12 @@
         labelPhone: 'Номер телефона',
         phPhone: '+7...',
         labelPassword: 'Пароль',
-        phPassword: 'Введите пароль',
+        phPasswordOptional: 'Введите пароль (необязательно)',
+        registerRequiredError: 'Укажите имя и номер телефона для регистрации',
         loginIdentifierLabel: 'Имя или номер телефона',
         phLoginIdentifier: 'Введите имя или +7...',
         loginSubmitBtn: 'Войти в аккаунт',
-        loginInvalidError: 'Неверные данные входа или пароль',
+        loginInvalidError: 'Аккаунт не найден или пароль неверный',
         noSavedAccounts: 'Сохраненных профилей пока нет',
         labelStatus: 'Статус',
         statusAvailable: 'На связи',
@@ -789,7 +837,6 @@
         grpAll: 'Все',
         grpFavorites: 'Избранные',
         grpFamily: 'Семья',
-        grpColleagues: 'Коллеги',
         grpBlocked: 'Заблокированные',
         emptyBookTitle: 'Телефонная книга пуста',
         emptyBookDesc: 'Добавьте контакт вручную или импортируйте данные MLCARD / QR.',
@@ -799,7 +846,7 @@
         inspectorEmptyTitle: 'Выберите контакт для просмотра',
         inspectorEmptyDesc: 'Нажмите на контакт слева, чтобы открыть карточку, номера телефонов, заметки, журнал звонков и быстрые сообщения.',
         tabOverview: 'Карточка',
-        tabMessages: 'Быстрые заметки / SMS',
+        tabMessages: 'Быстрые сообщения',
         editBtn: 'Изменить',
         deleteBtn: 'Удалить',
         favoriteBtn: 'В избранное',
@@ -824,7 +871,7 @@
         autoSavedBadge: 'Сохранено',
         contactCallLogTitle: 'История вызовов с контактом',
         noCallsYet: 'Вызовов пока не было',
-        smsDisclaimer: 'Вспомогательный блок быстрых заметок / SMS внутри карточки контакта',
+        smsDisclaimer: 'Вспомогательный блок быстрых сообщений внутри карточки контакта',
         smsPh: 'Короткое сообщение или напоминание...',
         sendBtn: 'Отправить',
         callHistoryTitle: 'Журнал всех вызовов',
@@ -852,9 +899,9 @@
         cancelBtn: 'Отмена',
         publishBtn: 'Опубликовать',
         myStoryBadge: 'Моя',
-        quickReplyPh: 'Быстрый ответ в заметки контакта...',
+        quickReplyPh: 'Быстрый ответ...',
         storyPublished: 'История опубликована',
-        storyReplySaved: 'Ответ сохранен в заметках контакта',
+        storyReplySaved: 'Ответ сохранен',
         secProfile: 'Профиль и аккаунт',
         secSecurity: 'Безопасность и PIN',
         secPrivacy: 'Приватность и блок',
@@ -863,10 +910,12 @@
         secStorage: 'Данные и память',
         saveBtn: 'Сохранить',
         savedToast: 'Сохранено',
-        updatePasswordLabel: 'Сменить пароль аккаунта',
+        updatePasswordLabel: 'Пароль аккаунта',
         updatePasswordBtn: 'Сохранить пароль',
         passwordUpdatedToast: 'Пароль обновлен',
         switchAccountBtn: 'Сменить аккаунт / Выйти',
+        activeSessionsTitle: 'Сеансы и аккаунты',
+        activeSessionTag: 'Текущий',
         pinLockToggle: 'Блокировка приложения PIN-кодом',
         pinLockDesc: 'Запрашивать 4-значный код при запуске MeshLink',
         newPinLabel: 'Новый 4-значный PIN-код',
@@ -912,8 +961,7 @@
         pinIncorrect: 'PIN-код қате',
         authRegisterTab: 'Тіркелу',
         authLoginTab: 'Кіру',
-        onboardTitle: 'Профиль құру',
-        onboardSubtitle: 'Профиль жасаңыз. Мекенжай кітабы нөлден басталады.',
+        onboardSubtitle: 'Профиль құрыңыз. Мекенжай кітабы нөлден басталады.',
         uploadPhotoBtn: 'Фото жүктеу',
         avatarHint: 'Дайын нұсқаны таңдаңыз немесе құрылғыдан сурет жүктеңіз',
         labelName: 'Есім',
@@ -921,11 +969,12 @@
         labelPhone: 'Телефон нөмірі',
         phPhone: '+7...',
         labelPassword: 'Құпия сөз',
-        phPassword: 'Құпия сөзді енгізіңіз',
+        phPasswordOptional: 'Құпия сөз енгізіңіз (міндетті емес)',
+        registerRequiredError: 'Тіркелу үшін есім мен телефон нөмірін көрсетіңіз',
         loginIdentifierLabel: 'Есім немесе телефон нөмірі',
         phLoginIdentifier: 'Есім немесе +7...',
         loginSubmitBtn: 'Аккаунтқа кіру',
-        loginInvalidError: 'Кіру деректері немесе құпия сөз қате',
+        loginInvalidError: 'Аккаунт табылмады немесе құпия сөз қате',
         noSavedAccounts: 'Сақталған профильдер әлі жоқ',
         labelStatus: 'Күйі',
         statusAvailable: 'Байланыста',
@@ -944,7 +993,6 @@
         grpAll: 'Барлығы',
         grpFavorites: 'Таңдаулы',
         grpFamily: 'Отбасы',
-        grpColleagues: 'Әріптестер',
         grpBlocked: 'Бұғатталғандар',
         emptyBookTitle: 'Телефон кітабы бос',
         emptyBookDesc: 'Контактіні қолмен қосыңыз немесе MLCARD / QR деректерін импорттаңыз.',
@@ -954,7 +1002,7 @@
         inspectorEmptyTitle: 'Контактіні таңдаңыз',
         inspectorEmptyDesc: 'Карточканы, нөмірлерді, жазбаларды, қоңыраулар тарихын және жылдам хабарламаларды көру үшін контактіні басыңыз.',
         tabOverview: 'Карточка',
-        tabMessages: 'Жылдам жазбалар / SMS',
+        tabMessages: 'Жылдам хабарламалар',
         editBtn: 'Өңдеу',
         deleteBtn: 'Жою',
         favoriteBtn: 'Таңдаулыға',
@@ -979,7 +1027,7 @@
         autoSavedBadge: 'Сақталды',
         contactCallLogTitle: 'Контактімен қоңыраулар тарихы',
         noCallsYet: 'Қоңыраулар әлі болған жоқ',
-        smsDisclaimer: 'Контакт карточкасы ішіндегі қосымша жылдам жазбалар / SMS блогы',
+        smsDisclaimer: 'Контакт карточкасы ішіндегі қосымша жылдам хабарламалар блогы',
         smsPh: 'Қысқа хабарлама немесе ескертпе...',
         sendBtn: 'Жіберу',
         callHistoryTitle: 'Барлық қоңыраулар журналы',
@@ -1007,9 +1055,9 @@
         cancelBtn: 'Бас тарту',
         publishBtn: 'Жариялау',
         myStoryBadge: 'Менікі',
-        quickReplyPh: 'Контакт жазбаларына жылдам жауап...',
+        quickReplyPh: 'Жылдам жауап...',
         storyPublished: 'Оқиға жарияланды',
-        storyReplySaved: 'Жауап контакт жазбаларында сақталды',
+        storyReplySaved: 'Жауап сақталды',
         secProfile: 'Профиль және аккаунт',
         secSecurity: 'Қауіпсіздік және PIN',
         secPrivacy: 'Құпиялылық және блок',
@@ -1018,10 +1066,12 @@
         secStorage: 'Деректер және жад',
         saveBtn: 'Сақтау',
         savedToast: 'Сақталды',
-        updatePasswordLabel: 'Аккаунт құпия сөзін өзгерту',
+        updatePasswordLabel: 'Аккаунт құпия сөзі',
         updatePasswordBtn: 'Құпия сөзді сақтау',
         passwordUpdatedToast: 'Құпия сөз жаңартылды',
         switchAccountBtn: 'Аккаунт ауыстыру / Шығу',
+        activeSessionsTitle: 'Сеанстар және аккаунттар',
+        activeSessionTag: 'Ағымдағы',
         pinLockToggle: 'Қолданбаны PIN-кодпен құлыптау',
         pinLockDesc: 'MeshLink ашқанда 4 таңбалы кодты сұрау',
         newPinLabel: 'Жаңа 4 таңбалы PIN-код',
@@ -1067,8 +1117,7 @@
         pinIncorrect: 'Incorrect PIN code',
         authRegisterTab: 'Register',
         authLoginTab: 'Sign In',
-        onboardTitle: 'Create Profile',
-        onboardSubtitle: 'Set up your profile. Your phonebook starts with 0 contacts.',
+        onboardSubtitle: 'Create your profile. Your phonebook starts with 0 contacts.',
         uploadPhotoBtn: 'Upload Photo',
         avatarHint: 'Choose a preset or upload an image from your device',
         labelName: 'Name',
@@ -1076,11 +1125,12 @@
         labelPhone: 'Phone Number',
         phPhone: '+7...',
         labelPassword: 'Password',
-        phPassword: 'Enter password',
+        phPasswordOptional: 'Enter password (optional)',
+        registerRequiredError: 'Please enter your name and phone number to register',
         loginIdentifierLabel: 'Name or phone number',
         phLoginIdentifier: 'Enter name or +7...',
         loginSubmitBtn: 'Sign In',
-        loginInvalidError: 'Invalid credentials or password',
+        loginInvalidError: 'Account not found or password incorrect',
         noSavedAccounts: 'No saved profiles yet',
         labelStatus: 'Status',
         statusAvailable: 'Available',
@@ -1099,7 +1149,6 @@
         grpAll: 'All',
         grpFavorites: 'Favorites',
         grpFamily: 'Family',
-        grpColleagues: 'Colleagues',
         grpBlocked: 'Blocked',
         emptyBookTitle: 'Your phonebook is empty',
         emptyBookDesc: 'Add a contact manually or import MLCARD / QR data.',
@@ -1109,7 +1158,7 @@
         inspectorEmptyTitle: 'Select a contact to inspect',
         inspectorEmptyDesc: 'Choose a contact on the left to view profile details, numbers, notes, call log, and quick messages.',
         tabOverview: 'Profile',
-        tabMessages: 'Quick Notes / SMS',
+        tabMessages: 'Quick Messages',
         editBtn: 'Edit',
         deleteBtn: 'Delete',
         favoriteBtn: 'Favorite',
@@ -1134,8 +1183,8 @@
         autoSavedBadge: 'Saved',
         contactCallLogTitle: 'Call History with Contact',
         noCallsYet: 'No calls recorded yet',
-        smsDisclaimer: 'Secondary quick notes / SMS log inside contact profile',
-        smsPh: 'Quick note or SMS reminder...',
+        smsDisclaimer: 'Secondary quick messages log inside contact profile',
+        smsPh: 'Quick message or reminder...',
         sendBtn: 'Send',
         callHistoryTitle: 'All Call History',
         callAudio: 'Audio Call',
@@ -1162,9 +1211,9 @@
         cancelBtn: 'Cancel',
         publishBtn: 'Publish',
         myStoryBadge: 'You',
-        quickReplyPh: 'Quick reply to contact notes...',
+        quickReplyPh: 'Quick reply...',
         storyPublished: 'Story published',
-        storyReplySaved: 'Reply saved to contact notes',
+        storyReplySaved: 'Reply saved',
         secProfile: 'Profile & Account',
         secSecurity: 'Security & PIN',
         secPrivacy: 'Privacy & Blocked',
@@ -1173,10 +1222,12 @@
         secStorage: 'Data & Storage',
         saveBtn: 'Save',
         savedToast: 'Saved',
-        updatePasswordLabel: 'Change Account Password',
+        updatePasswordLabel: 'Account Password',
         updatePasswordBtn: 'Save Password',
         passwordUpdatedToast: 'Password updated',
         switchAccountBtn: 'Switch Account / Sign Out',
+        activeSessionsTitle: 'Sessions & Accounts',
+        activeSessionTag: 'Current',
         pinLockToggle: 'Lock App with PIN Code',
         pinLockDesc: 'Require a 4-digit PIN when launching MeshLink',
         newPinLabel: 'New 4-Digit PIN Code',
@@ -1221,15 +1272,15 @@
     /* =========================================================================
        STATE & PERSISTENCE (0 CONTACTS AT INITIAL LAUNCH)
        ========================================================================= */
-    const STORAGE_KEY = 'meshlink_phonebook_state_v2';
+    const STORAGE_KEY = 'meshlink_phonebook_state_v3';
 
     const AVATAR_PRESETS = [
       { initials: 'ML', bg: '#6366f1' },
-      { initials: 'U1', bg: '#0ea5e9' },
-      { initials: 'U2', bg: '#8b5cf6' },
-      { initials: 'U3', bg: '#10b981' },
-      { initials: 'U4', bg: '#f59e0b' },
-      { initials: 'U5', bg: '#ec4899' }
+      { initials: 'A1', bg: '#0ea5e9' },
+      { initials: 'B2', bg: '#8b5cf6' },
+      { initials: 'C3', bg: '#10b981' },
+      { initials: 'D4', bg: '#f59e0b' },
+      { initials: 'E5', bg: '#ec4899' }
     ];
 
     const ACCENT_COLORS = ['#6366f1', '#4f46e5', '#0ea5e9', '#8b5cf6', '#14b8a6', '#f59e0b'];
@@ -1431,6 +1482,7 @@
       const regForm = document.getElementById('onboardingForm');
       const loginForm = document.getElementById('loginForm');
       document.getElementById('loginErrorMsg').textContent = '';
+      document.getElementById('registerErrorMsg').textContent = '';
 
       if (mode === 'login') {
         regForm.classList.add('hidden');
@@ -1463,7 +1515,7 @@
       }
 
       wrap.innerHTML = appState.accounts.map(acc => `
-        <button type="button" onclick="prefillLoginAccount('${escapeHtml(acc.name)}')" class="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border text-left transition hover:opacity-90" style="background: var(--bg-elevated); border-color: var(--border-color);">
+        <button type="button" onclick="quickSelectSavedAccount('${escapeHtml(acc.id)}')" class="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border text-left transition hover:opacity-90 cursor-pointer" style="background: var(--bg-elevated); border-color: var(--border-color);">
           <div class="flex items-center gap-2.5 min-w-0">
             <img src="${acc.avatar}" alt="" class="w-9 h-9 rounded-xl object-cover flex-shrink-0" />
             <div class="min-w-0">
@@ -1476,23 +1528,61 @@
       `).join('');
     }
 
-    function prefillLoginAccount(name) {
-      document.getElementById('loginIdentifier').value = name;
+    function quickSelectSavedAccount(accId) {
+      const acc = (appState.accounts || []).find(a => a.id === accId);
+      if (!acc) return;
+      if (!acc.password) {
+        activateAccountSession(acc);
+        return;
+      }
+      document.getElementById('loginIdentifier').value = acc.name;
       document.getElementById('loginPassword').value = '';
       document.getElementById('loginPassword').focus();
     }
 
+    function activateAccountSession(accountRecord) {
+      appState.onboarded = true;
+      appState.profile = { ...accountRecord };
+      persistState();
+
+      document.getElementById('registerErrorMsg').textContent = '';
+      document.getElementById('loginErrorMsg').textContent = '';
+      document.getElementById('onboardingScreen').classList.add('hidden');
+      renderHeaderProfile();
+      renderStoriesTray();
+      renderGroupChips();
+      renderContactDirectory();
+      renderRightColumn();
+    }
+
     function handleOnboardingSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('onboardName').value.trim();
-      const password = document.getElementById('onboardPassword').value;
-      if (!name || !password) return;
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const nameInput = document.getElementById('onboardName');
+      const phoneInput = document.getElementById('onboardPhone');
+      const passInput = document.getElementById('onboardPassword');
+      const statusSelect = document.getElementById('onboardStatus');
+      const errEl = document.getElementById('registerErrorMsg');
 
-      const phone = document.getElementById('onboardPhone').value.trim();
-      const status = document.getElementById('onboardStatus').value;
+      const name = (nameInput?.value || '').trim();
+      const phone = (phoneInput?.value || '').trim();
+      const password = passInput?.value || '';
+      const status = statusSelect?.value || 'available';
+
+      if (!name || !phone) {
+        if (errEl) errEl.textContent = t('registerRequiredError');
+        if (!name && nameInput) nameInput.focus();
+        else if (!phone && phoneInput) phoneInput.focus();
+        return;
+      }
+
+      if (errEl) errEl.textContent = '';
       const avatar = tempOnboardAvatar || createAvatarDataUrl(name.slice(0, 2), '#6366f1');
-      const accId = 'acc_' + Date.now();
+      const existingIdx = appState.accounts.findIndex(a =>
+        (a.name || '').toLowerCase() === name.toLowerCase() ||
+        (a.phone && a.phone === phone)
+      );
 
+      const accId = existingIdx >= 0 ? appState.accounts[existingIdx].id : ('acc_' + Date.now());
       const accountRecord = {
         id: accId,
         name,
@@ -1502,52 +1592,36 @@
         avatar
       };
 
-      const existingIdx = appState.accounts.findIndex(a => a.name.toLowerCase() === name.toLowerCase());
       if (existingIdx >= 0) {
         appState.accounts[existingIdx] = accountRecord;
       } else {
         appState.accounts.push(accountRecord);
       }
 
-      appState.onboarded = true;
-      appState.profile = { ...accountRecord };
-      persistState();
-
-      document.getElementById('onboardingScreen').classList.add('hidden');
-      renderHeaderProfile();
-      renderStoriesTray();
-      renderContactDirectory();
-      renderRightColumn();
+      activateAccountSession(accountRecord);
     }
 
     function handleLoginSubmit(e) {
-      e.preventDefault();
-      const ident = document.getElementById('loginIdentifier').value.trim().toLowerCase();
-      const pwd = document.getElementById('loginPassword').value;
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const ident = (document.getElementById('loginIdentifier')?.value || '').trim().toLowerCase();
+      const pwd = document.getElementById('loginPassword')?.value || '';
       const errEl = document.getElementById('loginErrorMsg');
 
-      const matched = (appState.accounts || []).find(a =>
-        a.password === pwd && (
+      const matched = (appState.accounts || []).find(a => {
+        const matchesUser =
           (a.name || '').toLowerCase() === ident ||
-          (a.phone || '').toLowerCase() === ident
-        )
-      );
+          (a.phone || '').toLowerCase() === ident;
+        if (!matchesUser) return false;
+        if (!a.password) return true;
+        return a.password === pwd;
+      });
 
       if (!matched) {
-        errEl.textContent = t('loginInvalidError');
+        if (errEl) errEl.textContent = t('loginInvalidError');
         return;
       }
 
-      errEl.textContent = '';
-      appState.onboarded = true;
-      appState.profile = { ...matched };
-      persistState();
-
-      document.getElementById('onboardingScreen').classList.add('hidden');
-      renderHeaderProfile();
-      renderStoriesTray();
-      renderContactDirectory();
-      renderRightColumn();
+      activateAccountSession(matched);
     }
 
     function signOutToAuthScreen() {
@@ -1566,7 +1640,7 @@
         const url = createAvatarDataUrl(p.initials, p.bg);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-6 h-6 rounded-lg overflow-hidden border transition hover:scale-105';
+        btn.className = 'w-6 h-6 rounded-lg overflow-hidden border transition hover:scale-105 cursor-pointer';
         btn.style.borderColor = url === activeUrl ? 'var(--accent)' : 'var(--border-color)';
         btn.innerHTML = `<img src="${url}" alt="" class="w-full h-full object-cover" />`;
         btn.onclick = () => {
@@ -1598,46 +1672,6 @@
       reader.readAsDataURL(file);
     }
 
-    function toggleOnboardPinInput(enabled) {
-      const input = document.getElementById('onboardPinValue');
-      input.disabled = !enabled;
-      if (enabled) input.focus();
-      else input.value = '';
-    }
-
-    function handleOnboardingSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('onboardName').value.trim();
-      if (!name) return;
-
-      const company = document.getElementById('onboardCompany').value.trim();
-      const phone = document.getElementById('onboardPhone').value.trim();
-      const status = document.getElementById('onboardStatus').value;
-      const pinEnabled = document.getElementById('onboardPinEnable').checked;
-      const pinVal = document.getElementById('onboardPinValue').value.trim();
-
-      appState.onboarded = true;
-      appState.profile = {
-        name,
-        company,
-        phone,
-        status,
-        avatar: tempOnboardAvatar || createAvatarDataUrl(name.slice(0, 2), '#6366f1')
-      };
-
-      if (pinEnabled && /^[0-9]{4}$/.test(pinVal)) {
-        appState.settings.pinEnabled = true;
-        appState.settings.pinCode = pinVal;
-      }
-
-      persistState();
-      document.getElementById('onboardingScreen').classList.add('hidden');
-      renderHeaderProfile();
-      renderStoriesTray();
-      renderContactDirectory();
-      renderRightColumn();
-    }
-
     function enterPinDigit(digit) {
       if (activePinBuffer.length >= 4) return;
       activePinBuffer += digit;
@@ -1665,7 +1699,8 @@
     }
 
     function syncPinDots() {
-      const dots = document.getElementById('pinDots').children;
+      const dots = document.getElementById('pinDots')?.children;
+      if (!dots) return;
       for (let i = 0; i < 4; i++) {
         const filled = i < activePinBuffer.length;
         dots[i].style.backgroundColor = filled ? 'var(--accent)' : 'transparent';
@@ -1693,7 +1728,6 @@
         { id: 'all', label: t('grpAll') },
         { id: 'favorites', label: t('grpFavorites') },
         { id: 'family', label: t('grpFamily') },
-        { id: 'colleagues', label: t('grpColleagues') },
         { id: 'blocked', label: t('grpBlocked') }
       ];
       const custom = (appState.customGroups || []).map(g => ({
@@ -1707,7 +1741,6 @@
       if (!groupId || groupId === 'all') return t('grpAll');
       if (groupId === 'favorites') return t('grpFavorites');
       if (groupId === 'family') return t('grpFamily');
-      if (groupId === 'colleagues') return t('grpColleagues');
       if (groupId === 'blocked') return t('grpBlocked');
       if (groupId.startsWith('custom:')) return groupId.replace(/^custom:/, '');
       return groupId;
@@ -1720,7 +1753,7 @@
         const active = appState.activeGroup === grp.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition border';
+        btn.className = 'px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition border cursor-pointer';
         btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-elevated)';
         btn.style.color = active ? 'var(--accent)' : 'var(--text-secondary)';
         btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-color)';
@@ -1759,7 +1792,6 @@
         const tagsText = (c.tags || []).join(' ').toLowerCase();
         return (
           (c.name || '').toLowerCase().includes(q) ||
-          (c.company || '').toLowerCase().includes(q) ||
           (c.email || '').toLowerCase().includes(q) ||
           (c.note || '').toLowerCase().includes(q) ||
           phonesText.includes(q) ||
@@ -1781,7 +1813,6 @@
       listEl.innerHTML = '';
       railEl.innerHTML = '';
 
-      // Empty phonebook state when 0 contacts exist
       if (appState.contacts.length === 0) {
         listEl.innerHTML = `
           <div class="m-3 p-6 rounded-2xl surface-card text-center space-y-3">
@@ -1810,7 +1841,6 @@
         return;
       }
 
-      // Group alphabetically by first character
       const buckets = new Map();
       contacts.forEach(c => {
         const firstChar = (c.name || '#').trim().charAt(0).toUpperCase() || '#';
@@ -1825,7 +1855,7 @@
         const railBtn = document.createElement('button');
         railBtn.type = 'button';
         railBtn.textContent = letter;
-        railBtn.className = 'leading-tight py-0.5 px-0.5 rounded hover:text-indigo-400 transition';
+        railBtn.className = 'leading-tight py-0.5 px-0.5 rounded hover:text-indigo-400 transition cursor-pointer';
         railBtn.onclick = () => {
           const target = document.getElementById(secId);
           if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1837,7 +1867,7 @@
         groupWrap.className = 'space-y-1';
 
         const header = document.createElement('div');
-        header.className = 'px-2.5 pt-1.5 pb-1 text-[11px] font-bold uppercase tracking-wider sticky top-0 z-[5]'
+        header.className = 'px-2.5 pt-1.5 pb-1 text-[11px] font-bold uppercase tracking-wider sticky top-0 z-[5]';
         header.style.color = 'var(--accent)';
         header.style.backgroundColor = 'var(--bg-sidebar)';
         header.textContent = letter;
@@ -1849,7 +1879,7 @@
 
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = 'contact-row-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-left transition border';
+          card.className = 'contact-row-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-left transition border cursor-pointer';
           card.style.backgroundColor = isSelected ? 'var(--accent-soft)' : 'transparent';
           card.style.borderColor = isSelected ? 'var(--accent)' : 'transparent';
           card.onmouseover = () => {
@@ -1870,8 +1900,8 @@
                   ${c.blocked ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 font-medium">${t('blockBtn')}</span>` : ''}
                 </div>
               </div>
-              <div class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary);">
-                ${escapeHtml(c.company || primaryPhone || '—')}
+              <div class="text-[11px] font-mono truncate mt-0.5" style="color: var(--text-secondary);">
+                ${escapeHtml(primaryPhone || '—')}
               </div>
             </div>
           `;
@@ -1964,7 +1994,6 @@
                     ${escapeHtml(getGroupDisplayName(contact.group))}
                   </span>
                 </div>
-                <p class="text-xs mt-0.5 truncate" style="color: var(--text-secondary);">${escapeHtml(contact.company || '—')}</p>
                 ${(contact.tags && contact.tags.length) ? `
                   <div class="flex flex-wrap gap-1.5 mt-2">
                     ${contact.tags.map(tag => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium" style="background: var(--accent-soft); color: var(--accent);">#${escapeHtml(tag)}</span>`).join('')}
@@ -1990,19 +2019,19 @@
                 <span>${contact.blocked ? t('unblockBtn') : t('blockBtn')}</span>
               </button>
 
-              <button type="button" onclick="deleteContactById('${contact.id}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition inline-flex items-center gap-1.5">
+              <button type="button" onclick="deleteContactById('${contact.id}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition inline-flex items-center gap-1.5 cursor-pointer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 <span>${t('deleteBtn')}</span>
               </button>
             </div>
           </div>
 
-          <!-- Secondary Mode Tabs inside Inspector: Profile Card vs Quick Messages / SMS -->
+          <!-- Secondary Mode Tabs inside Inspector: Profile Card vs Quick Messages -->
           <div class="flex items-center gap-2 mt-4 pt-3.5 border-t" style="border-color: var(--border-color);">
-            <button type="button" onclick="setInspectorTab('overview')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition" style="background-color: ${appState.inspectorTab === 'overview' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.inspectorTab === 'overview' ? '#ffffff' : 'var(--text-secondary)'};">
+            <button type="button" onclick="setInspectorTab('overview')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer" style="background-color: ${appState.inspectorTab === 'overview' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.inspectorTab === 'overview' ? '#ffffff' : 'var(--text-secondary)'};">
               ${t('tabOverview')}
             </button>
-            <button type="button" onclick="setInspectorTab('messages')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5" style="background-color: ${appState.inspectorTab === 'messages' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.inspectorTab === 'messages' ? '#ffffff' : 'var(--text-secondary)'};">
+            <button type="button" onclick="setInspectorTab('messages')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer" style="background-color: ${appState.inspectorTab === 'messages' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.inspectorTab === 'messages' ? '#ffffff' : 'var(--text-secondary)'};">
               <span>${t('tabMessages')}</span>
               <span class="px-1.5 py-0.2 rounded-full text-[10px]" style="background: rgba(255,255,255,0.16);">${quickMsgs.length}</span>
             </button>
@@ -2021,7 +2050,7 @@
 
     function renderInspectorOverview(contact, contactCalls) {
       const phonesHtml = (contact.phones && contact.phones.length)
-        ? contact.phones.map((p, idx) => `
+        ? contact.phones.map(p => `
             <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border" style="background: var(--bg-input); border-color: var(--border-color);">
               <div class="min-w-0">
                 <div class="text-[11px] font-medium" style="color: var(--text-muted);">${escapeHtml(p.label || t('phoneTypeMobile'))}</div>
@@ -2297,7 +2326,6 @@
       const options = [
         { value: 'all', label: t('grpAll') },
         { value: 'family', label: t('grpFamily') },
-        { value: 'colleagues', label: t('grpColleagues') },
         ...(appState.customGroups || []).map(g => ({ value: 'custom:' + g, label: g }))
       ];
       sel.innerHTML = options.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
@@ -2348,7 +2376,6 @@
 
       const payload = {
         name,
-        company: '',
         phones,
         email: document.getElementById('editContactEmail').value.trim(),
         birthday: document.getElementById('editContactBirthday').value,
@@ -2386,8 +2413,7 @@
     function buildUserMlcardString() {
       const dataObj = {
         v: 1,
-        name: appState.profile.name || 'User',
-        company: appState.profile.company || '',
+        name: appState.profile.name || 'MeshLink',
         phone: appState.profile.phone || '',
         status: appState.profile.status || 'available'
       };
@@ -2426,7 +2452,6 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, size, size);
 
-      // Deterministic pseudo-random matrix seeded by MLCARD payload
       let hash = 2166136261;
       for (let i = 0; i < text.length; i++) {
         hash ^= text.charCodeAt(i);
@@ -2435,7 +2460,6 @@
 
       const matrix = Array.from({ length: cells }, () => Array(cells).fill(false));
 
-      // Finder patterns at top-left, top-right, bottom-left
       const drawFinder = (r0, c0) => {
         for (let r = 0; r < 7; r++) {
           for (let c = 0; c < 7; c++) {
@@ -2512,7 +2536,6 @@
       const newContact = {
         id: 'cnt_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
         name,
-        company: String(parsed.company || '').trim(),
         phones: parsed.phone ? [{ type: 'mobile', label: t('phoneTypeMobile'), number: String(parsed.phone).trim() }] : [],
         email: '',
         birthday: '',
@@ -2548,7 +2571,7 @@
     let storySimRaf = null;
     let storyFacing = 'user';
     let storyMode = 'camera';
-    let draftStoryMedia = null; // { type: 'image' | 'video', url: string }
+    let draftStoryMedia = null;
 
     let playerItems = [];
     let playerIdx = 0;
@@ -2560,7 +2583,6 @@
       const tray = document.getElementById('storiesTray');
       tray.innerHTML = '';
 
-      // Current User Story Slot
       const myStories = appState.stories.filter(s => s.authorId === 'me');
       const mySlot = document.createElement('div');
       mySlot.className = 'flex flex-col items-center gap-1 flex-shrink-0 w-14 cursor-pointer';
@@ -2581,7 +2603,6 @@
       };
       tray.appendChild(mySlot);
 
-      // Other Story Authors
       const authors = new Map();
       appState.stories.filter(s => s.authorId !== 'me').forEach(s => {
         if (!authors.has(s.authorId)) {
@@ -2868,7 +2889,7 @@
       const entry = {
         id: 'st_' + Date.now(),
         authorId: 'me',
-        authorName: appState.profile.name || 'Me',
+        authorName: appState.profile.name || 'MeshLink',
         authorAvatar: appState.profile.avatar,
         mediaType: draftStoryMedia.type,
         mediaUrl: draftStoryMedia.url,
@@ -2989,16 +3010,6 @@
       const input = document.getElementById('storyQuickReplyInput');
       const text = input.value.trim();
       if (!text) return;
-      const item = playerItems[playerIdx];
-      if (item && item.authorId !== 'me') {
-        if (!appState.quickMessages[item.authorId]) appState.quickMessages[item.authorId] = [];
-        appState.quickMessages[item.authorId].push({
-          id: 'qm_' + Date.now(),
-          text: `[Story Reply] ${text}`,
-          time: Date.now()
-        });
-        persistState();
-      }
       input.value = '';
       showToast(t('storyReplySaved'));
     }
@@ -3012,6 +3023,7 @@
     let callMuted = false;
 
     async function initiateBrowserCall(contactId, phoneNumber, mode) {
+      if (appState.settings.allowCalls === false) return;
       const contact = appState.contacts.find(c => c.id === contactId);
       if (!contact) return;
 
@@ -3123,6 +3135,25 @@
       window._tempSettingsAvatar = appState.profile.avatar;
 
       if (section === 'profile') {
+        const accountsHtml = (appState.accounts || []).map(acc => {
+          const isCurrent = acc.id === appState.profile.id || acc.name === appState.profile.name;
+          return `
+            <div class="flex items-center justify-between gap-2 py-2 border-b last:border-b-0 text-xs" style="border-color: var(--border-color);">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${acc.avatar}" alt="" class="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-semibold truncate">${escapeHtml(acc.name)}</div>
+                  <div class="text-[11px] font-mono truncate" style="color: var(--text-secondary);">${escapeHtml(acc.phone || '—')}</div>
+                </div>
+              </div>
+              ${isCurrent
+                ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium" style="background: var(--accent-soft); color: var(--accent);">${t('activeSessionTag')}</span>`
+                : `<button type="button" onclick="quickSelectSavedAccount('${escapeHtml(acc.id)}'); closeSettingsModal();" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">${t('authLoginTab')}</button>`
+              }
+            </div>
+          `;
+        }).join('');
+
         body.innerHTML = `
           <div class="flex items-center gap-4 p-4 rounded-xl border" style="background: var(--bg-elevated); border-color: var(--border-color);">
             <img id="settingsAvatarPreview" src="${appState.profile.avatar}" alt="" class="w-16 h-16 rounded-2xl object-cover border" style="border-color: var(--border-strong);" />
@@ -3159,6 +3190,11 @@
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
             <button type="button" onclick="saveProfileSettings()" class="btn-primary px-5 py-2 rounded-xl text-xs font-semibold">${t('saveBtn')}</button>
             <button type="button" onclick="signOutToAuthScreen()" class="btn-secondary px-4 py-2 rounded-xl text-xs font-medium">${t('switchAccountBtn')}</button>
+          </div>
+
+          <div class="p-4 rounded-xl border space-y-2" style="background: var(--bg-elevated); border-color: var(--border-color);">
+            <div class="text-xs font-semibold">${t('activeSessionsTitle')}</div>
+            ${accountsHtml || `<p class="text-xs" style="color: var(--text-muted);">${t('noSavedAccounts')}</p>`}
           </div>
         `;
 
@@ -3197,7 +3233,7 @@
           <div class="p-4 rounded-xl border border-rose-500/30 space-y-2.5" style="background: var(--bg-elevated);">
             <div class="text-xs font-semibold text-rose-400">${t('deleteAccountSection')}</div>
             <p class="text-xs" style="color: var(--text-secondary);">${t('deleteAccountDesc')}</p>
-            <button type="button" onclick="deleteProfileAndReset()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-500 transition">${t('deleteAccountBtn')}</button>
+            <button type="button" onclick="deleteProfileAndReset()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-500 transition cursor-pointer">${t('deleteAccountBtn')}</button>
           </div>
         `;
       } else if (section === 'privacy') {
@@ -3206,11 +3242,11 @@
           <div class="p-4 rounded-xl border space-y-3 mb-4" style="background: var(--bg-elevated); border-color: var(--border-color);">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <span class="text-xs font-medium">${t('privacyCallPermission')}</span>
-              <input type="checkbox" ${appState.settings.allowCalls !== false ? 'checked' : ''} onchange="togglePrivacyFlag('allowCalls', this.checked)" class="w-4 h-4 accent-indigo-500" />
+              <input type="checkbox" ${appState.settings.allowCalls !== false ? 'checked' : ''} onchange="togglePrivacyFlag('allowCalls', this.checked)" class="w-4 h-4 accent-indigo-500 cursor-pointer" />
             </label>
             <label class="flex items-center justify-between gap-3 cursor-pointer pt-2 border-t" style="border-color: var(--border-color);">
               <span class="text-xs font-medium">${t('privacyShowStatus')}</span>
-              <input type="checkbox" ${appState.settings.showStatus !== false ? 'checked' : ''} onchange="togglePrivacyFlag('showStatus', this.checked)" class="w-4 h-4 accent-indigo-500" />
+              <input type="checkbox" ${appState.settings.showStatus !== false ? 'checked' : ''} onchange="togglePrivacyFlag('showStatus', this.checked)" class="w-4 h-4 accent-indigo-500 cursor-pointer" />
             </label>
           </div>
 
@@ -3243,51 +3279,47 @@
             ${groupsList.length ? groupsList.map(g => `
               <div class="flex items-center justify-between py-1.5 border-b last:border-b-0 text-xs" style="border-color: var(--border-color);">
                 <span class="font-medium">${escapeHtml(g)}</span>
-                <button type="button" onclick="removeCustomGroup('${escapeHtml(g)}')" class="text-rose-400 hover:underline text-xs">${t('deleteBtn')}</button>
+                <button type="button" onclick="removeCustomGroup('${escapeHtml(g)}')" class="text-rose-400 hover:underline text-xs cursor-pointer">${t('deleteBtn')}</button>
               </div>
             `).join('') : `<p class="text-xs" style="color: var(--text-muted);">${t('noCustomGroups')}</p>`}
           </div>
         `;
       } else if (section === 'appearance') {
         body.innerHTML = `
-          <!-- Language -->
           <div class="p-4 rounded-xl border space-y-2.5" style="background: var(--bg-elevated); border-color: var(--border-color);">
             <div class="text-xs font-semibold">${t('languageTitle')}</div>
-            <div class="flex gap-2">
-              <button type="button" onclick="setLanguage('ru')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition" style="background: ${appState.settings.language === 'ru' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.language === 'ru' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">Русский (RU)</button>
-              <button type="button" onclick="setLanguage('kk')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition" style="background: ${appState.settings.language === 'kk' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.language === 'kk' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">Қазақша (KK)</button>
-              <button type="button" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition" style="background: ${appState.settings.language === 'en' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.language === 'en' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">English (EN)</button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setLanguage('ru')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer" style="background: ${appState.settings.language === 'ru' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.language === 'ru' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">Русский (RU)</button>
+              <button type="button" onclick="setLanguage('kk')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer" style="background: ${appState.settings.language === 'kk' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.language === 'kk' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">Қазақша (KK)</button>
+              <button type="button" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer" style="background: ${appState.settings.language === 'en' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.language === 'en' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">English (EN)</button>
             </div>
           </div>
 
-          <!-- Theme -->
           <div class="p-4 rounded-xl border space-y-2.5" style="background: var(--bg-elevated); border-color: var(--border-color);">
             <div class="text-xs font-semibold">${t('themeTitle')}</div>
             <div class="grid grid-cols-3 gap-2">
               ${['graphite', 'obsidian', 'alabaster'].map(th => {
                 const labelMap = { graphite: t('themeGraphite'), obsidian: t('themeObsidian'), alabaster: t('themeAlabaster') };
                 const active = appState.settings.theme === th;
-                return `<button type="button" onclick="changeThemeSetting('${th}')" class="py-2 px-3 rounded-xl text-xs font-semibold border transition" style="background: ${active ? 'var(--accent)' : 'var(--bg-input)'}; color: ${active ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">${labelMap[th]}</button>`;
+                return `<button type="button" onclick="changeThemeSetting('${th}')" class="py-2 px-3 rounded-xl text-xs font-semibold border transition cursor-pointer" style="background: ${active ? 'var(--accent)' : 'var(--bg-input)'}; color: ${active ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">${labelMap[th]}</button>`;
               }).join('')}
             </div>
           </div>
 
-          <!-- Accent Color -->
           <div class="p-4 rounded-xl border space-y-2.5" style="background: var(--bg-elevated); border-color: var(--border-color);">
             <div class="text-xs font-semibold">${t('accentTitle')}</div>
             <div class="flex items-center gap-2.5">
               ${ACCENT_COLORS.map(hex => `
-                <button type="button" onclick="changeAccentSetting('${hex}')" class="w-7 h-7 rounded-lg transition hover:scale-105" style="background-color: ${hex}; outline: ${appState.settings.accent === hex ? '2px solid var(--text-primary)' : 'none'}; outline-offset: 2px;"></button>
+                <button type="button" onclick="changeAccentSetting('${hex}')" class="w-7 h-7 rounded-lg transition hover:scale-105 cursor-pointer" style="background-color: ${hex}; outline: ${appState.settings.accent === hex ? '2px solid var(--text-primary)' : 'none'}; outline-offset: 2px;"></button>
               `).join('')}
             </div>
           </div>
 
-          <!-- Density -->
           <div class="p-4 rounded-xl border space-y-2.5" style="background: var(--bg-elevated); border-color: var(--border-color);">
             <div class="text-xs font-semibold">${t('densityTitle')}</div>
             <div class="flex gap-2">
-              <button type="button" onclick="changeDensitySetting('comfortable')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition" style="background: ${appState.settings.density === 'comfortable' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.density === 'comfortable' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">${t('densityComfortable')}</button>
-              <button type="button" onclick="changeDensitySetting('compact')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition" style="background: ${appState.settings.density === 'compact' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.density === 'compact' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">${t('densityCompact')}</button>
+              <button type="button" onclick="changeDensitySetting('comfortable')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer" style="background: ${appState.settings.density === 'comfortable' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.density === 'comfortable' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">${t('densityComfortable')}</button>
+              <button type="button" onclick="changeDensitySetting('compact')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer" style="background: ${appState.settings.density === 'compact' ? 'var(--accent)' : 'var(--bg-input)'}; color: ${appState.settings.density === 'compact' ? '#fff' : 'var(--text-primary)'}; border-color: var(--border-color);">${t('densityCompact')}</button>
             </div>
           </div>
         `;
@@ -3311,7 +3343,7 @@
               <button type="button" onclick="clearContactsOnly(); switchSettingsSection('storage');" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium">${t('clearContactsBtn')}</button>
               <button type="button" onclick="clearCallLogsOnly(); switchSettingsSection('storage');" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium">${t('clearCallsBtn')}</button>
               <button type="button" onclick="clearStoriesCache(); switchSettingsSection('storage');" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium">${t('clearStoriesBtn')}</button>
-              <button type="button" onclick="deleteProfileAndReset()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-500 transition">${t('resetAllDataBtn')}</button>
+              <button type="button" onclick="deleteProfileAndReset()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-500 transition cursor-pointer">${t('resetAllDataBtn')}</button>
             </div>
           </div>
         `;
@@ -3337,7 +3369,6 @@
 
     function saveAccountPassword() {
       const nextPwd = document.getElementById('setAccountPasswordInput')?.value || '';
-      if (!nextPwd) return;
       appState.profile.password = nextPwd;
       const accIdx = appState.accounts.findIndex(a => a.id === appState.profile.id || a.name === appState.profile.name);
       if (accIdx >= 0) appState.accounts[accIdx].password = nextPwd;
