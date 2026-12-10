@@ -89,12 +89,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    border-radius: 11px;
     background: #05070d;
-    border: 1px solid rgba(129, 140, 248, 0.35);
-    box-shadow: 0 6px 22px var(--acc-glow);
+    border: 1px solid rgba(129, 140, 248, 0.42);
+    box-shadow: 0 6px 20px var(--acc-glow);
     overflow: hidden;
     flex-shrink: 0;
+  }
+  .ml-badge svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .btn {
@@ -131,6 +136,7 @@
     justify-content: center;
     color: var(--txt-2);
     border: 1px solid transparent;
+    flex-shrink: 0;
   }
   .icon-btn:hover { background: var(--bg-3); color: var(--txt); border-color: var(--line); }
 
@@ -180,7 +186,7 @@
   }
   .auth-box {
     width: 100%;
-    max-width: 430px;
+    max-width: 440px;
     background: var(--bg-2);
     border: 1px solid var(--line);
     border-radius: var(--r-xl);
@@ -191,11 +197,38 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 18px;
   }
-  .brand-row { display: flex; align-items: center; gap: 11px; }
+  .brand-row { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
   .brand-sub { font-size: 11.5px; color: var(--txt-3); }
+
+  /* Redesigned Language Selector on Auth */
+  .lang-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: var(--r-md);
+    background: var(--bg-3);
+    border: 1px solid var(--line-strong);
+    color: var(--txt);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .lang-picker select {
+    background: transparent;
+    border: none;
+    color: var(--txt);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lang-picker select option {
+    background: var(--bg-2);
+    color: var(--txt);
+  }
 
   .seg-tabs {
     display: grid;
@@ -281,15 +314,16 @@
 
   .topbar {
     height: 64px;
-    padding: 0 14px;
+    padding: 0 12px;
     border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     flex-shrink: 0;
   }
-  .topbar-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .topbar-r { display: flex; align-items: center; gap: 2px; }
+  .topbar-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .topbar-r { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
   .presence-dot {
     position: absolute;
     bottom: 0;
@@ -303,9 +337,30 @@
   .presence-dot.busy { background: var(--bad); }
   .presence-dot.away { background: var(--warn); }
 
+  /* Mini Stats Strip */
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 8px 14px 0;
+    flex-shrink: 0;
+  }
+  .mini-stat {
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--txt-2);
+  }
+  .mini-stat strong { color: var(--txt); font-size: 12.5px; }
+
   /* Stories strip */
   .stories-bar {
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
@@ -369,7 +424,7 @@
     white-space: nowrap;
   }
 
-  /* Search & Generic Filters (NO family/friends/colleagues/vip) */
+  /* Search & Generic Filters */
   .search-area {
     padding: 12px 14px 8px;
     display: flex;
@@ -446,21 +501,20 @@
   .c-top { display: flex; align-items: center; gap: 6px; }
   .c-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c-sub { font-size: 12px; color: var(--txt-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-  .pill-ml {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--ok);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-  }
   .pill-tag {
     font-size: 10px;
     padding: 1px 6px;
     border-radius: 6px;
     background: var(--bg-4);
     color: var(--txt-2);
+  }
+  .pill-pin {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--acc-soft);
+    color: var(--acc);
+    font-weight: 700;
   }
 
   .alpha-bar {
@@ -602,6 +656,22 @@
   }
   .phone-line:last-child { margin-bottom: 0; }
 
+  .tpl-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tpl-btn {
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--txt-2);
+  }
+  .tpl-btn:hover { border-color: var(--acc); color: var(--txt); }
+
   .notes-box {
     background: var(--bg-2);
     border: 1px solid var(--line);
@@ -723,7 +793,7 @@
   }
 
   /* SETTINGS */
-  .set-grid { display: grid; grid-template-columns: 210px 1fr; min-height: 470px; }
+  .set-grid { display: grid; grid-template-columns: 215px 1fr; min-height: 470px; }
   .set-nav {
     background: var(--bg-3);
     border-right: 1px solid var(--line);
@@ -756,6 +826,15 @@
   }
   .set-row:last-child { border-bottom: none; }
   .set-desc { font-size: 12px; color: var(--txt-2); margin-top: 2px; }
+  .kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    color: var(--txt);
+  }
 
   .toggle {
     width: 42px;
@@ -920,16 +999,21 @@
   <div class="auth-box">
     <div class="auth-head">
       <div class="brand-row">
-        <div class="ml-badge" id="auth-logo" style="width:42px;height:42px;"></div>
+        <div class="ml-badge" id="auth-logo" style="width:44px;height:44px;"></div>
         <div>
           <div class="brand-name">MeshLink</div>
           <div class="brand-sub" id="device-mode-label">Auto UI</div>
         </div>
       </div>
-      <div class="seg-tabs" id="lang-switch" style="margin:0;padding:3px;">
-        <button type="button" class="seg-tab active" data-lang="ru" style="padding:4px 8px;font-size:11.5px;">RU</button>
-        <button type="button" class="seg-tab" data-lang="kk" style="padding:4px 8px;font-size:11.5px;">KK</button>
-        <button type="button" class="seg-tab" data-lang="en" style="padding:4px 8px;font-size:11.5px;">EN</button>
+
+      <!-- Redesigned Language Picker -->
+      <div class="lang-picker" title="Language">
+        <svg class="ico ico-sm" style="color:var(--acc);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <select id="lang-select" aria-label="Language">
+          <option value="ru">Русский (RU)</option>
+          <option value="kk">Қазақша (KK)</option>
+          <option value="en">English (EN)</option>
+        </select>
       </div>
     </div>
 
@@ -992,7 +1076,7 @@
 <!-- PIN LOCK -->
 <div id="pin-view" class="hidden">
   <div class="pin-card">
-    <div class="ml-badge" id="pin-logo" style="width:44px;height:44px;margin:0 auto 12px;"></div>
+    <div class="ml-badge" id="pin-logo" style="width:46px;height:46px;margin:0 auto 12px;"></div>
     <h3 style="font-size:17px;" data-t="enter_pin">Введите PIN-код</h3>
     <p id="pin-user" style="font-size:12.5px;color:var(--txt-2);margin-top:4px;"></p>
     <div class="pin-dots" id="pin-dots">
@@ -1007,12 +1091,12 @@
   <aside class="sidebar" id="sidebar">
     <div class="topbar">
       <div class="topbar-l">
-        <button type="button" id="open-my-card" style="position:relative;border-radius:50%;">
+        <button type="button" id="open-my-card" style="position:relative;border-radius:50%;flex-shrink:0;">
           <div class="avatar" id="top-av" style="width:36px;height:36px;font-size:13px;">ML</div>
           <span class="presence-dot" id="top-dot"></span>
         </button>
-        <div class="ml-badge" id="top-logo" style="width:32px;height:32px;border-radius:9px;"></div>
-        <span style="font-weight:800;font-size:16px;letter-spacing:-0.02em;">MeshLink</span>
+        <div class="ml-badge" id="top-logo" style="width:34px;height:34px;border-radius:10px;"></div>
+        <span style="font-weight:800;font-size:16px;letter-spacing:-0.02em;white-space:nowrap;">MeshLink</span>
       </div>
       <div class="topbar-r">
         <button type="button" class="icon-btn" id="btn-story" title="История">
@@ -1032,6 +1116,8 @@
         </button>
       </div>
     </div>
+
+    <div class="mini-stats" id="mini-stats"></div>
 
     <div class="stories-bar" id="stories-bar"></div>
 
@@ -1086,7 +1172,7 @@
   </main>
 </div>
 
-<!-- CONTACT MODAL -->
+<!-- CONTACT MODAL (NO CITY/ADDRESS FIELD) -->
 <div id="c-modal" class="backdrop hidden">
   <div class="modal">
     <div class="modal-hd">
@@ -1129,10 +1215,6 @@
       <div class="field">
         <label>Email</label>
         <input type="email" class="input" id="c-email">
-      </div>
-      <div class="field">
-        <label data-t="city_lbl">Город / Адрес</label>
-        <input type="text" class="input" id="c-city">
       </div>
       <div class="field">
         <label data-t="tags_lbl">Теги (через запятую)</label>
@@ -1239,8 +1321,11 @@
         </div>
       </div>
       <div class="field" style="margin-top:14px;margin-bottom:0;">
-        <label data-t="caption_lbl">Подпись</label>
-        <input type="text" class="input" id="st-cap">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label data-t="caption_lbl" style="margin:0;">Подпись</label>
+          <span id="st-cap-cnt" style="font-size:11px;color:var(--txt-3);">0 / 120</span>
+        </div>
+        <input type="text" class="input" id="st-cap" maxlength="120">
       </div>
     </div>
     <div class="modal-ft">
@@ -1319,7 +1404,7 @@
   </div>
 </div>
 
-<!-- RICH SETTINGS MODAL (NO IMPORT/EXPORT/RESTORE) -->
+<!-- RICH SETTINGS MODAL -->
 <div id="set-modal" class="backdrop hidden">
   <div class="modal modal-wide">
     <div class="modal-hd">
@@ -1331,7 +1416,7 @@
     <div class="set-grid">
       <div class="set-nav" id="set-nav">
         <button type="button" class="set-nav-btn active" data-st="profile" data-t="st_profile">Профиль</button>
-        <button type="button" class="set-nav-btn" data-st="sound" data-t="st_sound">Звонки и звук</button>
+        <button type="button" class="set-nav-btn" data-st="shortcuts" data-t="st_shortcuts">Клавиши и жесты</button>
         <button type="button" class="set-nav-btn" data-st="ui" data-t="st_ui">Интерфейс и авто-UI</button>
         <button type="button" class="set-nav-btn" data-st="sec" data-t="st_sec">Безопасность</button>
         <button type="button" class="set-nav-btn" data-st="acc" data-t="st_acc">Аккаунт</button>
@@ -1375,33 +1460,38 @@
 /* ==========================================================================
    JOINED "ML" EMBLEM SVG + BROWSER TAB FAVICON
    ========================================================================== */
-const ML_JOINED_SVG = `
-<svg viewBox="0 0 128 128" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mlGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
-    </linearGradient>
-    <linearGradient id="mlGradB" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="#05070d"/>
-  <!-- Joined M + L monogram -->
-  <path d="M18 94V34H32L52 55L72 34H86V94H73V56L52 77L39 64V94H18Z" fill="url(#mlGradA)"/>
-  <path d="M52 55L72 34H86V94H73V56L52 77Z" fill="url(#mlGradB)"/>
-  <path d="M73 34H86V81H110L103 94H73V34Z" fill="url(#mlGradA)"/>
-  <circle cx="104" cy="30" r="7" fill="#6366f1"/>
-</svg>`;
+function makeJoinedMLSvg(uid) {
+  const gA = 'mlA_' + uid;
+  const gB = 'mlB_' + uid;
+  return `<svg viewBox="0 0 128 128" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${gA}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#cbd5e1"/>
+      </linearGradient>
+      <linearGradient id="${gB}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#818cf8"/>
+        <stop offset="100%" stop-color="#06b6d4"/>
+      </linearGradient>
+    </defs>
+    <rect width="128" height="128" rx="28" fill="#05070d"/>
+    <path d="M16 94V34H30L51 56L72 34H86V94H73V55L51 77L38 64V94H16Z" fill="url(#${gA})"/>
+    <path d="M51 56L72 34H86V94H73V55L51 77Z" fill="url(#${gB})"/>
+    <path d="M73 34H86V81H112L105 94H73V34Z" fill="url(#${gA})"/>
+    <circle cx="105" cy="30" r="7" fill="#6366f1"/>
+  </svg>`;
+}
 
 function applyBrandLogo() {
-  ['auth-logo', 'pin-logo', 'top-logo'].forEach(id => {
+  const slots = ['auth-logo', 'pin-logo', 'top-logo'];
+  slots.forEach((id, idx) => {
     const el = document.getElementById(id);
-    if (el) el.innerHTML = ML_JOINED_SVG;
+    if (el) el.innerHTML = makeJoinedMLSvg('s' + idx);
   });
   const fav = document.getElementById('ml-favicon');
-  if (fav) fav.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ML_JOINED_SVG.trim());
+  if (fav) {
+    fav.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(makeJoinedMLSvg('fav').trim());
+  }
 }
 
 /* ==========================================================================
@@ -1414,15 +1504,15 @@ function detectDeviceMode() {
   const mode = (isSmall || (uaMobile && isTouch)) ? 'mobile' : 'desktop';
   document.documentElement.setAttribute('data-device', mode);
   const lbl = document.getElementById('device-mode-label');
-  if (lbl) lbl.textContent = mode === 'mobile' ? 'Mobile UI · Auto' : 'Desktop UI · Auto';
+  if (lbl) lbl.textContent = mode === 'mobile' ? 'Phone Auto-UI' : 'PC Auto-UI';
   return mode;
 }
 
 /* ==========================================================================
-   WEB AUDIO: DIAL TONE (ГУДОК) & CUSTOM RINGTONES
+   WEB AUDIO: DIAL TONE & RING
    ========================================================================== */
 const AudioHub = (() => {
-  let ctx = null, loopId = null, customPlayer = null;
+  let ctx = null, loopId = null;
 
   function ensure() {
     if (!ctx) {
@@ -1433,7 +1523,7 @@ const AudioHub = (() => {
     return ctx;
   }
 
-  function tone(freq, dur, wave = 'sine', vol = 0.14, delay = 0) {
+  function tone(freq, dur, wave = 'sine', vol = 0.13, delay = 0) {
     const c = ensure();
     if (!c) return;
     const t0 = c.currentTime + delay;
@@ -1457,27 +1547,12 @@ const AudioHub = (() => {
     loopId = setInterval(fire, 3000);
   }
 
-  function startRing(style = 'wave', customSrc = '') {
+  function startRing() {
     stop();
-    if (style === 'custom' && customSrc) {
-      customPlayer = new Audio(customSrc);
-      customPlayer.loop = true;
-      customPlayer.play().catch(() => startRing('wave', ''));
-      return;
-    }
     const pat = () => {
-      if (style === 'classic') {
-        tone(440, 0.35, 'triangle', 0.15, 0);
-        tone(480, 0.35, 'triangle', 0.15, 0);
-        tone(440, 0.35, 'triangle', 0.15, 0.45);
-        tone(480, 0.35, 'triangle', 0.15, 0.45);
-      } else if (style === 'chime') {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.22, 'sine', 0.13, i * 0.17));
-      } else {
-        tone(587.33, 0.22, 'sine', 0.14, 0);
-        tone(783.99, 0.26, 'sine', 0.14, 0.22);
-        tone(987.77, 0.38, 'triangle', 0.12, 0.48);
-      }
+      tone(587.33, 0.22, 'sine', 0.14, 0);
+      tone(783.99, 0.26, 'sine', 0.14, 0.22);
+      tone(987.77, 0.36, 'triangle', 0.12, 0.48);
     };
     pat();
     loopId = setInterval(pat, 2300);
@@ -1485,17 +1560,16 @@ const AudioHub = (() => {
 
   function stop() {
     if (loopId) { clearInterval(loopId); loopId = null; }
-    if (customPlayer) { customPlayer.pause(); customPlayer.currentTime = 0; customPlayer = null; }
   }
 
   return { startDialTone, startRing, stop };
 })();
 
 /* ==========================================================================
-   REAL REGISTERED USER CALL SIGNALING (BROADCAST + STORAGE + WORKER)
+   REGISTERED USER CALL SIGNALING
    ========================================================================== */
-const SIG_KEY = 'ml_call_signals_v3';
-const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ml_call_signals_v3') : null;
+const SIG_KEY = 'ml_call_signals_v4';
+const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ml_call_signals_v4') : null;
 const seenSig = new Set();
 
 (function initPoller() {
@@ -1552,11 +1626,11 @@ function onSignal(s) {
   const me = activeAcc();
   if (!me) return;
   if (s.type === 'RING') {
-    if (me.cfg.dnd || callSession) {
+    if (callSession) {
       emitSignal({ type: 'BUSY', callId: s.callId, fromId: me.id, toId: s.fromId });
       return;
     }
-    receiveCall(s, Boolean(me.cfg.autoAnswer));
+    receiveCall(s);
   } else if (s.type === 'ACCEPT') {
     if (callSession && callSession.callId === s.callId && callSession.phase === 'dialing') {
       AudioHub.stop();
@@ -1578,7 +1652,7 @@ function onSignal(s) {
 }
 
 /* ==========================================================================
-   UNIQUE PER-USER ISO/IEC 18004 QR CODE GENERATOR
+   UNIQUE PER-USER QR GENERATOR
    ========================================================================== */
 const QR = (() => {
   const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
@@ -1700,7 +1774,7 @@ const QR = (() => {
 })();
 
 /* ==========================================================================
-   LOCALIZATION (ONLY "Все", "Избранные", "На связи", "Заблокированные" + custom)
+   LOCALIZATION (NO "В сети ML" FILTER)
    ========================================================================== */
 const LANG = {
   ru: {
@@ -1708,14 +1782,15 @@ const LANG = {
     name_lbl: "Имя и фамилия", phone_lbl: "Номер телефона", handle_lbl: "ID / Никнейм", pass_lbl: "Пароль",
     create_acc: "Создать профиль", login_id_lbl: "Телефон или ID", sign_in: "Войти", qr_login: "Вход по QR-коду",
     saved_accs: "Сохраненные профили", enter_pin: "Введите PIN-код", search_ph: "Поиск по имени, номеру, тегам...",
-    f_all: "Все", f_fav: "Избранные", f_ml: "В сети ML", f_blk: "Заблокированные",
+    f_all: "Все", f_fav: "Избранные", f_blk: "Заблокированные",
     back_list: "Контакты", empty_title: "Список пуст",
     empty_desc: "Добавьте контакт или отсканируйте персональный QR-код зарегистрированного пользователя.",
     add_contact: "Новый контакт", edit_contact: "Редактировать", scan_qr: "QR / Код",
     phone2_lbl: "Дополнительный номер", label_lbl: "Метка", bday_lbl: "День рождения",
-    city_lbl: "Город / Адрес", tags_lbl: "Теги (через запятую)", note_lbl: "Заметка",
+    tags_lbl: "Теги (через запятую)", note_lbl: "Заметка",
     cancel: "Отмена", save: "Сохранить", call_audio: "Звонок", call_video: "Видео",
-    fav_add: "В избранное", fav_on: "Избранный", tab_info: "Данные", tab_notes: "Заметки", tab_hist: "Звонки",
+    fav_add: "В избранное", fav_on: "Избранный", pin_add: "Закрепить", pin_on: "Закреплен",
+    tab_info: "Данные", tab_notes: "Заметки", tab_hist: "Звонки",
     phones_sec: "Номера", info_sec: "Информация", tags_sec: "Теги",
     block: "Заблокировать", unblock: "Разблокировать", del: "Удалить",
     qr_my: "Мой QR", qr_scan: "Сканер / Код", copy: "Копировать",
@@ -1723,27 +1798,29 @@ const LANG = {
     import: "Импорт", new_story: "Новая история", st_hint: "Снимите фото/видео или выберите файл",
     caption_lbl: "Подпись", reset: "Сброс", publish: "Опубликовать",
     custom_labels: "Свои метки", add: "Добавить", calls_log: "Журнал звонков", clear: "Очистить",
-    settings: "Настройки", st_profile: "Профиль", st_sound: "Звонки и звук", st_ui: "Интерфейс и авто-UI",
+    settings: "Настройки", st_profile: "Профиль", st_shortcuts: "Клавиши и жесты", st_ui: "Интерфейс и авто-UI",
     st_sec: "Безопасность", st_acc: "Аккаунт",
     dialing: "Идет вызов (гудок)...", incoming: "Входящий звонок", connected: "Разговор",
     busy: "Абонент занят", declined: "Вызов отклонен",
     saved: "Сохранено", copied: "Скопировано", imported: "Добавлено", bad_code: "Неверный код",
     wrong_auth: "Неверные данные", pub_ok: "Опубликовано", no_notes: "Заметок пока нет.",
-    note_ph: "Написать заметку...", no_calls: "Звонков пока нет"
+    note_ph: "Написать заметку...", no_calls: "Звонков пока нет",
+    st_cnt: "Всего", fav_cnt: "Избр.", note_cnt: "Заметок"
   },
   kk: {
     reg_tab: "Тіркелу", log_tab: "Кіру", photo_lbl: "Профиль суреті", choose_file: "Файл таңдау",
     name_lbl: "Аты-жөні", phone_lbl: "Телефон нөмірі", handle_lbl: "ID / Никнейм", pass_lbl: "Құпия сөз",
     create_acc: "Профиль құру", login_id_lbl: "Телефон немесе ID", sign_in: "Кіру", qr_login: "QR арқылы кіру",
     saved_accs: "Сақталған профильдер", enter_pin: "PIN-кодты енгізіңіз", search_ph: "Аты, нөмірі, тегтер...",
-    f_all: "Барлығы", f_fav: "Таңдаулы", f_ml: "ML желіде", f_blk: "Бұғатталған",
+    f_all: "Барлығы", f_fav: "Таңдаулы", f_blk: "Бұғатталған",
     back_list: "Контактілер", empty_title: "Тізім бос",
     empty_desc: "Контакт қосыңыз немесе тіркелген қолданушының жеке QR-кодын сканерлеңіз.",
     add_contact: "Жаңа контакт", edit_contact: "Өңдеу", scan_qr: "QR / Код",
     phone2_lbl: "Қосымша нөмір", label_lbl: "Белгі", bday_lbl: "Туған күн",
-    city_lbl: "Қала / Мекенжай", tags_lbl: "Тегтер (үтірмен)", note_lbl: "Жазба",
+    tags_lbl: "Тегтер (үтірмен)", note_lbl: "Жазба",
     cancel: "Бас тарту", save: "Сақтау", call_audio: "Қоңырау", call_video: "Бейне",
-    fav_add: "Таңдаулыға", fav_on: "Таңдаулыда", tab_info: "Деректер", tab_notes: "Жазбалар", tab_hist: "Қоңыраулар",
+    fav_add: "Таңдаулыға", fav_on: "Таңдаулыда", pin_add: "Бекіту", pin_on: "Бекітілген",
+    tab_info: "Деректер", tab_notes: "Жазбалар", tab_hist: "Қоңыраулар",
     phones_sec: "Нөмірлер", info_sec: "Ақпарат", tags_sec: "Тегтер",
     block: "Бұғаттау", unblock: "Бұғаттан шығару", del: "Жою",
     qr_my: "Менің QR", qr_scan: "Сканер / Код", copy: "Көшіру",
@@ -1751,27 +1828,29 @@ const LANG = {
     import: "Импорт", new_story: "Жаңа оқиға", st_hint: "Түсіріңіз немесе файл таңдаңыз",
     caption_lbl: "Жазба", reset: "Тазалау", publish: "Жариялау",
     custom_labels: "Өз белгілерім", add: "Қосу", calls_log: "Қоңырау журналы", clear: "Тазарту",
-    settings: "Баптаулар", st_profile: "Профиль", st_sound: "Қоңырау және дыбыс", st_ui: "Интерфейс және авто-UI",
+    settings: "Баптаулар", st_profile: "Профиль", st_shortcuts: "Пернелер мен қимылдар", st_ui: "Интерфейс және авто-UI",
     st_sec: "Қауіпсіздік", st_acc: "Аккаунт",
     dialing: "Қоңырау шалынуда (гудок)...", incoming: "Кіріс қоңырау", connected: "Байланыста",
     busy: "Абонент бос емес", declined: "Қабылданбады",
     saved: "Сақталды", copied: "Көшірілді", imported: "Қосылды", bad_code: "Код қате",
     wrong_auth: "Деректер қате", pub_ok: "Жарияланды", no_notes: "Жазбалар жоқ.",
-    note_ph: "Жазба жазу...", no_calls: "Қоңыраулар жоқ"
+    note_ph: "Жазба жазу...", no_calls: "Қоңыраулар жоқ",
+    st_cnt: "Барлығы", fav_cnt: "Таңд.", note_cnt: "Жазба"
   },
   en: {
     reg_tab: "Register", log_tab: "Sign In", photo_lbl: "Profile Photo", choose_file: "Choose File",
     name_lbl: "Full Name", phone_lbl: "Phone Number", handle_lbl: "ID / Handle", pass_lbl: "Password",
     create_acc: "Create Profile", login_id_lbl: "Phone or ID", sign_in: "Sign In", qr_login: "Sign In via QR",
     saved_accs: "Saved Profiles", enter_pin: "Enter PIN", search_ph: "Search name, number, tags...",
-    f_all: "All", f_fav: "Favorites", f_ml: "On MeshLink", f_blk: "Blocked",
+    f_all: "All", f_fav: "Favorites", f_blk: "Blocked",
     back_list: "Contacts", empty_title: "Empty List",
     empty_desc: "Add a contact or scan a registered user's unique QR code.",
     add_contact: "New Contact", edit_contact: "Edit", scan_qr: "QR / Code",
     phone2_lbl: "Secondary Number", label_lbl: "Label", bday_lbl: "Birthday",
-    city_lbl: "City / Address", tags_lbl: "Tags (comma separated)", note_lbl: "Note",
+    tags_lbl: "Tags (comma separated)", note_lbl: "Note",
     cancel: "Cancel", save: "Save", call_audio: "Call", call_video: "Video",
-    fav_add: "Favorite", fav_on: "Favorited", tab_info: "Details", tab_notes: "Notes", tab_hist: "Calls",
+    fav_add: "Favorite", fav_on: "Favorited", pin_add: "Pin Top", pin_on: "Pinned",
+    tab_info: "Details", tab_notes: "Notes", tab_hist: "Calls",
     phones_sec: "Numbers", info_sec: "Details", tags_sec: "Tags",
     block: "Block", unblock: "Unblock", del: "Delete",
     qr_my: "My QR", qr_scan: "Scanner / Code", copy: "Copy",
@@ -1779,20 +1858,21 @@ const LANG = {
     import: "Import", new_story: "New Story", st_hint: "Capture photo/video or pick a file",
     caption_lbl: "Caption", reset: "Reset", publish: "Publish",
     custom_labels: "Custom Labels", add: "Add", calls_log: "Call Log", clear: "Clear",
-    settings: "Settings", st_profile: "Profile", st_sound: "Calls & Sound", st_ui: "UI & Auto-Mode",
+    settings: "Settings", st_profile: "Profile", st_shortcuts: "Keys & Gestures", st_ui: "UI & Auto-Mode",
     st_sec: "Security", st_acc: "Account",
     dialing: "Ringing...", incoming: "Incoming Call", connected: "Connected",
     busy: "User busy", declined: "Call declined",
     saved: "Saved", copied: "Copied", imported: "Imported", bad_code: "Invalid code",
     wrong_auth: "Invalid credentials", pub_ok: "Published", no_notes: "No notes yet.",
-    note_ph: "Write a note...", no_calls: "No calls yet"
+    note_ph: "Write a note...", no_calls: "No calls yet",
+    st_cnt: "Total", fav_cnt: "Favs", note_cnt: "Notes"
   }
 };
 
 /* ==========================================================================
    STATE & STORAGE
    ========================================================================== */
-const DB_KEY = 'ml_store_v3';
+const DB_KEY = 'ml_store_v4';
 
 function loadDB() {
   try {
@@ -1831,14 +1911,10 @@ function ensureAcc(a) {
     avatars: true,
     hideBlocked: true,
     pin: '',
-    ringStyle: 'wave',
-    customRing: '',
-    customRingName: '',
-    dialTone: true,
-    autoAnswer: false,
-    dnd: false,
     presence: 'online',
-    uiOverride: 'auto'
+    hotkeys: true,
+    swipeBack: true,
+    showStats: true
   }, a.cfg || {});
   return a;
 }
@@ -1847,6 +1923,8 @@ function applyAllT() {
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   const si = document.getElementById('search-in');
   if (si) si.placeholder = t('search_ph');
+  const ls = document.getElementById('lang-select');
+  if (ls) ls.value = db.lang;
 }
 
 function applyThemeAndMode() {
@@ -1856,19 +1934,15 @@ function applyThemeAndMode() {
   document.documentElement.style.setProperty('--acc', cfg.accent || '#6366f1');
   document.documentElement.style.setProperty('--scale', String(cfg.scale || 1));
   document.getElementById('contact-scroll')?.classList.toggle('compact', Boolean(cfg.compact));
+  const stBar = document.getElementById('mini-stats');
+  if (stBar) stBar.classList.toggle('hidden', cfg.showStats === false);
   const dot = document.getElementById('top-dot');
   if (dot) {
     dot.classList.remove('busy', 'away');
-    if (cfg.dnd || cfg.presence === 'busy') dot.classList.add('busy');
+    if (cfg.presence === 'busy') dot.classList.add('busy');
     else if (cfg.presence === 'away') dot.classList.add('away');
   }
-  const modeLbl = document.getElementById('device-mode-label');
-  if (modeLbl) {
-    const auto = detectDeviceMode();
-    modeLbl.textContent = cfg.uiOverride && cfg.uiOverride !== 'auto'
-      ? `${cfg.uiOverride.toUpperCase()} · Manual`
-      : `${auto.toUpperCase()} · Auto`;
-  }
+  detectDeviceMode();
 }
 
 function toast(msg) {
@@ -1909,12 +1983,12 @@ function findRegisteredPeer(contact) {
 function uniqueUserQR(acc) {
   ensureAcc(acc);
   saveDB();
-  const obj = { v: 3, uid: acc.id, k: acc.qrKey, h: acc.handle, n: acc.name, p: acc.phone };
+  const obj = { v: 4, uid: acc.id, k: acc.qrKey, h: acc.handle, n: acc.name, p: acc.phone };
   return 'MLCARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 }
 
 function contactQR(c) {
-  const obj = { v: 3, cid: c.id, uid: c.peerAccId || c.id, n: c.name, p: c.phone, p2: c.phone2 || '', e: c.email || '', lbl: c.label || '', city: c.city || '' };
+  const obj = { v: 4, cid: c.id, uid: c.peerAccId || c.id, n: c.name, p: c.phone, p2: c.phone2 || '', e: c.email || '', lbl: c.label || '' };
   return 'MLCARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 }
 
@@ -1924,21 +1998,18 @@ function parseCard(raw) {
   try {
     const d = JSON.parse(decodeURIComponent(escape(atob(s.slice(7)))));
     if (!d.n && !d.p) return null;
-    return { name: d.n || 'User', phone: d.p || '', phone2: d.p2 || '', email: d.e || '', label: d.lbl || '', city: d.city || '', uid: d.uid || '' };
+    return { name: d.n || 'User', phone: d.p || '', phone2: d.p2 || '', email: d.e || '', label: d.lbl || '', uid: d.uid || '' };
   } catch (e) { return null; }
 }
 
 /* ==========================================================================
    AUTH & PIN
    ========================================================================== */
-document.querySelectorAll('#lang-switch .seg-tab').forEach(b => {
-  b.addEventListener('click', () => {
-    db.lang = b.dataset.lang;
-    saveDB();
-    document.querySelectorAll('#lang-switch .seg-tab').forEach(x => x.classList.toggle('active', x.dataset.lang === db.lang));
-    applyAllT();
-    if (activeAcc()) { renderFilters(); renderList(); renderInspector(); renderStories(); }
-  });
+document.getElementById('lang-select').addEventListener('change', e => {
+  db.lang = e.target.value;
+  saveDB();
+  applyAllT();
+  if (activeAcc()) { renderMiniStats(); renderFilters(); renderList(); renderInspector(); renderStories(); }
 });
 
 document.getElementById('tab-reg').addEventListener('click', () => {
@@ -2066,13 +2137,12 @@ function drawDots() {
 }
 
 /* ==========================================================================
-   BOOT, FILTERS & CONTACTS
+   BOOT, STATS, FILTERS & CONTACTS
    ========================================================================== */
 function boot() {
   applyBrandLogo();
   detectDeviceMode();
   applyAllT();
-  document.querySelectorAll('#lang-switch .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.lang === db.lang));
 
   const acc = activeAcc();
   if (!acc) {
@@ -2100,6 +2170,7 @@ function boot() {
   setAv(document.getElementById('top-av'), acc.name, acc.avatar);
   curContactId = acc.contacts[0]?.id || null;
   curFilter = 'all';
+  renderMiniStats();
   renderStories();
   renderFilters();
   renderList();
@@ -2108,6 +2179,20 @@ function boot() {
 
 window.addEventListener('resize', () => detectDeviceMode());
 
+function renderMiniStats() {
+  const acc = activeAcc();
+  const box = document.getElementById('mini-stats');
+  if (!acc || !box) return;
+  const total = acc.contacts.length;
+  const favs = acc.contacts.filter(c => c.fav).length;
+  const notes = acc.contacts.reduce((sum, c) => sum + (c.notes?.length || 0), 0);
+  box.innerHTML = `
+    <div class="mini-stat"><span>${esc(t('st_cnt'))}</span><strong>${total}</strong></div>
+    <div class="mini-stat"><span>${esc(t('fav_cnt'))}</span><strong>${favs}</strong></div>
+    <div class="mini-stat"><span>${esc(t('note_cnt'))}</span><strong>${notes}</strong></div>
+  `;
+}
+
 function renderFilters() {
   const acc = activeAcc();
   if (!acc) return;
@@ -2115,7 +2200,6 @@ function renderFilters() {
   const filters = [
     { id: 'all', lbl: t('f_all'), cnt: cs.filter(c => !acc.cfg.hideBlocked || !c.blocked).length },
     { id: 'fav', lbl: t('f_fav'), cnt: cs.filter(c => c.fav).length },
-    { id: 'ml', lbl: t('f_ml'), cnt: cs.filter(c => Boolean(findRegisteredPeer(c))).length },
     ...(acc.labels || []).map(l => ({ id: 'lbl:' + l, lbl: l, cnt: cs.filter(c => c.label === l).length })),
     { id: 'blk', lbl: t('f_blk'), cnt: cs.filter(c => c.blocked).length }
   ];
@@ -2138,13 +2222,15 @@ function filteredContacts() {
     .filter(c => {
       if (curFilter === 'all') { if (acc.cfg.hideBlocked && c.blocked) return false; }
       else if (curFilter === 'fav') { if (!c.fav) return false; }
-      else if (curFilter === 'ml') { if (!findRegisteredPeer(c)) return false; }
       else if (curFilter === 'blk') { if (!c.blocked) return false; }
       else if (curFilter.startsWith('lbl:')) { if (c.label !== curFilter.slice(4)) return false; }
       if (!q) return true;
-      return [c.name, c.phone, c.phone2, c.email, c.city, c.note, ...(c.tags || [])].filter(Boolean).join(' ').toLowerCase().includes(q);
+      return [c.name, c.phone, c.phone2, c.email, c.note, ...(c.tags || [])].filter(Boolean).join(' ').toLowerCase().includes(q);
     })
-    .sort((a, b) => a.name.localeCompare(b.name, db.lang));
+    .sort((a, b) => {
+      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+      return a.name.localeCompare(b.name, db.lang);
+    });
 }
 
 function renderList() {
@@ -2160,33 +2246,23 @@ function renderList() {
   }
 
   const showAv = acc?.cfg?.avatars !== false;
+  const pinned = list.filter(c => c.pinned);
+  const regular = list.filter(c => !c.pinned);
   const buckets = {};
-  list.forEach(c => {
+  regular.forEach(c => {
     const k = (c.name.trim()[0] || '#').toUpperCase();
     (buckets[k] = buckets[k] || []).push(c);
   });
   const keys = Object.keys(buckets);
 
   let html = '';
+  if (pinned.length) {
+    html += `<div class="sec-letter">★ ${esc(t('pin_on').toUpperCase())}</div>`;
+    pinned.forEach(c => { html += contactRowHTML(c, showAv); });
+  }
   keys.forEach(k => {
     html += `<div class="sec-letter" id="sec-${k}">${esc(k)}</div>`;
-    buckets[k].forEach(c => {
-      const onML = Boolean(findRegisteredPeer(c));
-      html += `
-        <div class="c-item ${c.id === curContactId ? 'active' : ''}" data-id="${c.id}">
-          ${showAv ? `<div class="avatar" style="width:40px;height:40px;font-size:14px;">${c.avatar ? `<img src="${c.avatar}" alt="">` : initChars(c.name)}</div>` : ''}
-          <div class="c-info">
-            <div class="c-top">
-              <span class="c-name">${esc(c.name)}</span>
-              ${c.fav ? `<svg class="ico ico-sm" style="color:var(--warn);fill:var(--warn);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>` : ''}
-              ${onML ? `<span class="pill-ml">ML</span>` : ''}
-              ${c.label ? `<span class="pill-tag">${esc(c.label)}</span>` : ''}
-            </div>
-            <div class="c-sub">${esc(c.phone)}</div>
-          </div>
-        </div>
-      `;
-    });
+    buckets[k].forEach(c => { html += contactRowHTML(c, showAv); });
   });
 
   scroll.innerHTML = html;
@@ -2208,6 +2284,23 @@ function renderList() {
   });
 }
 
+function contactRowHTML(c, showAv) {
+  return `
+    <div class="c-item ${c.id === curContactId ? 'active' : ''}" data-id="${c.id}">
+      ${showAv ? `<div class="avatar" style="width:40px;height:40px;font-size:14px;">${c.avatar ? `<img src="${c.avatar}" alt="">` : initChars(c.name)}</div>` : ''}
+      <div class="c-info">
+        <div class="c-top">
+          <span class="c-name">${esc(c.name)}</span>
+          ${c.pinned ? `<span class="pill-pin">PIN</span>` : ''}
+          ${c.fav ? `<svg class="ico ico-sm" style="color:var(--warn);fill:var(--warn);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>` : ''}
+          ${c.label ? `<span class="pill-tag">${esc(c.label)}</span>` : ''}
+        </div>
+        <div class="c-sub">${esc(c.phone)}</div>
+      </div>
+    </div>
+  `;
+}
+
 document.getElementById('mobile-back-btn').addEventListener('click', () => {
   document.getElementById('main-area').classList.add('m-hidden');
   document.getElementById('sidebar').classList.remove('m-hidden');
@@ -2216,7 +2309,7 @@ document.getElementById('mobile-back-btn').addEventListener('click', () => {
 document.getElementById('search-in').addEventListener('input', e => { curQuery = e.target.value; renderList(); });
 
 /* ==========================================================================
-   INSPECTOR
+   INSPECTOR + PIN + QUICK NOTE TEMPLATES
    ========================================================================== */
 function renderInspector() {
   const acc = activeAcc();
@@ -2233,7 +2326,6 @@ function renderInspector() {
   box.classList.remove('hidden');
   document.getElementById('mobile-hdr-title').textContent = c.name;
 
-  const peer = findRegisteredPeer(c);
   const cCalls = (acc.calls || []).filter(x => x.contactId === c.id);
 
   box.innerHTML = `
@@ -2243,16 +2335,19 @@ function renderInspector() {
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="hero-name">${esc(c.name)}</span>
+            ${c.pinned ? `<span class="pill-pin">${esc(t('pin_on'))}</span>` : ''}
             ${c.label ? `<span class="pill-tag">${esc(c.label)}</span>` : ''}
-            ${peer ? `<span class="pill-ml">${esc(t('f_ml'))} · @${esc(peer.handle)}</span>` : ''}
           </div>
-          <div class="hero-meta">${esc(c.phone)}${c.city ? ' · ' + esc(c.city) : ''}</div>
+          <div class="hero-meta">${esc(c.phone)}</div>
         </div>
       </div>
       <div class="hero-actions">
+        <button type="button" class="btn" id="ins-pin">
+          <span>${c.pinned ? t('pin_on') : t('pin_add')}</span>
+        </button>
         <button type="button" class="btn" id="ins-edit">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          <span data-t="edit_contact">${t('edit_contact')}</span>
+          <span>${t('edit_contact')}</span>
         </button>
         <button type="button" class="btn btn-bad" id="ins-del">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -2292,17 +2387,20 @@ function renderInspector() {
   box.querySelectorAll('.sub-tab').forEach(b => {
     b.addEventListener('click', () => { curTab = b.dataset.st; renderInspector(); });
   });
+  document.getElementById('ins-pin').addEventListener('click', () => {
+    c.pinned = !c.pinned; saveDB(); renderList(); renderInspector();
+  });
   document.getElementById('ins-edit').addEventListener('click', () => openContactModal(c));
   document.getElementById('ins-del').addEventListener('click', () => {
     acc.contacts = acc.contacts.filter(x => x.id !== c.id);
     curContactId = acc.contacts[0]?.id || null;
-    saveDB(); renderFilters(); renderList(); renderInspector();
+    saveDB(); renderMiniStats(); renderFilters(); renderList(); renderInspector();
   });
   document.getElementById('act-audio').addEventListener('click', () => startCall(c, 'audio'));
   document.getElementById('act-video').addEventListener('click', () => startCall(c, 'video'));
   document.getElementById('act-qr').addEventListener('click', () => openQR('show', c));
   document.getElementById('act-fav').addEventListener('click', () => {
-    c.fav = !c.fav; saveDB(); renderFilters(); renderList(); renderInspector();
+    c.fav = !c.fav; saveDB(); renderMiniStats(); renderFilters(); renderList(); renderInspector();
   });
 
   renderSubPane(acc, c, cCalls);
@@ -2333,9 +2431,8 @@ function renderSubPane(acc, c, cCalls) {
           <div class="card-lbl">${t('info_sec')}</div>
           <div style="font-size:13px;line-height:1.7;color:var(--txt-2);">
             ${c.email ? `<div>Email: <strong style="color:var(--txt);">${esc(c.email)}</strong></div>` : ''}
-            ${c.city ? `<div>${t('city_lbl')}: <strong style="color:var(--txt);">${esc(c.city)}</strong></div>` : ''}
             ${c.bday ? `<div>${t('bday_lbl')}: <strong style="color:var(--txt);">${esc(c.bday)}</strong></div>` : ''}
-            ${!c.email && !c.city && !c.bday ? '—' : ''}
+            ${!c.email && !c.bday ? '—' : ''}
           </div>
         </div>
         <div class="card span-2">
@@ -2358,7 +2455,11 @@ function renderSubPane(acc, c, cCalls) {
     });
   } else if (curTab === 'notes') {
     const ns = c.notes || [];
+    const tpls = ['Перезвонить позже', 'Встреча / Задача', 'Важная деталь'];
     pane.innerHTML = `
+      <div class="tpl-chips">
+        ${tpls.map(x => `<button type="button" class="tpl-btn" data-tpl="${esc(x)}">+ ${esc(x)}</button>`).join('')}
+      </div>
       <div class="notes-box" id="notes-feed">
         ${ns.length ? ns.map(n => `<div class="note-msg"><div>${esc(n.text)}</div><div class="note-ts">${esc(n.at)}</div></div>`).join('')
           : `<div style="margin:auto;color:var(--txt-3);font-size:13px;">${t('no_notes')}</div>`}
@@ -2368,6 +2469,13 @@ function renderSubPane(acc, c, cCalls) {
         <button type="submit" class="btn btn-acc">${t('save')}</button>
       </form>
     `;
+    pane.querySelectorAll('.tpl-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const inp = document.getElementById('note-in');
+        inp.value = b.dataset.tpl;
+        inp.focus();
+      });
+    });
     document.getElementById('note-form').addEventListener('submit', e => {
       e.preventDefault();
       const inp = document.getElementById('note-in');
@@ -2375,7 +2483,7 @@ function renderSubPane(acc, c, cCalls) {
       if (!val) return;
       c.notes = c.notes || [];
       c.notes.push({ text: val, at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      saveDB(); inp.value = ''; renderInspector();
+      saveDB(); inp.value = ''; renderMiniStats(); renderInspector();
     });
   } else {
     pane.innerHTML = cCalls.length ? cCalls.map(x => `
@@ -2401,7 +2509,7 @@ window.copyText = function(txt) {
 };
 
 /* ==========================================================================
-   ADD / EDIT CONTACT + LABELS
+   ADD / EDIT CONTACT + LABELS (NO CITY FIELD)
    ========================================================================== */
 function openContactModal(c = null) {
   const acc = activeAcc();
@@ -2413,7 +2521,6 @@ function openContactModal(c = null) {
   document.getElementById('c-phone2').value = c?.phone2 || '';
   document.getElementById('c-bday').value = c?.bday || '';
   document.getElementById('c-email').value = c?.email || '';
-  document.getElementById('c-city').value = c?.city || '';
   document.getElementById('c-tags').value = (c?.tags || []).join(', ');
   document.getElementById('c-note').value = c?.note || '';
   setAv(document.getElementById('c-av-prev'), c?.name || '+', cPhoto);
@@ -2444,7 +2551,6 @@ document.getElementById('c-form').addEventListener('submit', e => {
     label: document.getElementById('c-label').value,
     bday: document.getElementById('c-bday').value,
     email: document.getElementById('c-email').value.trim(),
-    city: document.getElementById('c-city').value.trim(),
     tags: document.getElementById('c-tags').value.split(',').map(s => s.trim()).filter(Boolean),
     note: document.getElementById('c-note').value.trim(),
     avatar: cPhoto
@@ -2453,13 +2559,13 @@ document.getElementById('c-form').addEventListener('submit', e => {
     const ex = acc.contacts.find(x => x.id === id);
     if (ex) Object.assign(ex, payload);
   } else {
-    const created = { id: 'c_' + Date.now(), fav: false, blocked: false, notes: [], ...payload };
+    const created = { id: 'c_' + Date.now(), fav: false, pinned: false, blocked: false, notes: [], ...payload };
     const peer = findRegisteredPeer(created);
     if (peer) created.peerAccId = peer.id;
     acc.contacts.push(created);
     curContactId = created.id;
   }
-  saveDB(); closeMod('c-modal'); renderFilters(); renderList(); renderInspector(); toast(t('saved'));
+  saveDB(); closeMod('c-modal'); renderMiniStats(); renderFilters(); renderList(); renderInspector(); toast(t('saved'));
 });
 
 document.getElementById('btn-labels').addEventListener('click', () => { renderLabels(); openMod('labels-modal'); });
@@ -2541,7 +2647,6 @@ function handleDecodedCard(raw) {
   const parsed = parseCard(raw);
   if (!parsed) { toast(t('bad_code')); return; }
 
-  // If on auth screen, sign in matching registered account if exists
   if (!activeAcc()) {
     const hit = db.accounts.find(a => a.id === parsed.uid || (parsed.phone && a.phone === parsed.phone));
     if (hit) {
@@ -2558,15 +2663,14 @@ function handleDecodedCard(raw) {
     phone2: parsed.phone2,
     email: parsed.email,
     label: parsed.label,
-    city: parsed.city,
     peerAccId: parsed.uid || '',
-    fav: false, blocked: false, tags: [], notes: [], avatar: ''
+    fav: false, pinned: false, blocked: false, tags: [], notes: [], avatar: ''
   };
   const reg = findRegisteredPeer(c);
   if (reg) { c.peerAccId = reg.id; if (!c.avatar && reg.avatar) c.avatar = reg.avatar; }
   acc.contacts.push(c);
   curContactId = c.id;
-  saveDB(); stopQRCam(); closeMod('qr-modal'); renderFilters(); renderList(); renderInspector();
+  saveDB(); stopQRCam(); closeMod('qr-modal'); renderMiniStats(); renderFilters(); renderList(); renderInspector();
   toast(t('imported'));
 }
 
@@ -2614,10 +2718,14 @@ function stopQRCam() {
 }
 
 /* ==========================================================================
-   STORIES (CAMERA / FILE + FULLSCREEN VIEWER)
+   STORIES
    ========================================================================== */
 let stStream = null, stFacing = 'user', stMode = 'photo', stMedia = '', stKind = 'image', stRec = null, stChunks = [];
 let viewList = [], viewIdx = 0, viewTimer = null;
+
+document.getElementById('st-cap').addEventListener('input', e => {
+  document.getElementById('st-cap-cnt').textContent = `${e.target.value.length} / 120`;
+});
 
 function renderStories() {
   const acc = activeAcc();
@@ -2672,6 +2780,7 @@ function resetStoryCreator() {
   document.getElementById('st-vid').classList.add('hidden');
   document.getElementById('st-cam-ctrl').classList.add('hidden');
   document.getElementById('st-cap').value = '';
+  document.getElementById('st-cap-cnt').textContent = '0 / 120';
 }
 
 function stopStoryCam() {
@@ -2694,7 +2803,7 @@ document.getElementById('st-cam-start').addEventListener('click', async () => {
     const grad = g.createLinearGradient(0, 0, 360, 480);
     grad.addColorStop(0, '#4f46e5'); grad.addColorStop(1, '#06b6d4');
     g.fillStyle = grad; g.fillRect(0, 0, 360, 480);
-    g.fillStyle = '#fff'; g.font = 'bold 22px sans-serif'; g.fillText('MeshLink Cam', 95, 240);
+    g.fillStyle = '#fff'; g.font = 'bold 22px sans-serif'; g.fillText('MeshLink ML', 105, 240);
   }
 });
 
@@ -2822,7 +2931,7 @@ document.getElementById('v-close').addEventListener('click', closeViewer);
 function closeViewer() { clearTimeout(viewTimer); document.getElementById('story-viewer').classList.add('hidden'); }
 
 /* ==========================================================================
-   REGISTERED USER CALLING + DIAL TONE (ГУДОК) + CUSTOM RING
+   CALLING
    ========================================================================== */
 let callSession = null, callTick = null, callSecs = 0, callStream = null, muted = false;
 
@@ -2836,46 +2945,25 @@ function startCall(contact, kind) {
   }
   const callId = 'cl_' + Date.now();
   callSession = {
-    callId,
-    dir: 'out',
-    kind,
-    peerAccId: peer.id,
-    peerName: contact.name,
-    peerAvatar: contact.avatar || peer.avatar,
-    contactId: contact.id,
-    phase: 'dialing'
+    callId, dir: 'out', kind,
+    peerAccId: peer.id, peerName: contact.name,
+    peerAvatar: contact.avatar || peer.avatar, contactId: contact.id, phase: 'dialing'
   };
   openCallUI(contact.name, contact.avatar || peer.avatar, t('dialing'), false, kind === 'video');
-  if (me.cfg.dialTone !== false) AudioHub.startDialTone();
-
-  emitSignal({
-    type: 'RING',
-    callId,
-    callType: kind,
-    fromId: me.id,
-    fromName: me.name,
-    fromPhone: me.phone,
-    fromAvatar: me.avatar,
-    toId: peer.id
-  });
+  AudioHub.startDialTone();
+  emitSignal({ type: 'RING', callId, callType: kind, fromId: me.id, fromName: me.name, fromPhone: me.phone, fromAvatar: me.avatar, toId: peer.id });
 }
 
-function receiveCall(sig, autoAns) {
+function receiveCall(sig) {
   const me = activeAcc();
   const matchC = me.contacts.find(c => c.peerAccId === sig.fromId || (c.phone && c.phone === sig.fromPhone));
   callSession = {
-    callId: sig.callId,
-    dir: 'in',
-    kind: sig.callType || 'audio',
-    peerAccId: sig.fromId,
-    peerName: matchC ? matchC.name : sig.fromName,
-    peerAvatar: matchC?.avatar || sig.fromAvatar,
-    contactId: matchC?.id || '',
-    phase: 'ringing'
+    callId: sig.callId, dir: 'in', kind: sig.callType || 'audio',
+    peerAccId: sig.fromId, peerName: matchC ? matchC.name : sig.fromName,
+    peerAvatar: matchC?.avatar || sig.fromAvatar, contactId: matchC?.id || '', phase: 'ringing'
   };
-  openCallUI(callSession.peerName, callSession.peerAvatar, t('incoming'), !autoAns, callSession.kind === 'video');
-  AudioHub.startRing(me.cfg.ringStyle, me.cfg.customRing);
-  if (autoAns) acceptCall();
+  openCallUI(callSession.peerName, callSession.peerAvatar, t('incoming'), true, callSession.kind === 'video');
+  AudioHub.startRing();
 }
 
 function openCallUI(name, av, statusTxt, isIncoming, isVid) {
@@ -2947,14 +3035,10 @@ function cleanupCall(record) {
   if (record && callSession && me) {
     const dur = callSecs ? `${Math.floor(callSecs / 60)}m ${callSecs % 60}s` : '';
     me.calls.unshift({
-      id: 'h_' + Date.now(),
-      contactId: callSession.contactId,
-      peerName: callSession.peerName,
-      dir: callSession.dir,
-      kind: callSession.kind,
+      id: 'h_' + Date.now(), contactId: callSession.contactId, peerName: callSession.peerName,
+      dir: callSession.dir, kind: callSession.kind,
       status: callSession.phase === 'active' ? t('connected') : t('declined'),
-      dur,
-      at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      dur, at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
     });
     saveDB();
   }
@@ -2979,7 +3063,7 @@ function renderCallsLog() {
 }
 
 /* ==========================================================================
-   RICH SETTINGS (PROFILE, RINGTONE + CUSTOM AUDIO, AUTO-UI, SECURITY, ACCOUNT)
+   RICH SETTINGS (SHORTCUTS & GESTURES REPLACES SOUND; NO MANUAL MOBILE/PC)
    ========================================================================== */
 let curSetTab = 'profile';
 document.getElementById('btn-set').addEventListener('click', () => { curSetTab = 'profile'; renderSetNav(); renderSetBody(); openMod('set-modal'); });
@@ -3021,63 +3105,26 @@ function renderSetBody() {
       cfg.presence = document.getElementById('s-pres').value;
       saveDB(); setAv(document.getElementById('top-av'), acc.name, acc.avatar); applyThemeAndMode(); toast(t('saved'));
     });
-  } else if (curSetTab === 'sound') {
+  } else if (curSetTab === 'shortcuts') {
     body.innerHTML = `
-      <div class="field">
-        <label>Мелодия входящего звонка</label>
-        <select class="select" id="s-ring">
-          <option value="wave" ${cfg.ringStyle === 'wave' ? 'selected' : ''}>Orbital Wave</option>
-          <option value="classic" ${cfg.ringStyle === 'classic' ? 'selected' : ''}>Classic Bell</option>
-          <option value="chime" ${cfg.ringStyle === 'chime' ? 'selected' : ''}>Crystal Chime</option>
-          <option value="custom" ${cfg.ringStyle === 'custom' ? 'selected' : ''}>Своя мелодия (MP3/WAV)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Загрузить свою мелодию звонка</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <label class="btn" style="padding:7px 12px;font-size:12px;">
-            <span>Аудиофайл</span>
-            <input type="file" id="s-ring-file" accept="audio/*" class="hidden">
-          </label>
-          <button type="button" class="btn" id="s-ring-play" style="padding:7px 12px;font-size:12px;">▶ Тест</button>
-          <button type="button" class="btn" id="s-ring-stop" style="padding:7px 12px;font-size:12px;">■ Стоп</button>
-          <span id="s-ring-name" style="font-size:12px;color:var(--txt-2);">${esc(cfg.customRingName || '')}</span>
-        </div>
+      <div class="set-row">
+        <div><div style="font-size:13.5px;font-weight:600;">Быстрые клавиши (ПК)</div><div class="set-desc"><span class="kbd">/</span> — поиск · <span class="kbd">N</span> — новый контакт · <span class="kbd">Esc</span> — закрыть окно</div></div>
+        <button type="button" class="toggle ${cfg.hotkeys !== false ? 'on' : ''}" id="t-hk"></button>
       </div>
       <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Гудок при вызове</div><div class="set-desc">Звучит пока абонент не ответит</div></div>
-        <button type="button" class="toggle ${cfg.dialTone ? 'on' : ''}" id="t-dial"></button>
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Автоответ</div></div>
-        <button type="button" class="toggle ${cfg.autoAnswer ? 'on' : ''}" id="t-auto"></button>
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Не беспокоить (DND)</div></div>
-        <button type="button" class="toggle ${cfg.dnd ? 'on' : ''}" id="t-dnd"></button>
+        <div><div style="font-size:13.5px;font-weight:600;">Свайп вправо для возврата (Телефон)</div><div class="set-desc">Возвращает к списку контактов на мобильном экране</div></div>
+        <button type="button" class="toggle ${cfg.swipeBack !== false ? 'on' : ''}" id="t-sw"></button>
       </div>
     `;
-    document.getElementById('s-ring').addEventListener('change', e => { cfg.ringStyle = e.target.value; saveDB(); });
-    document.getElementById('s-ring-file').addEventListener('change', e => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        cfg.customRing = r.result; cfg.customRingName = f.name; cfg.ringStyle = 'custom';
-        document.getElementById('s-ring').value = 'custom';
-        document.getElementById('s-ring-name').textContent = f.name;
-        saveDB(); toast(t('saved'));
-      };
-      r.readAsDataURL(f);
-    });
-    document.getElementById('s-ring-play').addEventListener('click', () => AudioHub.startRing(cfg.ringStyle, cfg.customRing));
-    document.getElementById('s-ring-stop').addEventListener('click', () => AudioHub.stop());
-    bindTog('t-dial', 'dialTone');
-    bindTog('t-auto', 'autoAnswer');
-    bindTog('t-dnd', 'dnd');
+    bindTog('t-hk', 'hotkeys');
+    bindTog('t-sw', 'swipeBack');
   } else if (curSetTab === 'ui') {
+    const autoDev = detectDeviceMode();
     body.innerHTML = `
-      <div class="field">
+      <div class="set-row">
+        <div><div style="font-size:13.5px;font-weight:600;">Автоопределение устройства</div><div class="set-desc">Браузер сам определил: <strong>${autoDev === 'mobile' ? 'Телефон (Mobile)' : 'ПК (Desktop)'}</strong></div></div>
+      </div>
+      <div class="field" style="margin-top:12px;">
         <label>Тема</label>
         <select class="select" id="s-theme">
           <option value="graphite" ${cfg.theme === 'graphite' ? 'selected' : ''}>Graphite</option>
@@ -3086,16 +3133,12 @@ function renderSetBody() {
         </select>
       </div>
       <div class="field">
-        <label>Режим экрана (Телефон / ПК)</label>
-        <select class="select" id="s-uimod">
-          <option value="auto" ${cfg.uiOverride === 'auto' ? 'selected' : ''}>Авто (определяет браузер)</option>
-          <option value="mobile" ${cfg.uiOverride === 'mobile' ? 'selected' : ''}>Mobile</option>
-          <option value="desktop" ${cfg.uiOverride === 'desktop' ? 'selected' : ''}>Desktop</option>
-        </select>
-      </div>
-      <div class="field">
         <label>Масштаб шрифта (${Math.round((cfg.scale || 1) * 100)}%)</label>
         <input type="range" min="0.9" max="1.2" step="0.05" value="${cfg.scale || 1}" id="s-scale" style="width:100%;">
+      </div>
+      <div class="set-row">
+        <div><div style="font-size:13.5px;font-weight:600;">Мини-статистика над списком</div></div>
+        <button type="button" class="toggle ${cfg.showStats !== false ? 'on' : ''}" id="t-st"></button>
       </div>
       <div class="set-row">
         <div><div style="font-size:13.5px;font-weight:600;">Компактный список</div></div>
@@ -3107,13 +3150,8 @@ function renderSetBody() {
       </div>
     `;
     document.getElementById('s-theme').addEventListener('change', e => { cfg.theme = e.target.value; saveDB(); applyThemeAndMode(); });
-    document.getElementById('s-uimod').addEventListener('change', e => {
-      cfg.uiOverride = e.target.value; saveDB(); applyThemeAndMode();
-      if (e.target.value === 'mobile') { document.getElementById('app-shell').style.gridTemplateColumns = '1fr'; }
-      else if (e.target.value === 'desktop') { document.getElementById('app-shell').style.gridTemplateColumns = window.innerWidth > 820 ? '380px 1fr' : '1fr'; }
-      else { document.getElementById('app-shell').style.gridTemplateColumns = ''; }
-    });
     document.getElementById('s-scale').addEventListener('input', e => { cfg.scale = parseFloat(e.target.value); saveDB(); applyThemeAndMode(); renderSetBody(); });
+    bindTog('t-st', 'showStats');
     bindTog('t-comp', 'compact');
     bindTog('t-av', 'avatars');
   } else if (curSetTab === 'sec') {
@@ -3175,6 +3213,33 @@ function bindTog(id, key) {
     saveDB(); applyThemeAndMode(); renderFilters(); renderList(); renderSetBody();
   });
 }
+
+/* HOTKEYS & MOBILE SWIPE */
+document.addEventListener('keydown', e => {
+  const acc = activeAcc();
+  if (!acc || acc.cfg.hotkeys === false) return;
+  const tag = document.activeElement?.tagName;
+  if (e.key === 'Escape') {
+    ['c-modal', 'qr-modal', 'story-modal', 'labels-modal', 'calls-modal', 'set-modal'].forEach(closeMod);
+    return;
+  }
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === '/') { e.preventDefault(); document.getElementById('search-in')?.focus(); }
+  if (e.key.toLowerCase() === 'n') { e.preventDefault(); openContactModal(); }
+});
+
+let tx0 = 0, ty0 = 0;
+document.getElementById('main-area').addEventListener('touchstart', e => {
+  tx0 = e.touches[0].clientX;
+  ty0 = e.touches[0].clientY;
+}, { passive: true });
+document.getElementById('main-area').addEventListener('touchend', e => {
+  const acc = activeAcc();
+  if (!acc || acc.cfg.swipeBack === false || window.innerWidth > 820) return;
+  const dx = e.changedTouches[0].clientX - tx0;
+  const dy = Math.abs(e.changedTouches[0].clientY - ty0);
+  if (dx > 85 && dy < 55) document.getElementById('mobile-back-btn').click();
+}, { passive: true });
 
 boot();
 </script>
