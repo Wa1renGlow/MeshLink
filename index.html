@@ -1,3247 +1,1687 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>ML · MeshLink</title>
-<link id="ml-favicon" rel="icon" type="image/svg+xml" href="">
-<style>
-  :root {
-    --bg: #07090f;
-    --bg-2: #0e131f;
-    --bg-3: #151c2e;
-    --bg-4: #1d2740;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.17);
-    --txt: #f8fafc;
-    --txt-2: #94a3b8;
-    --txt-3: #64748b;
-    --acc: #6366f1;
-    --acc-2: #4f46e5;
-    --acc-soft: rgba(99, 102, 241, 0.16);
-    --acc-glow: rgba(99, 102, 241, 0.35);
-    --ok: #10b981;
-    --warn: #f59e0b;
-    --bad: #ef4444;
-    --bad-soft: rgba(239, 68, 68, 0.15);
-    --r-sm: 10px;
-    --r-md: 14px;
-    --r-lg: 20px;
-    --r-xl: 26px;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-    --scale: 1;
-    --shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML · MeshLink</title>
+  <style>
+    :root {
+      --bg-main: #090c14;
+      --bg-panel: #0f1422;
+      --bg-card: #141b2d;
+      --bg-input: #0b0f1a;
+      --border: rgba(148, 163, 184, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #8b95ad;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --bubble-radius: 16px;
+      --msg-font-size: 14px;
+    }
 
-  [data-theme="midnight"] {
-    --bg: #030408;
-    --bg-2: #090c14;
-    --bg-3: #101522;
-    --bg-4: #182033;
-  }
+    [data-theme="graphite"] {
+      --bg-main: #0c0e14;
+      --bg-panel: #131722;
+      --bg-card: #191e2d;
+      --bg-input: #0e111a;
+    }
 
-  [data-theme="daylight"] {
-    --bg: #eef2f8;
-    --bg-2: #ffffff;
-    --bg-3: #f6f8fc;
-    --bg-4: #e8edf6;
-    --line: rgba(15, 23, 42, 0.09);
-    --line-strong: rgba(15, 23, 42, 0.18);
-    --txt: #0f172a;
-    --txt-2: #475569;
-    --txt-3: #94a3b8;
-    --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
-  }
+    [data-theme="midnight"] {
+      --bg-main: #050811;
+      --bg-panel: #0a1020;
+      --bg-card: #101930;
+      --bg-input: #060b17;
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { font-size: calc(16px * var(--scale)); }
-  html, body {
-    height: 100%;
-    font-family: var(--font);
-    background: var(--bg);
-    color: var(--txt);
-    overflow: hidden;
-  }
+    [data-theme="light"] {
+      --bg-main: #eef2f7;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-input: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
 
-  button, input, textarea, select {
-    font-family: inherit;
-    color: inherit;
-    outline: none;
-  }
-  button {
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-  }
-  button:active { transform: scale(0.97); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
 
-  .hidden { display: none !important; }
-  .ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.85; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .ico-sm { width: 15px; height: 15px; }
-  .ico-lg { width: 22px; height: 22px; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
 
-  /* Joined ML Emblem Badge */
-  .ml-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 11px;
-    background: #05070d;
-    border: 1px solid rgba(129, 140, 248, 0.42);
-    box-shadow: 0 6px 20px var(--acc-glow);
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-  .ml-badge svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      transition: 0.16s ease;
+    }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 15px;
-    border-radius: var(--r-md);
-    font-size: 13.5px;
-    font-weight: 600;
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    color: var(--txt);
-  }
-  .btn:hover { background: var(--bg-4); border-color: var(--line-strong); }
-  .btn-acc {
-    background: linear-gradient(135deg, var(--acc), var(--acc-2));
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 6px 18px var(--acc-glow);
-  }
-  .btn-acc:hover { filter: brightness(1.08); }
-  .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .btn-bad { background: var(--bad-soft); border-color: rgba(239,68,68,0.35); color: var(--bad); }
-  .btn-bad:hover { background: rgba(239,68,68,0.24); }
+    button:hover {
+      border-color: var(--accent);
+    }
 
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--r-md);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--txt-2);
-    border: 1px solid transparent;
-    flex-shrink: 0;
-  }
-  .icon-btn:hover { background: var(--bg-3); color: var(--txt); border-color: var(--line); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
 
-  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-  .field label { font-size: 12px; font-weight: 600; color: var(--txt-2); }
-  .input, .textarea, .select {
-    width: 100%;
-    padding: 10px 13px;
-    border-radius: var(--r-md);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    font-size: 14px;
-    color: var(--txt);
-  }
-  .input:focus, .textarea:focus, .select:focus { border-color: var(--acc); }
-  .textarea { min-height: 82px; resize: vertical; }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
 
-  .avatar {
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    color: #fff;
-    background: linear-gradient(135deg, var(--acc), #06b6d4);
-    overflow: hidden;
-    flex-shrink: 0;
-    position: relative;
-    user-select: none;
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-weight: 600;
+    }
 
-  /* AUTH SCREEN */
-  #auth-view {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background:
-      radial-gradient(circle at 15% 15%, var(--acc-soft), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12), transparent 45%),
-      var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    overflow-y: auto;
-  }
-  .auth-box {
-    width: 100%;
-    max-width: 440px;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    padding: 26px;
-    box-shadow: var(--shadow);
-  }
-  .auth-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .brand-row { display: flex; align-items: center; gap: 11px; min-width: 0; }
-  .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
-  .brand-sub { font-size: 11.5px; color: var(--txt-3); }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
 
-  /* Redesigned Language Selector on Auth */
-  .lang-picker {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    border-radius: var(--r-md);
-    background: var(--bg-3);
-    border: 1px solid var(--line-strong);
-    color: var(--txt);
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .lang-picker select {
-    background: transparent;
-    border: none;
-    color: var(--txt);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .lang-picker select option {
-    background: var(--bg-2);
-    color: var(--txt);
-  }
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
 
-  .seg-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    background: var(--bg);
-    padding: 4px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--line);
-    margin-bottom: 18px;
-  }
-  .seg-tab {
-    padding: 8px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--txt-2);
-  }
-  .seg-tab.active { background: var(--bg-3); color: var(--txt); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
 
-  .photo-box {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px;
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    margin-bottom: 14px;
-  }
+    /* Topbar */
+    .topbar {
+      height: 54px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
 
-  /* PIN LOCK */
-  #pin-view {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .pin-card {
-    width: 100%;
-    max-width: 340px;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    padding: 26px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0; }
-  .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--txt-3); transition: 0.15s; }
-  .pin-dot.on { background: var(--acc); border-color: var(--acc); transform: scale(1.12); }
-  .pin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .pin-key {
-    height: 52px;
-    border-radius: var(--r-md);
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    font-size: 18px;
-    font-weight: 700;
-  }
-  .pin-key:hover { background: var(--bg-4); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
 
-  /* DESKTOP SHELL */
-  #app-shell {
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    height: 100vh;
-    width: 100vw;
-  }
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
 
-  .sidebar {
-    background: var(--bg-2);
-    border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-  }
+    .net-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-  .topbar {
-    height: 64px;
-    padding: 0 12px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .topbar-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .topbar-r { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
-  .presence-dot {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--ok);
-    border: 2px solid var(--bg-2);
-  }
-  .presence-dot.busy { background: var(--bad); }
-  .presence-dot.away { background: var(--warn); }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
 
-  /* Mini Stats Strip */
-  .mini-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 8px 14px 0;
-    flex-shrink: 0;
-  }
-  .mini-stat {
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    border-radius: var(--r-sm);
-    padding: 6px 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--txt-2);
-  }
-  .mini-stat strong { color: var(--txt); font-size: 12.5px; }
+    .dot.offline {
+      background: var(--danger);
+    }
 
-  /* Stories strip */
-  .stories-bar {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    overflow-x: auto;
-    flex-shrink: 0;
-  }
-  .story-chip {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    width: 58px;
-    flex-shrink: 0;
-  }
-  .story-ring {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    padding: 2px;
-    background: linear-gradient(135deg, var(--acc), #06b6d4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .story-ring.add {
-    background: var(--bg-3);
-    border: 1.5px dashed var(--line-strong);
-  }
-  .story-ring-in {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: var(--bg-2);
-    padding: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .story-plus {
-    position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--acc);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid var(--bg-2);
-  }
-  .story-lbl {
-    font-size: 11px;
-    color: var(--txt-2);
-    max-width: 58px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    /* Layout */
+    .app-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 0;
+    }
 
-  /* Search & Generic Filters */
-  .search-area {
-    padding: 12px 14px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    flex-shrink: 0;
-  }
-  .search-line { display: flex; gap: 8px; }
-  .search-box { position: relative; flex: 1; }
-  .search-box .ico {
-    position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--txt-3);
-    pointer-events: none;
-  }
-  .search-input {
-    width: 100%;
-    padding: 9px 12px 9px 34px;
-    border-radius: var(--r-md);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    font-size: 13.5px;
-  }
-  .search-input:focus { border-color: var(--acc); }
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
 
-  .filter-row {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 3px;
-  }
-  .f-chip {
-    padding: 5px 11px;
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    color: var(--txt-2);
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .f-chip:hover { color: var(--txt); border-color: var(--line-strong); }
-  .f-chip.active { background: var(--acc); border-color: var(--acc); color: #fff; }
-  .f-cnt { font-size: 10.5px; opacity: 0.85; }
+    .sidebar-top {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-  .list-wrap { flex: 1; display: flex; overflow: hidden; }
-  .contact-scroll { flex: 1; overflow-y: auto; padding: 6px 10px 24px 14px; }
-  .sec-letter {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--acc);
-    padding: 10px 6px 4px;
-    letter-spacing: 0.06em;
-  }
-  .c-item {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 9px 10px;
-    border-radius: var(--r-md);
-    margin-bottom: 3px;
-    border: 1px solid transparent;
-    cursor: pointer;
-  }
-  .compact .c-item { padding: 6px 8px; }
-  .c-item:hover { background: var(--bg-3); }
-  .c-item.active { background: var(--acc-soft); border-color: rgba(99, 102, 241, 0.35); }
-  .c-info { flex: 1; min-width: 0; }
-  .c-top { display: flex; align-items: center; gap: 6px; }
-  .c-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .c-sub { font-size: 12px; color: var(--txt-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-  .pill-tag {
-    font-size: 10px;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--bg-4);
-    color: var(--txt-2);
-  }
-  .pill-pin {
-    font-size: 10px;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--acc-soft);
-    color: var(--acc);
-    font-weight: 700;
-  }
+    .me-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
 
-  .alpha-bar {
-    width: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    user-select: none;
-  }
-  .alpha-btn {
-    font-size: 9.5px;
-    font-weight: 700;
-    color: var(--txt-3);
-    width: 16px;
-    height: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-  }
-  .alpha-btn:hover { background: var(--acc-soft); color: var(--txt); }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
 
-  /* MAIN INSPECTOR */
-  .main-area {
-    background: var(--bg);
-    height: 100%;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-  }
-  .mobile-back-bar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: var(--bg-2);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-  .inspector-box {
-    max-width: 840px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 26px 30px 56px;
-  }
-  .hero-card {
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
-  }
-  .hero-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
-  .hero-name { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-  .hero-meta { font-size: 13px; color: var(--txt-2); margin-top: 4px; }
-  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .me-info {
+      min-width: 0;
+      flex: 1;
+    }
 
-  .action-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .act-tile {
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 13px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-  }
-  .act-tile:hover { border-color: var(--acc); background: var(--bg-3); }
-  .act-tile .ico { color: var(--acc); }
+    .me-name {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  .sub-tabs {
-    display: flex;
-    gap: 6px;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 10px;
-    margin-bottom: 16px;
-    overflow-x: auto;
-  }
-  .sub-tab {
-    padding: 7px 14px;
-    border-radius: var(--r-md);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--txt-2);
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    white-space: nowrap;
-  }
-  .sub-tab:hover { background: var(--bg-3); color: var(--txt); }
-  .sub-tab.active { background: var(--acc-soft); color: var(--txt); border: 1px solid rgba(99,102,241,0.3); }
+    .me-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .card {
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 16px;
-  }
-  .card.span-2 { grid-column: 1 / -1; }
-  .card-lbl {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--txt-3);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .phone-line {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 12px;
-    border-radius: var(--r-md);
-    background: var(--bg-3);
-    margin-bottom: 8px;
-  }
-  .phone-line:last-child { margin-bottom: 0; }
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-  .tpl-chips {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .tpl-btn {
-    padding: 5px 10px;
-    border-radius: 99px;
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    font-size: 11.5px;
-    color: var(--txt-2);
-  }
-  .tpl-btn:hover { border-color: var(--acc); color: var(--txt); }
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
 
-  .notes-box {
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 16px;
-    min-height: 220px;
-    max-height: 350px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .note-msg {
-    align-self: flex-end;
-    max-width: 80%;
-    background: var(--acc-soft);
-    border: 1px solid rgba(99,102,241,0.3);
-    border-radius: 14px 14px 4px 14px;
-    padding: 10px 14px;
-    font-size: 13.5px;
-  }
-  .note-ts { font-size: 10.5px; color: var(--txt-3); margin-top: 4px; text-align: right; }
+    .chat-item:hover {
+      background: var(--bg-card);
+    }
 
-  .empty-box {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 36px 24px;
-    color: var(--txt-2);
-  }
-  .empty-ico {
-    width: 60px;
-    height: 60px;
-    border-radius: 18px;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--acc);
-    margin-bottom: 14px;
-  }
+    .chat-item.active {
+      background: var(--bg-card);
+      border-color: var(--accent);
+    }
 
-  /* MODALS */
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    background: rgba(3, 6, 12, 0.76);
-    backdrop-filter: blur(7px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .modal {
-    width: 100%;
-    max-width: 510px;
-    max-height: 90vh;
-    background: var(--bg-2);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r-xl);
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .modal-wide { max-width: 780px; }
-  .modal-hd {
-    padding: 15px 20px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .modal-title { font-size: 16px; font-weight: 700; }
-  .modal-bd { padding: 20px; overflow-y: auto; flex: 1; }
-  .modal-ft {
-    padding: 14px 20px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
+    .chat-meta {
+      flex: 1;
+      min-width: 0;
+    }
 
-  /* QR BOX */
-  .qr-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    background: var(--bg-3);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 20px;
-  }
-  .qr-frame {
-    background: #ffffff;
-    padding: 12px;
-    border-radius: 16px;
-    margin: 12px 0;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-  }
-  .qr-raw {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    color: var(--txt-2);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 8px 10px;
-    word-break: break-all;
-    max-width: 100%;
-    margin-bottom: 14px;
-  }
+    .chat-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
 
-  /* SETTINGS */
-  .set-grid { display: grid; grid-template-columns: 215px 1fr; min-height: 470px; }
-  .set-nav {
-    background: var(--bg-3);
-    border-right: 1px solid var(--line);
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .set-nav-btn {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 12px;
-    border-radius: var(--r-md);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--txt-2);
-    text-align: left;
-  }
-  .set-nav-btn:hover { background: var(--bg-4); color: var(--txt); }
-  .set-nav-btn.active { background: var(--acc-soft); color: var(--txt); }
-  .set-body { padding: 20px; overflow-y: auto; max-height: 75vh; }
-  .set-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .set-row:last-child { border-bottom: none; }
-  .set-desc { font-size: 12px; color: var(--txt-2); margin-top: 2px; }
-  .kbd {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    color: var(--txt);
-  }
+    .chat-title {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  .toggle {
-    width: 42px;
-    height: 23px;
-    border-radius: 99px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    position: relative;
-    flex-shrink: 0;
-  }
-  .toggle::after {
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background: var(--txt-2);
-    transition: 0.16s;
-  }
-  .toggle.on { background: var(--acc); border-color: var(--acc); }
-  .toggle.on::after { transform: translateX(19px); background: #fff; }
+    .chat-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
 
-  /* STORY CREATOR & VIEWER */
-  .cam-box {
-    width: 100%;
-    aspect-ratio: 9 / 12;
-    max-height: 400px;
-    background: #04060a;
-    border-radius: var(--r-lg);
-    border: 1px solid var(--line);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .cam-box video, .cam-box img, .cam-box canvas { width: 100%; height: 100%; object-fit: cover; }
-  .cam-bar {
-    position: absolute;
-    bottom: 14px;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-  }
-  .shutter {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: 3px solid #fff;
-    background: rgba(255,255,255,0.22);
-  }
-  .shutter.rec { background: var(--bad); border-color: var(--bad); }
+    .chat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
 
-  .viewer-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 95;
-    background: rgba(2, 4, 8, 0.95);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-  .viewer-frame {
-    width: 100%;
-    max-width: 400px;
-    height: 86vh;
-    max-height: 720px;
-    background: #080b12;
-    border-radius: 22px;
-    border: 1px solid var(--line-strong);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .v-bars { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 4; }
-  .v-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
-  .v-fill { height: 100%; width: 0%; background: #fff; }
-  .v-head { position: absolute; top: 22px; left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; z-index: 4; color: #fff; }
-  .v-media { flex: 1; display: flex; align-items: center; justify-content: center; background: #000; }
-  .v-media img, .v-media video { width: 100%; height: 100%; object-fit: cover; }
-  .v-foot { position: absolute; bottom: 0; left: 0; right: 0; padding: 26px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; z-index: 4; }
+    /* Main Chat Area */
+    .chat-area {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-main);
+    }
 
-  /* CALL OVERLAY */
-  .call-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 98;
-    background: rgba(4, 7, 13, 0.92);
-    backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-  }
-  .call-card {
-    width: 100%;
-    max-width: 410px;
-    background: var(--bg-2);
-    border: 1px solid var(--line-strong);
-    border-radius: 26px;
-    padding: 28px 22px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .ring-pulse { animation: rpulse 1.4s infinite ease-in-out; }
-  @keyframes rpulse {
-    0%, 100% { box-shadow: 0 0 0 0 var(--acc-glow); }
-    50% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
-  }
-  .call-vid { width: 100%; height: 210px; border-radius: 16px; overflow: hidden; background: #05070c; margin: 14px 0; border: 1px solid var(--line); }
-  .call-vid video { width: 100%; height: 100%; object-fit: cover; }
-  .call-btns { display: flex; justify-content: center; gap: 14px; margin-top: 20px; }
-  .c-btn { width: 54px; height: 54px; border-radius: 50%; background: var(--bg-3); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
-  .c-btn.go { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .c-btn.end { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .chat-header {
+      height: 62px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
 
-  #toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 130;
-    background: var(--bg-2);
-    border: 1px solid var(--line-strong);
-    padding: 11px 16px;
-    border-radius: var(--r-md);
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: var(--shadow);
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: 0.2s;
-  }
-  #toast.show { opacity: 1; transform: translateY(0); }
+    .chat-peer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
 
-  /* AUTOMATIC RESPONSIVE ADAPTATION (PHONE vs PC) */
-  @media (max-width: 820px) {
-    #app-shell { grid-template-columns: 1fr; }
-    .sidebar.m-hidden { display: none; }
-    .main-area.m-hidden { display: none; }
-    .mobile-back-bar { display: flex; }
-    .inspector-box { padding: 16px 14px 48px; }
-    .hero-card { padding: 16px; }
-    .action-grid { grid-template-columns: repeat(2, 1fr); }
-    .cards-2 { grid-template-columns: 1fr; }
-    .set-grid { grid-template-columns: 1fr; }
-    .set-nav { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--line); }
-  }
-</style>
+    .peer-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .peer-presence {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .messages-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 72%;
+    }
+
+    .msg-row.out {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.in {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: var(--bubble-radius);
+      font-size: var(--msg-font-size);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .msg-row.out .bubble {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .msg-row.in .bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .msg-footer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    .check-marks {
+      font-weight: 700;
+      letter-spacing: -2px;
+      font-size: 12px;
+    }
+
+    .check-undelivered,
+    .check-delivered {
+      color: #8f98ab;
+    }
+
+    .check-read {
+      color: #22c55e;
+    }
+
+    .fail-reason {
+      font-size: 11px;
+      color: #f87171;
+      margin-top: 2px;
+    }
+
+    .composer {
+      padding: 12px 18px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .composer textarea {
+      resize: none;
+      min-height: 42px;
+      max-height: 130px;
+    }
+
+    /* Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 860px;
+      height: 82vh;
+      max-height: 680px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-head {
+      height: 58px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 225px 1fr;
+      min-height: 0;
+    }
+
+    .modal-nav {
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border-color: transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .modal-content {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .switch-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .switch-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .switch-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .toggle input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .toggle input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+    }
+
+    .swatch.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-screen.open {
+      display: flex;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+      .modal-nav {
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
 </head>
 <body>
-
-<!-- AUTH -->
-<div id="auth-view">
-  <div class="auth-box">
-    <div class="auth-head">
-      <div class="brand-row">
-        <div class="ml-badge" id="auth-logo" style="width:44px;height:44px;"></div>
-        <div>
-          <div class="brand-name">MeshLink</div>
-          <div class="brand-sub" id="device-mode-label">Auto UI</div>
-        </div>
-      </div>
-
-      <!-- Redesigned Language Picker -->
-      <div class="lang-picker" title="Language">
-        <svg class="ico ico-sm" style="color:var(--acc);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <select id="lang-select" aria-label="Language">
-          <option value="ru">Русский (RU)</option>
-          <option value="kk">Қазақша (KK)</option>
-          <option value="en">English (EN)</option>
-        </select>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">ML</div>
+      <span>MeshLink</span>
     </div>
-
-    <div class="seg-tabs">
-      <button type="button" class="seg-tab active" id="tab-reg" data-t="reg_tab">Регистрация</button>
-      <button type="button" class="seg-tab" id="tab-log" data-t="log_tab">Вход</button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="simPeerOnlineBtn" type="button" title="Переключить онлайн собеседника для теста доставки">
+        Собеседник: <strong id="peerSimLabel">Онлайн</strong>
+      </button>
+      <div class="net-pill" id="netPill">
+        <span class="dot" id="netDot"></span>
+        <span id="netText">Сеть подключена</span>
+      </div>
+      <button id="openSettingsBtn" class="btn-primary" type="button">Настройки</button>
     </div>
+  </header>
 
-    <form id="reg-form">
-      <div class="photo-box">
-        <div class="avatar" id="reg-av" style="width:50px;height:50px;font-size:17px;">ML</div>
-        <div style="flex:1;">
-          <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;" data-t="photo_lbl">Фото профиля</div>
-          <label class="btn" style="padding:6px 11px;font-size:12px;">
-            <span data-t="choose_file">Выбрать фото</span>
-            <input type="file" id="reg-av-file" accept="image/*" class="hidden">
-          </label>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="me-card">
+          <div class="avatar" id="myAvatar">А</div>
+          <div class="me-info">
+            <div class="me-name" id="myNameDisplay">Арнұр</div>
+            <div class="me-status" id="myStatusDisplay">В сети</div>
+          </div>
         </div>
+        <input id="searchChatsInput" type="text" placeholder="Поиск по чатам..." />
       </div>
-      <div class="field">
-        <label data-t="name_lbl">Имя и фамилия</label>
-        <input type="text" class="input" id="reg-name" required>
-      </div>
-      <div class="field">
-        <label data-t="phone_lbl">Номер телефона</label>
-        <input type="tel" class="input" id="reg-phone" required>
-      </div>
-      <div class="field">
-        <label data-t="handle_lbl">ID / Никнейм</label>
-        <input type="text" class="input" id="reg-handle">
-      </div>
-      <div class="field">
-        <label data-t="pass_lbl">Пароль</label>
-        <input type="password" class="input" id="reg-pass" required>
-      </div>
-      <button type="submit" class="btn btn-acc" style="width:100%;padding:11px;" data-t="create_acc">Создать профиль</button>
-    </form>
+      <div class="chat-list" id="chatList"></div>
+    </aside>
 
-    <div id="log-panel" class="hidden">
-      <div id="saved-accs"></div>
-      <form id="log-form">
-        <div class="field">
-          <label data-t="login_id_lbl">Телефон или ID</label>
-          <input type="text" class="input" id="log-id" required>
+    <main class="chat-area">
+      <div class="chat-header">
+        <div class="chat-peer">
+          <div class="avatar" id="peerAvatar">А</div>
+          <div>
+            <div class="peer-name" id="peerName">Алиса</div>
+            <div class="peer-presence" id="peerPresence">В сети</div>
+          </div>
         </div>
-        <div class="field">
-          <label data-t="pass_lbl">Пароль</label>
-          <input type="password" class="input" id="log-pass" required>
+        <div class="inline-actions">
+          <button id="markReadBtn" type="button">Отметить прочитанным</button>
         </div>
-        <button type="submit" class="btn btn-acc" style="width:100%;padding:11px;" data-t="sign_in">Войти</button>
+      </div>
+
+      <div class="messages-box" id="messagesBox"></div>
+
+      <form class="composer" id="composerForm">
+        <textarea id="msgInput" rows="1" placeholder="Напишите сообщение..."></textarea>
+        <button class="btn-primary" type="submit">Отправить</button>
       </form>
-      <button type="button" class="btn" style="width:100%;margin-top:10px;" id="qr-login-btn">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
-        <span data-t="qr_login">Вход по QR-коду</span>
-      </button>
-    </div>
+    </main>
   </div>
-</div>
 
-<!-- PIN LOCK -->
-<div id="pin-view" class="hidden">
-  <div class="pin-card">
-    <div class="ml-badge" id="pin-logo" style="width:46px;height:46px;margin:0 auto 12px;"></div>
-    <h3 style="font-size:17px;" data-t="enter_pin">Введите PIN-код</h3>
-    <p id="pin-user" style="font-size:12.5px;color:var(--txt-2);margin-top:4px;"></p>
-    <div class="pin-dots" id="pin-dots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    </div>
-    <div class="pin-grid" id="pin-grid"></div>
-  </div>
-</div>
-
-<!-- APP SHELL -->
-<div id="app-shell" class="hidden">
-  <aside class="sidebar" id="sidebar">
-    <div class="topbar">
-      <div class="topbar-l">
-        <button type="button" id="open-my-card" style="position:relative;border-radius:50%;flex-shrink:0;">
-          <div class="avatar" id="top-av" style="width:36px;height:36px;font-size:13px;">ML</div>
-          <span class="presence-dot" id="top-dot"></span>
-        </button>
-        <div class="ml-badge" id="top-logo" style="width:34px;height:34px;border-radius:10px;"></div>
-        <span style="font-weight:800;font-size:16px;letter-spacing:-0.02em;white-space:nowrap;">MeshLink</span>
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Настройки</h2>
+        <button id="closeSettingsBtn" type="button">✕</button>
       </div>
-      <div class="topbar-r">
-        <button type="button" class="icon-btn" id="btn-story" title="История">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="btn-labels" title="Метки">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="btn-qr" title="QR-код">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="btn-calls" title="Звонки">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="btn-set" title="Настройки">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="mini-stats" id="mini-stats"></div>
-
-    <div class="stories-bar" id="stories-bar"></div>
-
-    <div class="search-area">
-      <div class="search-line">
-        <div class="search-box">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" class="search-input" id="search-in">
-        </div>
-        <button type="button" class="btn btn-acc" id="btn-new-c" style="padding:0 13px;">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-      </div>
-      <div class="filter-row" id="filter-row"></div>
-    </div>
-
-    <div class="list-wrap">
-      <div class="contact-scroll" id="contact-scroll"></div>
-      <div class="alpha-bar" id="alpha-bar"></div>
-    </div>
-  </aside>
-
-  <main class="main-area m-hidden" id="main-area">
-    <div class="mobile-back-bar">
-      <button type="button" class="btn" id="mobile-back-btn" style="padding:6px 11px;font-size:12.5px;">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        <span data-t="back_list">Контакты</span>
-      </button>
-      <span id="mobile-hdr-title" style="font-size:13.5px;font-weight:700;"></span>
-      <div style="width:28px;"></div>
-    </div>
-
-    <div id="empty-view" class="empty-box">
-      <div class="empty-ico">
-        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-      </div>
-      <h3 style="font-size:17px;color:var(--txt);margin-bottom:6px;" data-t="empty_title">Список пуст</h3>
-      <p style="font-size:13px;max-width:320px;line-height:1.5;margin-bottom:18px;" data-t="empty_desc">Добавьте контакт или отсканируйте персональный QR-код зарегистрированного пользователя.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-        <button type="button" class="btn btn-acc" id="empty-add">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          <span data-t="add_contact">Добавить контакт</span>
-        </button>
-        <button type="button" class="btn" id="empty-scan">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
-          <span data-t="scan_qr">QR / Код</span>
-        </button>
-      </div>
-    </div>
-
-    <div id="inspector-view" class="inspector-box hidden"></div>
-  </main>
-</div>
-
-<!-- CONTACT MODAL (NO CITY/ADDRESS FIELD) -->
-<div id="c-modal" class="backdrop hidden">
-  <div class="modal">
-    <div class="modal-hd">
-      <span class="modal-title" id="c-modal-title">Контакт</span>
-      <button type="button" class="icon-btn" onclick="closeMod('c-modal')">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <form id="c-form" class="modal-bd">
-      <input type="hidden" id="c-id">
-      <div class="photo-box">
-        <div class="avatar" id="c-av-prev" style="width:48px;height:48px;font-size:16px;">+</div>
-        <label class="btn" style="padding:6px 12px;font-size:12px;">
-          <span data-t="choose_file">Выбрать фото</span>
-          <input type="file" id="c-av-file" accept="image/*" class="hidden">
-        </label>
-      </div>
-      <div class="field">
-        <label data-t="name_lbl">Имя и фамилия</label>
-        <input type="text" class="input" id="c-name" required>
-      </div>
-      <div class="field">
-        <label data-t="phone_lbl">Номер телефона</label>
-        <input type="tel" class="input" id="c-phone" required>
-      </div>
-      <div class="field">
-        <label data-t="phone2_lbl">Дополнительный номер</label>
-        <input type="tel" class="input" id="c-phone2">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div class="field">
-          <label data-t="label_lbl">Метка</label>
-          <select class="select" id="c-label"></select>
-        </div>
-        <div class="field">
-          <label data-t="bday_lbl">День рождения</label>
-          <input type="date" class="input" id="c-bday">
-        </div>
-      </div>
-      <div class="field">
-        <label>Email</label>
-        <input type="email" class="input" id="c-email">
-      </div>
-      <div class="field">
-        <label data-t="tags_lbl">Теги (через запятую)</label>
-        <input type="text" class="input" id="c-tags">
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label data-t="note_lbl">Заметка</label>
-        <textarea class="textarea" id="c-note"></textarea>
-      </div>
-    </form>
-    <div class="modal-ft">
-      <button type="button" class="btn" onclick="closeMod('c-modal')" data-t="cancel">Отмена</button>
-      <button type="submit" form="c-form" class="btn btn-acc" data-t="save">Сохранить</button>
-    </div>
-  </div>
-</div>
-
-<!-- QR MODAL -->
-<div id="qr-modal" class="backdrop hidden">
-  <div class="modal">
-    <div class="modal-hd">
-      <span class="modal-title" id="qr-title">QR-код</span>
-      <button type="button" class="icon-btn" onclick="closeMod('qr-modal')">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-bd">
-      <div class="seg-tabs" id="qr-tabs">
-        <button type="button" class="seg-tab active" data-qt="show" data-t="qr_my">Мой QR</button>
-        <button type="button" class="seg-tab" data-qt="scan" data-t="qr_scan">Сканер / Код</button>
-      </div>
-      <div id="qr-show">
-        <div class="qr-panel">
-          <div id="qr-who" style="font-size:15px;font-weight:700;"></div>
-          <div id="qr-who-sub" style="font-size:12px;color:var(--txt-2);margin-top:2px;"></div>
-          <div class="qr-frame"><canvas id="qr-cvs"></canvas></div>
-          <div class="qr-raw" id="qr-raw"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-            <button type="button" class="btn btn-acc" id="qr-dl">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>PNG</span>
-            </button>
-            <button type="button" class="btn" id="qr-cp">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span data-t="copy">Копировать</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div id="qr-scan" class="hidden">
-        <div class="field">
-          <label data-t="scan_img_lbl">Сканировать QR с картинки</label>
-          <label class="btn" style="width:100%;">
-            <span data-t="choose_file">Выбрать файл</span>
-            <input type="file" id="qr-img-in" accept="image/*" class="hidden">
-          </label>
-        </div>
-        <div class="field">
-          <label data-t="scan_cam_lbl">Камера сканера</label>
-          <button type="button" class="btn" style="width:100%;" id="qr-cam-btn" data-t="open_cam">Включить камеру</button>
-          <video id="qr-vid" class="hidden" autoplay playsinline style="width:100%;max-height:200px;border-radius:12px;margin-top:10px;background:#000;object-fit:cover;"></video>
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label>MLCARD / ID</label>
-          <div style="display:flex;gap:8px;">
-            <input type="text" class="input" id="qr-code-in" placeholder="MLCARD:...">
-            <button type="button" class="btn btn-acc" id="qr-imp-btn" data-t="import">Импорт</button>
-          </div>
-        </div>
+      <div class="modal-body">
+        <nav class="modal-nav" id="settingsNav">
+          <button class="nav-btn active" data-tab="profile" type="button">Профиль и личка</button>
+          <button class="nav-btn" data-tab="chats" type="button">Чаты и уведомления</button>
+          <button class="nav-btn" data-tab="appearance" type="button">Оформление</button>
+          <button class="nav-btn" data-tab="security" type="button">Безопасность</button>
+          <button class="nav-btn" data-tab="account" type="button">Аккаунт и данные</button>
+        </nav>
+        <div class="modal-content" id="settingsContent"></div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- STORY CREATOR MODAL -->
-<div id="story-modal" class="backdrop hidden">
-  <div class="modal">
-    <div class="modal-hd">
-      <span class="modal-title" data-t="new_story">Новая история</span>
-      <button type="button" class="icon-btn" onclick="stopStoryCam();closeMod('story-modal')">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-bd">
-      <div class="cam-box">
-        <video id="st-live" autoplay playsinline muted class="hidden"></video>
-        <canvas id="st-sim" width="360" height="480" class="hidden"></canvas>
-        <img id="st-img" class="hidden" alt="">
-        <video id="st-vid" controls playsinline class="hidden"></video>
-        <div id="st-empty" style="text-align:center;padding:18px;color:var(--txt-2);">
-          <p style="font-size:13px;margin-bottom:14px;" data-t="st_hint">Снимите фото/видео или выберите файл</p>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-acc" id="st-cam-start" data-t="open_cam">Камера</button>
-            <label class="btn">
-              <span data-t="choose_file">Выбрать файл</span>
-              <input type="file" id="st-file" accept="image/*,video/*" class="hidden">
-            </label>
-          </div>
-        </div>
-        <div class="cam-bar hidden" id="st-cam-ctrl">
-          <button type="button" class="btn" id="st-mode" style="background:rgba(0,0,0,0.65);color:#fff;">Фото</button>
-          <button type="button" class="shutter" id="st-shot"></button>
-          <button type="button" class="btn" id="st-flip" style="background:rgba(0,0,0,0.65);color:#fff;">↻</button>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px;margin-bottom:0;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label data-t="caption_lbl" style="margin:0;">Подпись</label>
-          <span id="st-cap-cnt" style="font-size:11px;color:var(--txt-3);">0 / 120</span>
-        </div>
-        <input type="text" class="input" id="st-cap" maxlength="120">
-      </div>
-    </div>
-    <div class="modal-ft">
-      <button type="button" class="btn" id="st-reset" data-t="reset">Сброс</button>
-      <button type="button" class="btn btn-acc" id="st-pub" data-t="publish">Опубликовать</button>
+  <!-- PIN Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-box">
+      <h3>Блокировка MeshLink</h3>
+      <p class="field-hint">Введите 4-значный PIN-код для разблокировки</p>
+      <input id="unlockPinInput" type="password" maxlength="4" placeholder="••••" />
+      <button id="unlockPinBtn" class="btn-primary" type="button">Разблокировать</button>
+      <div class="fail-reason" id="unlockError"></div>
     </div>
   </div>
-</div>
 
-<!-- STORY VIEWER -->
-<div id="story-viewer" class="viewer-bg hidden">
-  <div class="viewer-frame">
-    <div class="v-bars" id="v-bars"></div>
-    <div class="v-head">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div class="avatar" id="v-av" style="width:34px;height:34px;font-size:12px;"></div>
-        <div>
-          <div id="v-name" style="font-size:13.5px;font-weight:700;"></div>
-          <div id="v-time" style="font-size:11px;opacity:0.75;"></div>
-        </div>
-      </div>
-      <div style="display:flex;gap:4px;">
-        <button type="button" class="icon-btn" id="v-del" style="color:#fff;">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="v-close" style="color:#fff;">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="v-media" id="v-media"></div>
-    <div class="v-foot">
-      <p id="v-cap" style="font-size:13.5px;margin-bottom:10px;"></p>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="btn" style="padding:6px 12px;background:rgba(255,255,255,0.15);color:#fff;border:none;" onclick="addReaction('👍')">👍</button>
-        <button type="button" class="btn" style="padding:6px 12px;background:rgba(255,255,255,0.15);color:#fff;border:none;" onclick="addReaction('🔥')">🔥</button>
-        <button type="button" class="btn" style="padding:6px 12px;background:rgba(255,255,255,0.15);color:#fff;border:none;" onclick="addReaction('❤️')">❤️</button>
-        <span id="v-reacts" style="margin-left:auto;font-size:12px;opacity:0.85;"></span>
-      </div>
-    </div>
-  </div>
-</div>
+  <script>
+    const STORAGE_KEY = "meshlink_full_state_v1";
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("meshlink_sync") : null;
 
-<!-- LABELS MODAL -->
-<div id="labels-modal" class="backdrop hidden">
-  <div class="modal">
-    <div class="modal-hd">
-      <span class="modal-title" data-t="custom_labels">Свои метки</span>
-      <button type="button" class="icon-btn" onclick="closeMod('labels-modal')">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-bd">
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <input type="text" class="input" id="new-label-in" placeholder="Например: Проект, Курс...">
-        <button type="button" class="btn btn-acc" id="add-label-btn" data-t="add">Добавить</button>
-      </div>
-      <div id="labels-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-    </div>
-  </div>
-</div>
-
-<!-- CALLS LOG MODAL -->
-<div id="calls-modal" class="backdrop hidden">
-  <div class="modal">
-    <div class="modal-hd">
-      <span class="modal-title" data-t="calls_log">Журнал звонков</span>
-      <div style="display:flex;gap:6px;">
-        <button type="button" class="btn btn-bad" style="padding:5px 10px;font-size:12px;" id="clr-calls" data-t="clear">Очистить</button>
-        <button type="button" class="icon-btn" onclick="closeMod('calls-modal')">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="modal-bd" id="calls-log-body"></div>
-  </div>
-</div>
-
-<!-- RICH SETTINGS MODAL -->
-<div id="set-modal" class="backdrop hidden">
-  <div class="modal modal-wide">
-    <div class="modal-hd">
-      <span class="modal-title" data-t="settings">Настройки</span>
-      <button type="button" class="icon-btn" onclick="closeMod('set-modal')">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="set-grid">
-      <div class="set-nav" id="set-nav">
-        <button type="button" class="set-nav-btn active" data-st="profile" data-t="st_profile">Профиль</button>
-        <button type="button" class="set-nav-btn" data-st="shortcuts" data-t="st_shortcuts">Клавиши и жесты</button>
-        <button type="button" class="set-nav-btn" data-st="ui" data-t="st_ui">Интерфейс и авто-UI</button>
-        <button type="button" class="set-nav-btn" data-st="sec" data-t="st_sec">Безопасность</button>
-        <button type="button" class="set-nav-btn" data-st="acc" data-t="st_acc">Аккаунт</button>
-      </div>
-      <div class="set-body" id="set-body"></div>
-    </div>
-  </div>
-</div>
-
-<!-- CALL OVERLAY -->
-<div id="call-view" class="call-bg hidden">
-  <div class="call-card">
-    <div class="avatar ring-pulse" id="call-av" style="width:76px;height:76px;font-size:26px;margin:0 auto 14px;"></div>
-    <h3 id="call-name" style="font-size:20px;"></h3>
-    <p id="call-state" style="font-size:13px;color:var(--acc);margin-top:4px;"></p>
-    <div class="call-vid hidden" id="call-vid-box">
-      <video id="call-local-v" autoplay playsinline muted></video>
-    </div>
-    <div class="call-btns hidden" id="call-in-btns">
-      <button type="button" class="c-btn go" id="call-ans">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      </button>
-      <button type="button" class="c-btn end" id="call-dec">
-        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="call-btns" id="call-act-btns">
-      <button type="button" class="c-btn" id="call-mute">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-      </button>
-      <button type="button" class="c-btn end" id="call-hang">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
-      </button>
-    </div>
-  </div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-/* ==========================================================================
-   JOINED "ML" EMBLEM SVG + BROWSER TAB FAVICON
-   ========================================================================== */
-function makeJoinedMLSvg(uid) {
-  const gA = 'mlA_' + uid;
-  const gB = 'mlB_' + uid;
-  return `<svg viewBox="0 0 128 128" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="${gA}" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#cbd5e1"/>
-      </linearGradient>
-      <linearGradient id="${gB}" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#818cf8"/>
-        <stop offset="100%" stop-color="#06b6d4"/>
-      </linearGradient>
-    </defs>
-    <rect width="128" height="128" rx="28" fill="#05070d"/>
-    <path d="M16 94V34H30L51 56L72 34H86V94H73V55L51 77L38 64V94H16Z" fill="url(#${gA})"/>
-    <path d="M51 56L72 34H86V94H73V55L51 77Z" fill="url(#${gB})"/>
-    <path d="M73 34H86V81H112L105 94H73V34Z" fill="url(#${gA})"/>
-    <circle cx="105" cy="30" r="7" fill="#6366f1"/>
-  </svg>`;
-}
-
-function applyBrandLogo() {
-  const slots = ['auth-logo', 'pin-logo', 'top-logo'];
-  slots.forEach((id, idx) => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = makeJoinedMLSvg('s' + idx);
-  });
-  const fav = document.getElementById('ml-favicon');
-  if (fav) {
-    fav.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(makeJoinedMLSvg('fav').trim());
-  }
-}
-
-/* ==========================================================================
-   AUTOMATIC DEVICE DETECTION (PHONE vs PC)
-   ========================================================================== */
-function detectDeviceMode() {
-  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-  const isSmall = window.innerWidth <= 820;
-  const uaMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  const mode = (isSmall || (uaMobile && isTouch)) ? 'mobile' : 'desktop';
-  document.documentElement.setAttribute('data-device', mode);
-  const lbl = document.getElementById('device-mode-label');
-  if (lbl) lbl.textContent = mode === 'mobile' ? 'Phone Auto-UI' : 'PC Auto-UI';
-  return mode;
-}
-
-/* ==========================================================================
-   WEB AUDIO: DIAL TONE & RING
-   ========================================================================== */
-const AudioHub = (() => {
-  let ctx = null, loopId = null;
-
-  function ensure() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
-    }
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-    return ctx;
-  }
-
-  function tone(freq, dur, wave = 'sine', vol = 0.13, delay = 0) {
-    const c = ensure();
-    if (!c) return;
-    const t0 = c.currentTime + delay;
-    const osc = c.createOscillator();
-    const g = c.createGain();
-    osc.type = wave;
-    osc.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g);
-    g.connect(c.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
-  }
-
-  function startDialTone() {
-    stop();
-    const fire = () => tone(425, 0.95, 'sine', 0.13, 0);
-    fire();
-    loopId = setInterval(fire, 3000);
-  }
-
-  function startRing() {
-    stop();
-    const pat = () => {
-      tone(587.33, 0.22, 'sine', 0.14, 0);
-      tone(783.99, 0.26, 'sine', 0.14, 0.22);
-      tone(987.77, 0.36, 'triangle', 0.12, 0.48);
-    };
-    pat();
-    loopId = setInterval(pat, 2300);
-  }
-
-  function stop() {
-    if (loopId) { clearInterval(loopId); loopId = null; }
-  }
-
-  return { startDialTone, startRing, stop };
-})();
-
-/* ==========================================================================
-   REGISTERED USER CALL SIGNALING
-   ========================================================================== */
-const SIG_KEY = 'ml_call_signals_v4';
-const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ml_call_signals_v4') : null;
-const seenSig = new Set();
-
-(function initPoller() {
-  if ('Worker' in window) {
-    const w = new Worker(URL.createObjectURL(new Blob([`setInterval(()=>postMessage(1),700);`], { type: 'application/javascript' })));
-    w.onmessage = () => pollSignals();
-  } else {
-    setInterval(pollSignals, 800);
-  }
-})();
-
-function emitSignal(obj) {
-  const full = { id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), ts: Date.now(), ...obj };
-  let arr = [];
-  try { arr = JSON.parse(localStorage.getItem(SIG_KEY) || '[]'); } catch (e) {}
-  arr = arr.filter(x => Date.now() - x.ts < 45000);
-  arr.push(full);
-  localStorage.setItem(SIG_KEY, JSON.stringify(arr));
-  bc?.postMessage(full);
-}
-
-function pollSignals() {
-  const me = activeAcc();
-  if (!me) return;
-  let arr = [];
-  try { arr = JSON.parse(localStorage.getItem(SIG_KEY) || '[]'); } catch (e) {}
-  if (!arr.length) return;
-  let dirty = false;
-  const keep = [];
-  for (const s of arr) {
-    if (Date.now() - s.ts > 45000) { dirty = true; continue; }
-    if (s.toId === me.id && !seenSig.has(s.id)) {
-      seenSig.add(s.id);
-      dirty = true;
-      onSignal(s);
-    } else {
-      keep.push(s);
-    }
-  }
-  if (dirty) localStorage.setItem(SIG_KEY, JSON.stringify(keep));
-}
-
-bc?.addEventListener('message', ev => {
-  const s = ev.data;
-  const me = activeAcc();
-  if (me && s && s.toId === me.id && !seenSig.has(s.id)) {
-    seenSig.add(s.id);
-    onSignal(s);
-  }
-});
-window.addEventListener('storage', ev => { if (ev.key === SIG_KEY) pollSignals(); });
-
-function onSignal(s) {
-  const me = activeAcc();
-  if (!me) return;
-  if (s.type === 'RING') {
-    if (callSession) {
-      emitSignal({ type: 'BUSY', callId: s.callId, fromId: me.id, toId: s.fromId });
-      return;
-    }
-    receiveCall(s);
-  } else if (s.type === 'ACCEPT') {
-    if (callSession && callSession.callId === s.callId && callSession.phase === 'dialing') {
-      AudioHub.stop();
-      callSession.phase = 'active';
-      startCallTimer();
-    }
-  } else if (s.type === 'DECLINE' || s.type === 'BUSY') {
-    if (callSession && callSession.callId === s.callId) {
-      AudioHub.stop();
-      toast(s.type === 'BUSY' ? t('busy') : t('declined'));
-      cleanupCall(false);
-    }
-  } else if (s.type === 'END') {
-    if (callSession && callSession.callId === s.callId) {
-      AudioHub.stop();
-      cleanupCall(true);
-    }
-  }
-}
-
-/* ==========================================================================
-   UNIQUE PER-USER QR GENERATOR
-   ========================================================================== */
-const QR = (() => {
-  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
-  let x = 1;
-  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
-  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
-  function rsPoly(deg) {
-    let p = [1];
-    for (let i = 0; i < deg; i++) {
-      const n = new Array(p.length + 1).fill(0);
-      for (let j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= mul(p[j], EXP[i]); }
-      p = n;
-    }
-    return p;
-  }
-  function rs(data, ecLen) {
-    const g = rsPoly(ecLen), r = new Array(data.length + ecLen).fill(0);
-    for (let i = 0; i < data.length; i++) r[i] = data[i];
-    for (let i = 0; i < data.length; i++) {
-      const c = r[i];
-      if (c) for (let j = 0; j < g.length; j++) r[i + j] ^= mul(g[j], c);
-    }
-    return r.slice(data.length);
-  }
-  const VERS = [[4,100,20,1],[5,134,26,1],[6,172,18,2],[7,196,20,2],[8,242,24,2],[9,292,30,2],[10,346,18,4]];
-  const ALIGN = [[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
-
-  function matrix(text) {
-    const bytes = new TextEncoder().encode(text);
-    let spec = VERS[VERS.length - 1];
-    for (const v of VERS) {
-      if (bytes.length + (v[0] < 10 ? 2 : 3) <= v[1] - v[2] * v[3]) { spec = v; break; }
-    }
-    const [ver, totalCW, ecB, nB] = spec;
-    const dataCW = totalCW - ecB * nB;
-    const pay = bytes.slice(0, dataCW - (ver < 10 ? 2 : 3));
-    const bits = [];
-    const push = (v, l) => { for (let i = l - 1; i >= 0; i--) bits.push((v >> i) & 1); };
-    push(4, 4); push(pay.length, ver < 10 ? 8 : 16);
-    for (const b of pay) push(b, 8);
-    push(0, Math.min(4, dataCW * 8 - bits.length));
-    while (bits.length % 8) bits.push(0);
-
-    const dBytes = [];
-    for (let i = 0; i < bits.length; i += 8) {
-      let by = 0; for (let k = 0; k < 8; k++) by = (by << 1) | bits[i + k]; dBytes.push(by);
-    }
-    const pads = [0xec, 0x11]; let pi = 0;
-    while (dBytes.length < dataCW) dBytes.push(pads[pi++ % 2]);
-
-    const base = Math.floor(dataCW / nB), rem = dataCW % nB, dBlks = [], eBlks = [];
-    let off = 0;
-    for (let b = 0; b < nB; b++) {
-      const len = base + (b >= nB - rem ? 1 : 0);
-      const blk = dBytes.slice(off, off + len); off += len;
-      dBlks.push(blk); eBlks.push(rs(blk, ecB));
-    }
-    const stream = [], maxL = base + (rem ? 1 : 0);
-    for (let i = 0; i < maxL; i++) for (let b = 0; b < nB; b++) if (i < dBlks[b].length) stream.push(dBlks[b][i]);
-    for (let i = 0; i < ecB; i++) for (let b = 0; b < nB; b++) stream.push(eBlks[b][i]);
-
-    const sz = ver * 4 + 17;
-    const m = Array.from({ length: sz }, () => new Array(sz).fill(null));
-    const fn = Array.from({ length: sz }, () => new Array(sz).fill(false));
-    const set = (r, c, v) => { if (r >= 0 && r < sz && c >= 0 && c < sz) { m[r][c] = v ? 1 : 0; fn[r][c] = true; } };
-    const finder = (r, c) => {
-      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
-        const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-        const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
-        set(r + dr, c + dc, dark);
-      }
-    };
-    finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
-    for (const r of ALIGN[ver]) for (const c of ALIGN[ver]) {
-      if (fn[r][c]) continue;
-      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (!dr && !dc));
-    }
-    for (let i = 8; i < sz - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
-    set(sz - 8, 8, 1);
-    for (let i = 0; i < 9; i++) { if (!fn[8][i]) set(8, i, 0); if (!fn[i][8]) set(i, 8, 0); }
-    for (let i = 0; i < 8; i++) { set(8, sz - 1 - i, 0); set(sz - 1 - i, 8, 0); }
-
-    const allB = []; for (const cw of stream) for (let b = 7; b >= 0; b--) allB.push((cw >> b) & 1);
-    let bi = 0, dir = -1, col = sz - 1;
-    while (col > 0) {
-      if (col === 6) col--;
-      for (let st = 0; st < sz; st++) {
-        const r = dir === -1 ? sz - 1 - st : st;
-        for (let o = 0; o < 2; o++) {
-          const c = col - o;
-          if (!fn[r][c]) {
-            const bit = bi < allB.length ? allB[bi++] : 0;
-            m[r][c] = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+    const DEFAULT_STATE = {
+      profile: {
+        name: "Арнұр",
+        phone: "+7 700 677 4921",
+        username: "Wa1renGlow",
+        bio: "",
+        customStatus: "В сети",
+        invisible: false,
+        lastSeen: Date.now()
+      },
+      privacy: {
+        dmAccess: "all",       // all | contacts
+        callAccess: "all",     // all | contacts | nobody
+        showLastSeen: true,
+        readReceipts: true,
+        hidePreviewInPush: false
+      },
+      chatsSettings: {
+        sendMode: "enter",     // enter | ctrl_enter
+        soundEnabled: true,
+        soundTone: "soft",     // soft | drop | chime
+        browserPush: false,
+        autoDeleteTimer: "off" // off | 24h | 7d
+      },
+      appearance: {
+        theme: "graphite",     // graphite | midnight | light
+        accent: "#6366f1",
+        fontScale: 100,
+        bubbleStyle: "rounded",// rounded | modern | sharp
+        time24h: true,
+        showFavoritesTop: true
+      },
+      security: {
+        pin: "",
+        autoLockMinutes: 0,  // 0 | 1 | 5 | 15
+        lockOnTabBlur: false,
+        blacklist: [],
+        passwordSet: false
+      },
+      peers: {
+        alice: {
+          id: "alice",
+          name: "Алиса",
+          customStatus: "На учёбе",
+          isOnline: true,
+          lastSeen: Date.now(),
+          hidePresence: false
+        },
+        dana: {
+          id: "dana",
+          name: "Дана",
+          customStatus: "",
+          isOnline: false,
+          lastSeen: Date.now() - 4 * 60 * 1000,
+          hidePresence: false
+        },
+        timur: {
+          id: "timur",
+          name: "Тимур",
+          customStatus: "В игре",
+          isOnline: false,
+          lastSeen: Date.now() - 3 * 3600 * 1000,
+          hidePresence: false
+        }
+      },
+      activePeerId: "alice",
+      messages: {
+        alice: [
+          {
+            id: "m1",
+            fromMe: false,
+            text: "Привет! Скинешь обновлённый интерфейс MeshLink?",
+            ts: Date.now() - 15 * 60 * 1000,
+            deliveryState: "read",
+            failReason: ""
+          },
+          {
+            id: "m2",
+            fromMe: true,
+            text: "Да, уже переделываю вкладки настроек и статусы.",
+            ts: Date.now() - 12 * 60 * 1000,
+            deliveryState: "read",
+            failReason: ""
           }
-        }
-      }
-      dir = -dir; col -= 2;
-    }
-    const fmt = 0x77c4;
-    for (let i = 0; i < 6; i++) set(8, i, (fmt >> (14 - i)) & 1);
-    set(8, 7, (fmt >> 8) & 1); set(8, 8, (fmt >> 7) & 1); set(7, 8, (fmt >> 6) & 1);
-    for (let i = 0; i < 6; i++) set(5 - i, 8, (fmt >> i) & 1);
-    for (let i = 0; i < 8; i++) set(8, sz - 1 - i, (fmt >> i) & 1);
-    for (let i = 0; i < 7; i++) set(sz - 7 + i, 8, (fmt >> (14 - i)) & 1);
-    return m;
-  }
-
-  function draw(canvas, text) {
-    const mat = matrix(text);
-    const n = mat.length, q = 4, sc = Math.max(5, Math.floor(240 / (n + q * 2)));
-    canvas.width = canvas.height = (n + q * 2) * sc;
-    const g = canvas.getContext('2d');
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, canvas.width, canvas.height);
-    g.fillStyle = '#07090f';
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) g.fillRect((c + q) * sc, (r + q) * sc, sc, sc);
-  }
-  return { draw };
-})();
-
-/* ==========================================================================
-   LOCALIZATION (NO "В сети ML" FILTER)
-   ========================================================================== */
-const LANG = {
-  ru: {
-    reg_tab: "Регистрация", log_tab: "Вход", photo_lbl: "Фото профиля", choose_file: "Выбрать файл",
-    name_lbl: "Имя и фамилия", phone_lbl: "Номер телефона", handle_lbl: "ID / Никнейм", pass_lbl: "Пароль",
-    create_acc: "Создать профиль", login_id_lbl: "Телефон или ID", sign_in: "Войти", qr_login: "Вход по QR-коду",
-    saved_accs: "Сохраненные профили", enter_pin: "Введите PIN-код", search_ph: "Поиск по имени, номеру, тегам...",
-    f_all: "Все", f_fav: "Избранные", f_blk: "Заблокированные",
-    back_list: "Контакты", empty_title: "Список пуст",
-    empty_desc: "Добавьте контакт или отсканируйте персональный QR-код зарегистрированного пользователя.",
-    add_contact: "Новый контакт", edit_contact: "Редактировать", scan_qr: "QR / Код",
-    phone2_lbl: "Дополнительный номер", label_lbl: "Метка", bday_lbl: "День рождения",
-    tags_lbl: "Теги (через запятую)", note_lbl: "Заметка",
-    cancel: "Отмена", save: "Сохранить", call_audio: "Звонок", call_video: "Видео",
-    fav_add: "В избранное", fav_on: "Избранный", pin_add: "Закрепить", pin_on: "Закреплен",
-    tab_info: "Данные", tab_notes: "Заметки", tab_hist: "Звонки",
-    phones_sec: "Номера", info_sec: "Информация", tags_sec: "Теги",
-    block: "Заблокировать", unblock: "Разблокировать", del: "Удалить",
-    qr_my: "Мой QR", qr_scan: "Сканер / Код", copy: "Копировать",
-    scan_img_lbl: "Сканировать QR с картинки", scan_cam_lbl: "Камера сканера", open_cam: "Включить камеру",
-    import: "Импорт", new_story: "Новая история", st_hint: "Снимите фото/видео или выберите файл",
-    caption_lbl: "Подпись", reset: "Сброс", publish: "Опубликовать",
-    custom_labels: "Свои метки", add: "Добавить", calls_log: "Журнал звонков", clear: "Очистить",
-    settings: "Настройки", st_profile: "Профиль", st_shortcuts: "Клавиши и жесты", st_ui: "Интерфейс и авто-UI",
-    st_sec: "Безопасность", st_acc: "Аккаунт",
-    dialing: "Идет вызов (гудок)...", incoming: "Входящий звонок", connected: "Разговор",
-    busy: "Абонент занят", declined: "Вызов отклонен",
-    saved: "Сохранено", copied: "Скопировано", imported: "Добавлено", bad_code: "Неверный код",
-    wrong_auth: "Неверные данные", pub_ok: "Опубликовано", no_notes: "Заметок пока нет.",
-    note_ph: "Написать заметку...", no_calls: "Звонков пока нет",
-    st_cnt: "Всего", fav_cnt: "Избр.", note_cnt: "Заметок"
-  },
-  kk: {
-    reg_tab: "Тіркелу", log_tab: "Кіру", photo_lbl: "Профиль суреті", choose_file: "Файл таңдау",
-    name_lbl: "Аты-жөні", phone_lbl: "Телефон нөмірі", handle_lbl: "ID / Никнейм", pass_lbl: "Құпия сөз",
-    create_acc: "Профиль құру", login_id_lbl: "Телефон немесе ID", sign_in: "Кіру", qr_login: "QR арқылы кіру",
-    saved_accs: "Сақталған профильдер", enter_pin: "PIN-кодты енгізіңіз", search_ph: "Аты, нөмірі, тегтер...",
-    f_all: "Барлығы", f_fav: "Таңдаулы", f_blk: "Бұғатталған",
-    back_list: "Контактілер", empty_title: "Тізім бос",
-    empty_desc: "Контакт қосыңыз немесе тіркелген қолданушының жеке QR-кодын сканерлеңіз.",
-    add_contact: "Жаңа контакт", edit_contact: "Өңдеу", scan_qr: "QR / Код",
-    phone2_lbl: "Қосымша нөмір", label_lbl: "Белгі", bday_lbl: "Туған күн",
-    tags_lbl: "Тегтер (үтірмен)", note_lbl: "Жазба",
-    cancel: "Бас тарту", save: "Сақтау", call_audio: "Қоңырау", call_video: "Бейне",
-    fav_add: "Таңдаулыға", fav_on: "Таңдаулыда", pin_add: "Бекіту", pin_on: "Бекітілген",
-    tab_info: "Деректер", tab_notes: "Жазбалар", tab_hist: "Қоңыраулар",
-    phones_sec: "Нөмірлер", info_sec: "Ақпарат", tags_sec: "Тегтер",
-    block: "Бұғаттау", unblock: "Бұғаттан шығару", del: "Жою",
-    qr_my: "Менің QR", qr_scan: "Сканер / Код", copy: "Көшіру",
-    scan_img_lbl: "Суреттен QR сканерлеу", scan_cam_lbl: "Сканер камерасы", open_cam: "Камераны қосу",
-    import: "Импорт", new_story: "Жаңа оқиға", st_hint: "Түсіріңіз немесе файл таңдаңыз",
-    caption_lbl: "Жазба", reset: "Тазалау", publish: "Жариялау",
-    custom_labels: "Өз белгілерім", add: "Қосу", calls_log: "Қоңырау журналы", clear: "Тазарту",
-    settings: "Баптаулар", st_profile: "Профиль", st_shortcuts: "Пернелер мен қимылдар", st_ui: "Интерфейс және авто-UI",
-    st_sec: "Қауіпсіздік", st_acc: "Аккаунт",
-    dialing: "Қоңырау шалынуда (гудок)...", incoming: "Кіріс қоңырау", connected: "Байланыста",
-    busy: "Абонент бос емес", declined: "Қабылданбады",
-    saved: "Сақталды", copied: "Көшірілді", imported: "Қосылды", bad_code: "Код қате",
-    wrong_auth: "Деректер қате", pub_ok: "Жарияланды", no_notes: "Жазбалар жоқ.",
-    note_ph: "Жазба жазу...", no_calls: "Қоңыраулар жоқ",
-    st_cnt: "Барлығы", fav_cnt: "Таңд.", note_cnt: "Жазба"
-  },
-  en: {
-    reg_tab: "Register", log_tab: "Sign In", photo_lbl: "Profile Photo", choose_file: "Choose File",
-    name_lbl: "Full Name", phone_lbl: "Phone Number", handle_lbl: "ID / Handle", pass_lbl: "Password",
-    create_acc: "Create Profile", login_id_lbl: "Phone or ID", sign_in: "Sign In", qr_login: "Sign In via QR",
-    saved_accs: "Saved Profiles", enter_pin: "Enter PIN", search_ph: "Search name, number, tags...",
-    f_all: "All", f_fav: "Favorites", f_blk: "Blocked",
-    back_list: "Contacts", empty_title: "Empty List",
-    empty_desc: "Add a contact or scan a registered user's unique QR code.",
-    add_contact: "New Contact", edit_contact: "Edit", scan_qr: "QR / Code",
-    phone2_lbl: "Secondary Number", label_lbl: "Label", bday_lbl: "Birthday",
-    tags_lbl: "Tags (comma separated)", note_lbl: "Note",
-    cancel: "Cancel", save: "Save", call_audio: "Call", call_video: "Video",
-    fav_add: "Favorite", fav_on: "Favorited", pin_add: "Pin Top", pin_on: "Pinned",
-    tab_info: "Details", tab_notes: "Notes", tab_hist: "Calls",
-    phones_sec: "Numbers", info_sec: "Details", tags_sec: "Tags",
-    block: "Block", unblock: "Unblock", del: "Delete",
-    qr_my: "My QR", qr_scan: "Scanner / Code", copy: "Copy",
-    scan_img_lbl: "Scan QR from Image", scan_cam_lbl: "Scanner Camera", open_cam: "Enable Camera",
-    import: "Import", new_story: "New Story", st_hint: "Capture photo/video or pick a file",
-    caption_lbl: "Caption", reset: "Reset", publish: "Publish",
-    custom_labels: "Custom Labels", add: "Add", calls_log: "Call Log", clear: "Clear",
-    settings: "Settings", st_profile: "Profile", st_shortcuts: "Keys & Gestures", st_ui: "UI & Auto-Mode",
-    st_sec: "Security", st_acc: "Account",
-    dialing: "Ringing...", incoming: "Incoming Call", connected: "Connected",
-    busy: "User busy", declined: "Call declined",
-    saved: "Saved", copied: "Copied", imported: "Imported", bad_code: "Invalid code",
-    wrong_auth: "Invalid credentials", pub_ok: "Published", no_notes: "No notes yet.",
-    note_ph: "Write a note...", no_calls: "No calls yet",
-    st_cnt: "Total", fav_cnt: "Favs", note_cnt: "Notes"
-  }
-};
-
-/* ==========================================================================
-   STATE & STORAGE
-   ========================================================================== */
-const DB_KEY = 'ml_store_v4';
-
-function loadDB() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
-    if (raw) return raw;
-  } catch (e) {}
-  return { lang: 'ru', accounts: [], activeId: null };
-}
-
-let db = loadDB();
-let curFilter = 'all';
-let curQuery = '';
-let curContactId = null;
-let curTab = 'info';
-let regPhoto = '';
-let cPhoto = '';
-let pinCode = '';
-let pinPass = false;
-
-function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-function t(k) { return (LANG[db.lang] && LANG[db.lang][k]) || LANG.ru[k] || k; }
-function activeAcc() { return db.accounts.find(a => a.id === db.activeId) || null; }
-
-function ensureAcc(a) {
-  a.contacts = a.contacts || [];
-  a.labels = a.labels || [];
-  a.stories = a.stories || [];
-  a.calls = a.calls || [];
-  a.bio = a.bio || '';
-  a.qrKey = a.qrKey || ('qk_' + a.id + '_' + Math.random().toString(36).slice(2, 10));
-  a.cfg = Object.assign({
-    theme: 'graphite',
-    accent: '#6366f1',
-    scale: 1,
-    compact: false,
-    avatars: true,
-    hideBlocked: true,
-    pin: '',
-    presence: 'online',
-    hotkeys: true,
-    swipeBack: true,
-    showStats: true
-  }, a.cfg || {});
-  return a;
-}
-
-function applyAllT() {
-  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
-  const si = document.getElementById('search-in');
-  if (si) si.placeholder = t('search_ph');
-  const ls = document.getElementById('lang-select');
-  if (ls) ls.value = db.lang;
-}
-
-function applyThemeAndMode() {
-  const acc = activeAcc();
-  const cfg = acc?.cfg || {};
-  document.documentElement.setAttribute('data-theme', cfg.theme || 'graphite');
-  document.documentElement.style.setProperty('--acc', cfg.accent || '#6366f1');
-  document.documentElement.style.setProperty('--scale', String(cfg.scale || 1));
-  document.getElementById('contact-scroll')?.classList.toggle('compact', Boolean(cfg.compact));
-  const stBar = document.getElementById('mini-stats');
-  if (stBar) stBar.classList.toggle('hidden', cfg.showStats === false);
-  const dot = document.getElementById('top-dot');
-  if (dot) {
-    dot.classList.remove('busy', 'away');
-    if (cfg.presence === 'busy') dot.classList.add('busy');
-    else if (cfg.presence === 'away') dot.classList.add('away');
-  }
-  detectDeviceMode();
-}
-
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2500);
-}
-
-function esc(s) {
-  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-}
-
-function initChars(n) {
-  const p = (n || 'ML').trim().split(/\s+/);
-  return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || 'ML';
-}
-
-function setAv(el, name, src) {
-  if (!el) return;
-  el.innerHTML = src ? `<img src="${src}" alt="">` : initChars(name);
-}
-
-function openMod(id) { document.getElementById(id).classList.remove('hidden'); }
-function closeMod(id) { document.getElementById(id).classList.add('hidden'); }
-
-function findRegisteredPeer(contact) {
-  if (!contact) return null;
-  const p1 = (contact.phone || '').replace(/[\s\-()]/g, '');
-  return db.accounts.find(a => {
-    if (contact.peerAccId && a.id === contact.peerAccId) return true;
-    const ap = (a.phone || '').replace(/[\s\-()]/g, '');
-    return p1 && ap && p1 === ap;
-  }) || null;
-}
-
-function uniqueUserQR(acc) {
-  ensureAcc(acc);
-  saveDB();
-  const obj = { v: 4, uid: acc.id, k: acc.qrKey, h: acc.handle, n: acc.name, p: acc.phone };
-  return 'MLCARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-}
-
-function contactQR(c) {
-  const obj = { v: 4, cid: c.id, uid: c.peerAccId || c.id, n: c.name, p: c.phone, p2: c.phone2 || '', e: c.email || '', lbl: c.label || '' };
-  return 'MLCARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-}
-
-function parseCard(raw) {
-  const s = (raw || '').trim();
-  if (!s.startsWith('MLCARD:')) return null;
-  try {
-    const d = JSON.parse(decodeURIComponent(escape(atob(s.slice(7)))));
-    if (!d.n && !d.p) return null;
-    return { name: d.n || 'User', phone: d.p || '', phone2: d.p2 || '', email: d.e || '', label: d.lbl || '', uid: d.uid || '' };
-  } catch (e) { return null; }
-}
-
-/* ==========================================================================
-   AUTH & PIN
-   ========================================================================== */
-document.getElementById('lang-select').addEventListener('change', e => {
-  db.lang = e.target.value;
-  saveDB();
-  applyAllT();
-  if (activeAcc()) { renderMiniStats(); renderFilters(); renderList(); renderInspector(); renderStories(); }
-});
-
-document.getElementById('tab-reg').addEventListener('click', () => {
-  document.getElementById('tab-reg').classList.add('active');
-  document.getElementById('tab-log').classList.remove('active');
-  document.getElementById('reg-form').classList.remove('hidden');
-  document.getElementById('log-panel').classList.add('hidden');
-});
-
-document.getElementById('tab-log').addEventListener('click', () => {
-  document.getElementById('tab-log').classList.add('active');
-  document.getElementById('tab-reg').classList.remove('active');
-  document.getElementById('log-panel').classList.remove('hidden');
-  document.getElementById('reg-form').classList.add('hidden');
-  renderSavedAccs();
-});
-
-document.getElementById('reg-name').addEventListener('input', e => {
-  if (!regPhoto) document.getElementById('reg-av').textContent = initChars(e.target.value);
-});
-
-document.getElementById('reg-av-file').addEventListener('change', e => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { regPhoto = r.result; setAv(document.getElementById('reg-av'), '', regPhoto); };
-  r.readAsDataURL(f);
-});
-
-document.getElementById('reg-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = document.getElementById('reg-name').value.trim();
-  const phone = document.getElementById('reg-phone').value.trim();
-  let handle = document.getElementById('reg-handle').value.trim().replace(/^@/, '');
-  const pass = document.getElementById('reg-pass').value;
-  if (!name || !phone || !pass) return;
-  if (!handle) handle = 'ml_' + Math.random().toString(36).slice(2, 7);
-
-  const acc = ensureAcc({
-    id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    qrKey: 'qk_' + crypto.getRandomValues(new Uint32Array(2)).join('_'),
-    name, phone, handle, pass, avatar: regPhoto
-  });
-  db.accounts.push(acc);
-  db.activeId = acc.id;
-  pinPass = true;
-  saveDB();
-  regPhoto = '';
-  e.target.reset();
-  document.getElementById('reg-av').textContent = 'ML';
-  boot();
-});
-
-function renderSavedAccs() {
-  const box = document.getElementById('saved-accs');
-  if (!db.accounts.length) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div style="font-size:12px;color:var(--txt-2);margin-bottom:8px;">${t('saved_accs')}</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-      ${db.accounts.map(a => `
-        <button type="button" class="c-item" style="background:var(--bg-3);border:1px solid var(--line);text-align:left;" onclick="pickSaved('${a.id}')">
-          <div class="avatar" style="width:36px;height:36px;font-size:13px;">${a.avatar ? `<img src="${a.avatar}" alt="">` : initChars(a.name)}</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-size:13.5px;font-weight:700;">${esc(a.name)}</div>
-            <div style="font-size:11.5px;color:var(--txt-2);">@${esc(a.handle)} · ${esc(a.phone)}</div>
-          </div>
-        </button>
-      `).join('')}
-    </div>`;
-}
-
-window.pickSaved = function(id) {
-  const a = db.accounts.find(x => x.id === id);
-  if (!a) return;
-  document.getElementById('log-id').value = a.phone || a.handle;
-  document.getElementById('log-pass').focus();
-};
-
-document.getElementById('log-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const ident = document.getElementById('log-id').value.trim().replace(/^@/, '').toLowerCase();
-  const pass = document.getElementById('log-pass').value;
-  const hit = db.accounts.find(a => (a.phone.toLowerCase() === ident || a.handle.toLowerCase() === ident) && a.pass === pass);
-  if (!hit) { toast(t('wrong_auth')); return; }
-  db.activeId = hit.id;
-  pinPass = true;
-  saveDB();
-  e.target.reset();
-  boot();
-});
-
-document.getElementById('qr-login-btn').addEventListener('click', () => openQR('scan'));
-
-function showPin(acc) {
-  pinCode = '';
-  drawDots();
-  document.getElementById('pin-user').textContent = acc.name;
-  const g = document.getElementById('pin-grid');
-  const ks = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
-  g.innerHTML = ks.map(k => `<button type="button" class="pin-key" data-k="${k}">${k}</button>`).join('');
-  g.querySelectorAll('.pin-key').forEach(b => {
-    b.addEventListener('click', () => {
-      const k = b.dataset.k;
-      if (k === 'C') pinCode = '';
-      else if (k === '⌫') pinCode = pinCode.slice(0, -1);
-      else if (pinCode.length < 4) pinCode += k;
-      drawDots();
-      if (pinCode.length === 4) {
-        if (pinCode === acc.cfg.pin) {
-          pinPass = true;
-          document.getElementById('pin-view').classList.add('hidden');
-          document.getElementById('app-shell').classList.remove('hidden');
-          pollSignals();
-        } else {
-          toast('PIN');
-          pinCode = '';
-          drawDots();
-        }
-      }
-    });
-  });
-}
-
-function drawDots() {
-  document.querySelectorAll('#pin-dots .pin-dot').forEach((d, i) => d.classList.toggle('on', i < pinCode.length));
-}
-
-/* ==========================================================================
-   BOOT, STATS, FILTERS & CONTACTS
-   ========================================================================== */
-function boot() {
-  applyBrandLogo();
-  detectDeviceMode();
-  applyAllT();
-
-  const acc = activeAcc();
-  if (!acc) {
-    document.getElementById('auth-view').classList.remove('hidden');
-    document.getElementById('app-shell').classList.add('hidden');
-    document.getElementById('pin-view').classList.add('hidden');
-    if (db.accounts.length) document.getElementById('tab-log').click();
-    return;
-  }
-
-  ensureAcc(acc);
-  applyThemeAndMode();
-
-  document.getElementById('auth-view').classList.add('hidden');
-  if (acc.cfg.pin && !pinPass) {
-    document.getElementById('pin-view').classList.remove('hidden');
-    document.getElementById('app-shell').classList.add('hidden');
-    showPin(acc);
-  } else {
-    document.getElementById('pin-view').classList.add('hidden');
-    document.getElementById('app-shell').classList.remove('hidden');
-    pollSignals();
-  }
-
-  setAv(document.getElementById('top-av'), acc.name, acc.avatar);
-  curContactId = acc.contacts[0]?.id || null;
-  curFilter = 'all';
-  renderMiniStats();
-  renderStories();
-  renderFilters();
-  renderList();
-  renderInspector();
-}
-
-window.addEventListener('resize', () => detectDeviceMode());
-
-function renderMiniStats() {
-  const acc = activeAcc();
-  const box = document.getElementById('mini-stats');
-  if (!acc || !box) return;
-  const total = acc.contacts.length;
-  const favs = acc.contacts.filter(c => c.fav).length;
-  const notes = acc.contacts.reduce((sum, c) => sum + (c.notes?.length || 0), 0);
-  box.innerHTML = `
-    <div class="mini-stat"><span>${esc(t('st_cnt'))}</span><strong>${total}</strong></div>
-    <div class="mini-stat"><span>${esc(t('fav_cnt'))}</span><strong>${favs}</strong></div>
-    <div class="mini-stat"><span>${esc(t('note_cnt'))}</span><strong>${notes}</strong></div>
-  `;
-}
-
-function renderFilters() {
-  const acc = activeAcc();
-  if (!acc) return;
-  const cs = acc.contacts;
-  const filters = [
-    { id: 'all', lbl: t('f_all'), cnt: cs.filter(c => !acc.cfg.hideBlocked || !c.blocked).length },
-    { id: 'fav', lbl: t('f_fav'), cnt: cs.filter(c => c.fav).length },
-    ...(acc.labels || []).map(l => ({ id: 'lbl:' + l, lbl: l, cnt: cs.filter(c => c.label === l).length })),
-    { id: 'blk', lbl: t('f_blk'), cnt: cs.filter(c => c.blocked).length }
-  ];
-  const row = document.getElementById('filter-row');
-  row.innerHTML = filters.map(f => `
-    <button type="button" class="f-chip ${curFilter === f.id ? 'active' : ''}" data-f="${esc(f.id)}">
-      <span>${esc(f.lbl)}</span><span class="f-cnt">${f.cnt}</span>
-    </button>
-  `).join('');
-  row.querySelectorAll('.f-chip').forEach(b => {
-    b.addEventListener('click', () => { curFilter = b.dataset.f; renderFilters(); renderList(); });
-  });
-}
-
-function filteredContacts() {
-  const acc = activeAcc();
-  if (!acc) return [];
-  const q = curQuery.toLowerCase().trim();
-  return acc.contacts
-    .filter(c => {
-      if (curFilter === 'all') { if (acc.cfg.hideBlocked && c.blocked) return false; }
-      else if (curFilter === 'fav') { if (!c.fav) return false; }
-      else if (curFilter === 'blk') { if (!c.blocked) return false; }
-      else if (curFilter.startsWith('lbl:')) { if (c.label !== curFilter.slice(4)) return false; }
-      if (!q) return true;
-      return [c.name, c.phone, c.phone2, c.email, c.note, ...(c.tags || [])].filter(Boolean).join(' ').toLowerCase().includes(q);
-    })
-    .sort((a, b) => {
-      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
-      return a.name.localeCompare(b.name, db.lang);
-    });
-}
-
-function renderList() {
-  const acc = activeAcc();
-  const scroll = document.getElementById('contact-scroll');
-  const bar = document.getElementById('alpha-bar');
-  const list = filteredContacts();
-
-  if (!list.length) {
-    bar.innerHTML = '';
-    scroll.innerHTML = `<div style="padding:32px 14px;text-align:center;color:var(--txt-2);font-size:13px;">${t('empty_title')}</div>`;
-    return;
-  }
-
-  const showAv = acc?.cfg?.avatars !== false;
-  const pinned = list.filter(c => c.pinned);
-  const regular = list.filter(c => !c.pinned);
-  const buckets = {};
-  regular.forEach(c => {
-    const k = (c.name.trim()[0] || '#').toUpperCase();
-    (buckets[k] = buckets[k] || []).push(c);
-  });
-  const keys = Object.keys(buckets);
-
-  let html = '';
-  if (pinned.length) {
-    html += `<div class="sec-letter">★ ${esc(t('pin_on').toUpperCase())}</div>`;
-    pinned.forEach(c => { html += contactRowHTML(c, showAv); });
-  }
-  keys.forEach(k => {
-    html += `<div class="sec-letter" id="sec-${k}">${esc(k)}</div>`;
-    buckets[k].forEach(c => { html += contactRowHTML(c, showAv); });
-  });
-
-  scroll.innerHTML = html;
-  bar.innerHTML = keys.map(k => `<button type="button" class="alpha-btn" data-j="${esc(k)}">${esc(k)}</button>`).join('');
-
-  scroll.querySelectorAll('.c-item').forEach(el => {
-    el.addEventListener('click', () => {
-      curContactId = el.dataset.id;
-      renderList();
-      renderInspector();
-      if (window.innerWidth <= 820) {
-        document.getElementById('sidebar').classList.add('m-hidden');
-        document.getElementById('main-area').classList.remove('m-hidden');
-      }
-    });
-  });
-  bar.querySelectorAll('.alpha-btn').forEach(b => {
-    b.addEventListener('click', () => document.getElementById('sec-' + b.dataset.j)?.scrollIntoView({ behavior: 'smooth' }));
-  });
-}
-
-function contactRowHTML(c, showAv) {
-  return `
-    <div class="c-item ${c.id === curContactId ? 'active' : ''}" data-id="${c.id}">
-      ${showAv ? `<div class="avatar" style="width:40px;height:40px;font-size:14px;">${c.avatar ? `<img src="${c.avatar}" alt="">` : initChars(c.name)}</div>` : ''}
-      <div class="c-info">
-        <div class="c-top">
-          <span class="c-name">${esc(c.name)}</span>
-          ${c.pinned ? `<span class="pill-pin">PIN</span>` : ''}
-          ${c.fav ? `<svg class="ico ico-sm" style="color:var(--warn);fill:var(--warn);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>` : ''}
-          ${c.label ? `<span class="pill-tag">${esc(c.label)}</span>` : ''}
-        </div>
-        <div class="c-sub">${esc(c.phone)}</div>
-      </div>
-    </div>
-  `;
-}
-
-document.getElementById('mobile-back-btn').addEventListener('click', () => {
-  document.getElementById('main-area').classList.add('m-hidden');
-  document.getElementById('sidebar').classList.remove('m-hidden');
-});
-
-document.getElementById('search-in').addEventListener('input', e => { curQuery = e.target.value; renderList(); });
-
-/* ==========================================================================
-   INSPECTOR + PIN + QUICK NOTE TEMPLATES
-   ========================================================================== */
-function renderInspector() {
-  const acc = activeAcc();
-  const empty = document.getElementById('empty-view');
-  const box = document.getElementById('inspector-view');
-  const c = acc?.contacts.find(x => x.id === curContactId) || null;
-
-  if (!c) {
-    empty.classList.remove('hidden');
-    box.classList.add('hidden');
-    return;
-  }
-  empty.classList.add('hidden');
-  box.classList.remove('hidden');
-  document.getElementById('mobile-hdr-title').textContent = c.name;
-
-  const cCalls = (acc.calls || []).filter(x => x.contactId === c.id);
-
-  box.innerHTML = `
-    <div class="hero-card">
-      <div class="hero-left">
-        <div class="avatar" style="width:64px;height:64px;font-size:22px;">${c.avatar ? `<img src="${c.avatar}" alt="">` : initChars(c.name)}</div>
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="hero-name">${esc(c.name)}</span>
-            ${c.pinned ? `<span class="pill-pin">${esc(t('pin_on'))}</span>` : ''}
-            ${c.label ? `<span class="pill-tag">${esc(c.label)}</span>` : ''}
-          </div>
-          <div class="hero-meta">${esc(c.phone)}</div>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="btn" id="ins-pin">
-          <span>${c.pinned ? t('pin_on') : t('pin_add')}</span>
-        </button>
-        <button type="button" class="btn" id="ins-edit">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          <span>${t('edit_contact')}</span>
-        </button>
-        <button type="button" class="btn btn-bad" id="ins-del">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-          <span>${t('del')}</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="action-grid">
-      <button type="button" class="act-tile" id="act-audio">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>${t('call_audio')}</span>
-      </button>
-      <button type="button" class="act-tile" id="act-video">
-        <svg class="ico" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-        <span>${t('call_video')}</span>
-      </button>
-      <button type="button" class="act-tile" id="act-qr">
-        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
-        <span>QR</span>
-      </button>
-      <button type="button" class="act-tile" id="act-fav">
-        <svg class="ico" style="${c.fav ? 'fill:var(--warn);color:var(--warn);' : ''}" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>${c.fav ? t('fav_on') : t('fav_add')}</span>
-      </button>
-    </div>
-
-    <div class="sub-tabs">
-      <button type="button" class="sub-tab ${curTab === 'info' ? 'active' : ''}" data-st="info">${t('tab_info')}</button>
-      <button type="button" class="sub-tab ${curTab === 'notes' ? 'active' : ''}" data-st="notes">${t('tab_notes')} (${(c.notes || []).length})</button>
-      <button type="button" class="sub-tab ${curTab === 'hist' ? 'active' : ''}" data-st="hist">${t('tab_hist')} (${cCalls.length})</button>
-    </div>
-
-    <div id="tab-pane"></div>
-  `;
-
-  box.querySelectorAll('.sub-tab').forEach(b => {
-    b.addEventListener('click', () => { curTab = b.dataset.st; renderInspector(); });
-  });
-  document.getElementById('ins-pin').addEventListener('click', () => {
-    c.pinned = !c.pinned; saveDB(); renderList(); renderInspector();
-  });
-  document.getElementById('ins-edit').addEventListener('click', () => openContactModal(c));
-  document.getElementById('ins-del').addEventListener('click', () => {
-    acc.contacts = acc.contacts.filter(x => x.id !== c.id);
-    curContactId = acc.contacts[0]?.id || null;
-    saveDB(); renderMiniStats(); renderFilters(); renderList(); renderInspector();
-  });
-  document.getElementById('act-audio').addEventListener('click', () => startCall(c, 'audio'));
-  document.getElementById('act-video').addEventListener('click', () => startCall(c, 'video'));
-  document.getElementById('act-qr').addEventListener('click', () => openQR('show', c));
-  document.getElementById('act-fav').addEventListener('click', () => {
-    c.fav = !c.fav; saveDB(); renderMiniStats(); renderFilters(); renderList(); renderInspector();
-  });
-
-  renderSubPane(acc, c, cCalls);
-}
-
-function renderSubPane(acc, c, cCalls) {
-  const pane = document.getElementById('tab-pane');
-  if (curTab === 'info') {
-    pane.innerHTML = `
-      <div class="cards-2">
-        <div class="card">
-          <div class="card-lbl">${t('phones_sec')}</div>
-          <div class="phone-line">
-            <div><div style="font-size:14.5px;font-weight:700;">${esc(c.phone)}</div><div style="font-size:11px;color:var(--txt-3);">${t('phone_lbl')}</div></div>
-            <button type="button" class="icon-btn" onclick="copyText('${esc(c.phone)}')">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-          </div>
-          ${c.phone2 ? `
-            <div class="phone-line">
-              <div><div style="font-size:14.5px;font-weight:700;">${esc(c.phone2)}</div><div style="font-size:11px;color:var(--txt-3);">${t('phone2_lbl')}</div></div>
-              <button type="button" class="icon-btn" onclick="copyText('${esc(c.phone2)}')">
-                <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>` : ''}
-        </div>
-        <div class="card">
-          <div class="card-lbl">${t('info_sec')}</div>
-          <div style="font-size:13px;line-height:1.7;color:var(--txt-2);">
-            ${c.email ? `<div>Email: <strong style="color:var(--txt);">${esc(c.email)}</strong></div>` : ''}
-            ${c.bday ? `<div>${t('bday_lbl')}: <strong style="color:var(--txt);">${esc(c.bday)}</strong></div>` : ''}
-            ${!c.email && !c.bday ? '—' : ''}
-          </div>
-        </div>
-        <div class="card span-2">
-          <div class="card-lbl">${t('note_lbl')}</div>
-          <div style="font-size:13.5px;line-height:1.5;color:var(--txt-2);">${c.note ? esc(c.note) : '—'}</div>
-        </div>
-        <div class="card span-2">
-          <div class="card-lbl">${t('tags_sec')}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
-            ${(c.tags || []).length ? c.tags.map(tg => `<span class="pill-tag">#${esc(tg)}</span>`).join('') : '<span style="font-size:12.5px;color:var(--txt-3);">—</span>'}
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-bad" id="c-blk-btn">${c.blocked ? t('unblock') : t('block')}</button>
-          </div>
-        </div>
-      </div>
-    `;
-    document.getElementById('c-blk-btn').addEventListener('click', () => {
-      c.blocked = !c.blocked; saveDB(); renderFilters(); renderList(); renderInspector();
-    });
-  } else if (curTab === 'notes') {
-    const ns = c.notes || [];
-    const tpls = ['Перезвонить позже', 'Встреча / Задача', 'Важная деталь'];
-    pane.innerHTML = `
-      <div class="tpl-chips">
-        ${tpls.map(x => `<button type="button" class="tpl-btn" data-tpl="${esc(x)}">+ ${esc(x)}</button>`).join('')}
-      </div>
-      <div class="notes-box" id="notes-feed">
-        ${ns.length ? ns.map(n => `<div class="note-msg"><div>${esc(n.text)}</div><div class="note-ts">${esc(n.at)}</div></div>`).join('')
-          : `<div style="margin:auto;color:var(--txt-3);font-size:13px;">${t('no_notes')}</div>`}
-      </div>
-      <form id="note-form" style="display:flex;gap:8px;">
-        <input type="text" class="input" id="note-in" placeholder="${t('note_ph')}" required>
-        <button type="submit" class="btn btn-acc">${t('save')}</button>
-      </form>
-    `;
-    pane.querySelectorAll('.tpl-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        const inp = document.getElementById('note-in');
-        inp.value = b.dataset.tpl;
-        inp.focus();
-      });
-    });
-    document.getElementById('note-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const inp = document.getElementById('note-in');
-      const val = inp.value.trim();
-      if (!val) return;
-      c.notes = c.notes || [];
-      c.notes.push({ text: val, at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      saveDB(); inp.value = ''; renderMiniStats(); renderInspector();
-    });
-  } else {
-    pane.innerHTML = cCalls.length ? cCalls.map(x => `
-      <div class="phone-line">
-        <div>
-          <div style="font-size:13.5px;font-weight:700;">${x.dir === 'in' ? '↙' : '↗'} ${x.kind.toUpperCase()} · ${esc(x.status)}</div>
-          <div style="font-size:11.5px;color:var(--txt-3);">${esc(x.at)}${x.dur ? ' · ' + x.dur : ''}</div>
-        </div>
-        <button type="button" class="btn" style="padding:6px 10px;font-size:12px;" onclick="redial('${c.id}','${x.kind}')">${t('call_audio')}</button>
-      </div>
-    `).join('') : `<div style="padding:24px;text-align:center;color:var(--txt-3);font-size:13px;">${t('no_calls')}</div>`;
-  }
-}
-
-window.redial = function(cid, kind) {
-  const c = activeAcc()?.contacts.find(x => x.id === cid);
-  if (c) startCall(c, kind);
-};
-
-window.copyText = function(txt) {
-  navigator.clipboard?.writeText(txt).catch(() => {});
-  toast(t('copied'));
-};
-
-/* ==========================================================================
-   ADD / EDIT CONTACT + LABELS (NO CITY FIELD)
-   ========================================================================== */
-function openContactModal(c = null) {
-  const acc = activeAcc();
-  cPhoto = c?.avatar || '';
-  document.getElementById('c-modal-title').textContent = c ? t('edit_contact') : t('add_contact');
-  document.getElementById('c-id').value = c?.id || '';
-  document.getElementById('c-name').value = c?.name || '';
-  document.getElementById('c-phone').value = c?.phone || '';
-  document.getElementById('c-phone2').value = c?.phone2 || '';
-  document.getElementById('c-bday').value = c?.bday || '';
-  document.getElementById('c-email').value = c?.email || '';
-  document.getElementById('c-tags').value = (c?.tags || []).join(', ');
-  document.getElementById('c-note').value = c?.note || '';
-  setAv(document.getElementById('c-av-prev'), c?.name || '+', cPhoto);
-
-  const sel = document.getElementById('c-label');
-  sel.innerHTML = `<option value="">—</option>` + (acc.labels || []).map(l => `<option value="${esc(l)}" ${c?.label === l ? 'selected' : ''}>${esc(l)}</option>`).join('');
-  openMod('c-modal');
-}
-
-document.getElementById('btn-new-c').addEventListener('click', () => openContactModal());
-document.getElementById('empty-add').addEventListener('click', () => openContactModal());
-document.getElementById('c-av-file').addEventListener('change', e => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { cPhoto = r.result; setAv(document.getElementById('c-av-prev'), '', cPhoto); };
-  r.readAsDataURL(f);
-});
-
-document.getElementById('c-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const acc = activeAcc();
-  const id = document.getElementById('c-id').value;
-  const payload = {
-    name: document.getElementById('c-name').value.trim(),
-    phone: document.getElementById('c-phone').value.trim(),
-    phone2: document.getElementById('c-phone2').value.trim(),
-    label: document.getElementById('c-label').value,
-    bday: document.getElementById('c-bday').value,
-    email: document.getElementById('c-email').value.trim(),
-    tags: document.getElementById('c-tags').value.split(',').map(s => s.trim()).filter(Boolean),
-    note: document.getElementById('c-note').value.trim(),
-    avatar: cPhoto
-  };
-  if (id) {
-    const ex = acc.contacts.find(x => x.id === id);
-    if (ex) Object.assign(ex, payload);
-  } else {
-    const created = { id: 'c_' + Date.now(), fav: false, pinned: false, blocked: false, notes: [], ...payload };
-    const peer = findRegisteredPeer(created);
-    if (peer) created.peerAccId = peer.id;
-    acc.contacts.push(created);
-    curContactId = created.id;
-  }
-  saveDB(); closeMod('c-modal'); renderMiniStats(); renderFilters(); renderList(); renderInspector(); toast(t('saved'));
-});
-
-document.getElementById('btn-labels').addEventListener('click', () => { renderLabels(); openMod('labels-modal'); });
-document.getElementById('add-label-btn').addEventListener('click', () => {
-  const acc = activeAcc();
-  const inp = document.getElementById('new-label-in');
-  const val = inp.value.trim();
-  if (!val) return;
-  acc.labels = acc.labels || [];
-  if (!acc.labels.includes(val)) acc.labels.push(val);
-  inp.value = '';
-  saveDB(); renderLabels(); renderFilters();
-});
-
-function renderLabels() {
-  const acc = activeAcc();
-  const box = document.getElementById('labels-list');
-  const ls = acc.labels || [];
-  box.innerHTML = ls.length ? ls.map(l => `
-    <div class="phone-line">
-      <span style="font-size:13.5px;font-weight:600;">${esc(l)}</span>
-      <button type="button" class="btn btn-bad" style="padding:4px 9px;font-size:11.5px;" onclick="delLabel('${esc(l)}')">${t('del')}</button>
-    </div>
-  `).join('') : `<div style="font-size:12.5px;color:var(--txt-3);text-align:center;">—</div>`;
-}
-
-window.delLabel = function(l) {
-  const acc = activeAcc();
-  acc.labels = (acc.labels || []).filter(x => x !== l);
-  acc.contacts.forEach(c => { if (c.label === l) c.label = ''; });
-  saveDB(); renderLabels(); renderFilters(); renderList(); renderInspector();
-};
-
-/* ==========================================================================
-   UNIQUE QR MODAL & SCANNER
-   ========================================================================== */
-let qrStream = null, qrLoop = null, curQRPayload = '';
-
-function openQR(mode, targetContact = null) {
-  const acc = activeAcc();
-  if (targetContact) {
-    curQRPayload = contactQR(targetContact);
-    document.getElementById('qr-who').textContent = targetContact.name;
-    document.getElementById('qr-who-sub').textContent = targetContact.phone;
-  } else if (acc) {
-    curQRPayload = uniqueUserQR(acc);
-    document.getElementById('qr-who').textContent = acc.name;
-    document.getElementById('qr-who-sub').textContent = `@${acc.handle} · ${acc.phone}`;
-  } else {
-    curQRPayload = 'MLCARD:guest';
-    document.getElementById('qr-who').textContent = 'MeshLink';
-    document.getElementById('qr-who-sub').textContent = '';
-  }
-  document.getElementById('qr-raw').textContent = curQRPayload;
-  QR.draw(document.getElementById('qr-cvs'), curQRPayload);
-  switchQRTab(mode || 'show');
-  openMod('qr-modal');
-}
-
-function switchQRTab(tab) {
-  document.querySelectorAll('#qr-tabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.qt === tab));
-  document.getElementById('qr-show').classList.toggle('hidden', tab !== 'show');
-  document.getElementById('qr-scan').classList.toggle('hidden', tab !== 'scan');
-  if (tab !== 'scan') stopQRCam();
-}
-
-document.querySelectorAll('#qr-tabs .seg-tab').forEach(b => b.addEventListener('click', () => switchQRTab(b.dataset.qt)));
-document.getElementById('btn-qr').addEventListener('click', () => openQR('show'));
-document.getElementById('empty-scan').addEventListener('click', () => openQR('scan'));
-document.getElementById('qr-dl').addEventListener('click', () => {
-  const a = document.createElement('a');
-  a.download = 'meshlink-qr.png';
-  a.href = document.getElementById('qr-cvs').toDataURL('image/png');
-  a.click();
-});
-document.getElementById('qr-cp').addEventListener('click', () => copyText(curQRPayload));
-
-function handleDecodedCard(raw) {
-  const parsed = parseCard(raw);
-  if (!parsed) { toast(t('bad_code')); return; }
-
-  if (!activeAcc()) {
-    const hit = db.accounts.find(a => a.id === parsed.uid || (parsed.phone && a.phone === parsed.phone));
-    if (hit) {
-      db.activeId = hit.id; pinPass = true; saveDB(); stopQRCam(); closeMod('qr-modal'); boot(); return;
-    }
-    toast(t('wrong_auth')); return;
-  }
-
-  const acc = activeAcc();
-  const c = {
-    id: 'c_' + Date.now(),
-    name: parsed.name,
-    phone: parsed.phone,
-    phone2: parsed.phone2,
-    email: parsed.email,
-    label: parsed.label,
-    peerAccId: parsed.uid || '',
-    fav: false, pinned: false, blocked: false, tags: [], notes: [], avatar: ''
-  };
-  const reg = findRegisteredPeer(c);
-  if (reg) { c.peerAccId = reg.id; if (!c.avatar && reg.avatar) c.avatar = reg.avatar; }
-  acc.contacts.push(c);
-  curContactId = c.id;
-  saveDB(); stopQRCam(); closeMod('qr-modal'); renderMiniStats(); renderFilters(); renderList(); renderInspector();
-  toast(t('imported'));
-}
-
-document.getElementById('qr-imp-btn').addEventListener('click', () => handleDecodedCard(document.getElementById('qr-code-in').value));
-
-document.getElementById('qr-img-in').addEventListener('change', async e => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  const img = new Image();
-  img.onload = async () => {
-    if ('BarcodeDetector' in window) {
+        ],
+        dana: [
+          {
+            id: "m3",
+            fromMe: true,
+            text: "Ты сейчас на месте?",
+            ts: Date.now() - 25 * 60 * 1000,
+            deliveryState: "delivered",
+            failReason: ""
+          }
+        ],
+        timur: [
+          {
+            id: "m4",
+            fromMe: true,
+            text: "Го вечером в катку?",
+            ts: Date.now() - 4 * 3600 * 1000,
+            deliveryState: "undelivered",
+            failReason: "Не вкл. интернет у другого пользователя"
+          }
+        ]
+      },
+      drafts: {},
+      stories: ["Вечерний кодинг MeshLink"]
+    };
+
+    let state = loadState();
+    let activeTab = "profile";
+    let lastActivityTime = Date.now();
+    let importFileInputEl = null;
+
+    function loadState() {
       try {
-        const det = new BarcodeDetector({ formats: ['qr_code'] });
-        const res = await det.detect(img);
-        if (res?.[0]?.rawValue) { handleDecodedCard(res[0].rawValue); return; }
-      } catch (err) {}
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          privacy: { ...DEFAULT_STATE.privacy, ...(parsed.privacy || {}) },
+          chatsSettings: { ...DEFAULT_STATE.chatsSettings, ...(parsed.chatsSettings || {}) },
+          appearance: { ...DEFAULT_STATE.appearance, ...(parsed.appearance || {}) },
+          security: { ...DEFAULT_STATE.security, ...(parsed.security || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
     }
-    toast(t('bad_code'));
-  };
-  img.src = URL.createObjectURL(f);
-});
 
-document.getElementById('qr-cam-btn').addEventListener('click', async () => {
-  const vid = document.getElementById('qr-vid');
-  try {
-    qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    vid.srcObject = qrStream;
-    vid.classList.remove('hidden');
-    if ('BarcodeDetector' in window) {
-      const det = new BarcodeDetector({ formats: ['qr_code'] });
-      qrLoop = setInterval(async () => {
-        if (vid.readyState >= 2) {
-          const r = await det.detect(vid);
-          if (r?.[0]?.rawValue) handleDecodedCard(r[0].rawValue);
-        }
-      }, 450);
+    function saveState(broadcast = true) {
+      state.profile.lastSeen = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (broadcast && channel) {
+        channel.postMessage({ type: "SYNC", state });
+      }
+      applyAppearance();
+      renderTopAndSidebar();
+      renderChatHeader();
+      renderMessages();
     }
-  } catch (e) { toast('Camera'); }
-});
 
-function stopQRCam() {
-  clearInterval(qrLoop); qrLoop = null;
-  qrStream?.getTracks().forEach(tr => tr.stop()); qrStream = null;
-  document.getElementById('qr-vid').classList.add('hidden');
-}
+    function applyAppearance() {
+      const { theme, accent, fontScale, bubbleStyle } = state.appearance;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.setProperty("--accent", accent);
+      document.documentElement.style.setProperty("--msg-font-size", `${Math.round(14 * (fontScale / 100))}px`);
+      const radiusMap = { rounded: "16px", modern: "10px", sharp: "4px" };
+      document.documentElement.style.setProperty("--bubble-radius", radiusMap[bubbleStyle] || "16px");
+    }
 
-/* ==========================================================================
-   STORIES
-   ========================================================================== */
-let stStream = null, stFacing = 'user', stMode = 'photo', stMedia = '', stKind = 'image', stRec = null, stChunks = [];
-let viewList = [], viewIdx = 0, viewTimer = null;
+    function formatTime(ts) {
+      return new Date(ts).toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: !state.appearance.time24h
+      });
+    }
 
-document.getElementById('st-cap').addEventListener('input', e => {
-  document.getElementById('st-cap-cnt').textContent = `${e.target.value.length} / 120`;
-});
+    function getPeerPresenceText(peer, now = Date.now()) {
+      if (!peer) return "Не в сети";
+      if (peer.hidePresence) return "Был(а) в сети недавно";
 
-function renderStories() {
-  const acc = activeAcc();
-  const bar = document.getElementById('stories-bar');
-  if (!acc) return;
-  const mine = acc.stories || [];
-  let html = `
-    <button type="button" class="story-chip" id="st-add-tile">
-      <div class="story-ring add">
-        <div class="story-ring-in">${acc.avatar ? `<img src="${acc.avatar}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : initChars(acc.name)}</div>
-        <span class="story-plus">+</span>
-      </div>
-      <span class="story-lbl">${t('add')}</span>
-    </button>
-  `;
-  if (mine.length) {
-    html += `
-      <button type="button" class="story-chip" id="st-mine-tile">
-        <div class="story-ring">
-          <div class="story-ring-in">${acc.avatar ? `<img src="${acc.avatar}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : initChars(acc.name)}</div>
-        </div>
-        <span class="story-lbl">${esc(acc.name.split(' ')[0])}</span>
-      </button>
-    `;
-  }
-  acc.contacts.forEach(c => {
-    const peer = findRegisteredPeer(c);
-    if (peer?.stories?.length) {
-      html += `
-        <button type="button" class="story-chip" onclick="openStoryViewer('${peer.id}', 0)">
-          <div class="story-ring">
-            <div class="story-ring-in">${peer.avatar ? `<img src="${peer.avatar}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : initChars(peer.name)}</div>
+      const diffSec = Math.max(0, Math.floor((now - (peer.lastSeen || 0)) / 1000));
+      const custom = (peer.customStatus || "").trim();
+
+      if (peer.isOnline && diffSec < 90) {
+        return custom ? `В сети · ${custom}` : "В сети";
+      }
+      if (diffSec < 300) {
+        return custom ? `Был(а) только что · ${custom}` : "Был(а) только что";
+      }
+
+      const lastDate = new Date(peer.lastSeen || now);
+      const nowDate = new Date(now);
+      const timeStr = formatTime(peer.lastSeen || now);
+
+      if (lastDate.toDateString() === nowDate.toDateString()) {
+        return `Был(а) в сети сегодня в ${timeStr}`;
+      }
+
+      const yesterday = new Date(now);
+      yesterday.setDate(nowDate.getDate() - 1);
+      if (lastDate.toDateString() === yesterday.toDateString()) {
+        return `Был(а) в сети вчера в ${timeStr}`;
+      }
+
+      if (diffSec < 7 * 86400) {
+        return "Был(а) в сети недавно";
+      }
+
+      return `Был(а) ${lastDate.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}`;
+    }
+
+    function playNotificationSound() {
+      if (!state.chatsSettings.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const freqMap = { soft: 520, drop: 680, chime: 880 };
+        osc.frequency.value = freqMap[state.chatsSettings.soundTone] || 520;
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.17);
+      } catch {}
+    }
+
+    function updateNetworkPill() {
+      const online = navigator.onLine;
+      document.getElementById("netDot").classList.toggle("offline", !online);
+      document.getElementById("netText").textContent = online ? "Сеть подключена" : "Нет интернета";
+    }
+
+    function renderTopAndSidebar() {
+      const { name, customStatus, invisible } = state.profile;
+      document.getElementById("myAvatar").textContent = (name || "М").trim()[0].toUpperCase();
+      document.getElementById("myNameDisplay").textContent = name || "Пользователь";
+      document.getElementById("myStatusDisplay").textContent = invisible
+        ? "Невидимка"
+        : ((customStatus || "").trim() || "В сети");
+
+      const peer = state.peers[state.activePeerId];
+      document.getElementById("peerSimLabel").textContent = peer && peer.isOnline ? "Онлайн" : "Офлайн";
+
+      const query = document.getElementById("searchChatsInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("chatList");
+      listEl.innerHTML = "";
+
+      const peersArr = Object.values(state.peers).filter(
+        p => !state.security.blacklist.includes(p.id) && p.name.toLowerCase().includes(query)
+      );
+
+      peersArr.forEach(p => {
+        const msgs = state.messages[p.id] || [];
+        const lastMsg = msgs[msgs.length - 1];
+        const draft = state.drafts[p.id];
+        const item = document.createElement("div");
+        item.className = `chat-item ${p.id === state.activePeerId ? "active" : ""}`;
+        item.onclick = () => {
+          state.drafts[state.activePeerId] = document.getElementById("msgInput").value;
+          state.activePeerId = p.id;
+          document.getElementById("msgInput").value = state.drafts[p.id] || "";
+          saveState(false);
+        };
+
+        const subText = draft
+          ? `Черновик: ${draft}`
+          : lastMsg
+          ? lastMsg.text
+          : getPeerPresenceText(p);
+
+        item.innerHTML = `
+          <div class="avatar">${p.name[0]}</div>
+          <div class="chat-meta">
+            <div class="chat-row-top">
+              <span class="chat-title">${escapeHtml(p.name)}</span>
+              <span class="chat-time">${lastMsg ? formatTime(lastMsg.ts) : ""}</span>
+            </div>
+            <div class="chat-sub">${escapeHtml(subText)}</div>
           </div>
-          <span class="story-lbl">${esc(c.name.split(' ')[0])}</span>
-        </button>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderChatHeader() {
+      const peer = state.peers[state.activePeerId];
+      if (!peer) return;
+      document.getElementById("peerAvatar").textContent = peer.name[0];
+      document.getElementById("peerName").textContent = peer.name;
+      document.getElementById("peerPresence").textContent = getPeerPresenceText(peer);
+    }
+
+    function renderReceiptHtml(msg) {
+      if (!msg.fromMe) return "";
+      if (!state.privacy.readReceipts && msg.deliveryState === "read") {
+        return `<span class="check-marks check-delivered" title="Доставлено">✓✓</span>`;
+      }
+      if (msg.deliveryState === "read") {
+        return `<span class="check-marks check-read" title="Прочитано">✓✓</span>`;
+      }
+      if (msg.deliveryState === "delivered") {
+        return `<span class="check-marks check-delivered" title="Доставлено, не прочитано">✓✓</span>`;
+      }
+      return `<span class="check-marks check-undelivered" title="${escapeHtml(msg.failReason || "Не дошло")}">✓</span>`;
+    }
+
+    function renderMessages() {
+      const box = document.getElementById("messagesBox");
+      const msgs = state.messages[state.activePeerId] || [];
+      box.innerHTML = "";
+
+      msgs.forEach(m => {
+        const row = document.createElement("div");
+        row.className = `msg-row ${m.fromMe ? "out" : "in"}`;
+        const failHtml = m.fromMe && m.deliveryState === "undelivered" && m.failReason
+          ? `<div class="fail-reason">${escapeHtml(m.failReason)}</div>`
+          : "";
+        row.innerHTML = `
+          <div class="bubble">${escapeHtml(m.text)}</div>
+          <div class="msg-footer">
+            <span>${formatTime(m.ts)}</span>
+            ${renderReceiptHtml(m)}
+          </div>
+          ${failHtml}
+        `;
+        box.appendChild(row);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const peer = state.peers[state.activePeerId];
+      if (!peer) return;
+
+      let deliveryState = "delivered";
+      let failReason = "";
+
+      if (!navigator.onLine) {
+        deliveryState = "undelivered";
+        failReason = "Нет интернета на вашем устройстве";
+      } else if (!peer.isOnline) {
+        deliveryState = "undelivered";
+        failReason = "Не вкл. интернет у другого пользователя";
+      }
+
+      if (!state.messages[peer.id]) state.messages[peer.id] = [];
+      state.messages[peer.id].push({
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        fromMe: true,
+        text: clean,
+        ts: Date.now(),
+        deliveryState,
+        failReason
+      });
+
+      delete state.drafts[peer.id];
+      document.getElementById("msgInput").value = "";
+      playNotificationSound();
+      saveState();
+    }
+
+    /* Settings Tabs Rendering */
+    function renderSettingsTab() {
+      const container = document.getElementById("settingsContent");
+      document.querySelectorAll("#settingsNav .nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+      });
+
+      if (activeTab === "profile") {
+        const p = state.profile;
+        const pr = state.privacy;
+        container.innerHTML = `
+          <div class="section-title">Профиль</div>
+          <div class="field-group">
+            <label class="field-label">Имя и фамилия</label>
+            <input id="setName" type="text" value="${escapeAttr(p.name)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Номер телефона</label>
+            <input id="setPhone" type="text" value="${escapeAttr(p.phone)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">ID / Никнейм</label>
+            <input id="setUsername" type="text" value="${escapeAttr(p.username)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">О себе</label>
+            <textarea id="setBio" rows="2" maxlength="140" placeholder="Расскажите о себе...">${escapeHtml(p.bio || "")}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Сетевой статус (свой текст)</label>
+            <input id="setCustomStatus" type="text" maxlength="60" value="${escapeAttr(p.customStatus || "")}" placeholder="Напишите свой статус, например: На парах..." />
+            <div class="chips" id="statusPresets">
+              <button type="button" class="chip" data-val="В сети">В сети</button>
+              <button type="button" class="chip" data-val="На учёбе">На учёбе</button>
+              <button type="button" class="chip" data-val="Занят">Занят</button>
+              <button type="button" class="chip" data-val="Отошёл">Отошёл</button>
+              <button type="button" class="chip" data-val="Не беспокоить">Не беспокоить</button>
+            </div>
+          </div>
+
+          <div class="section-title">Личка и приватность</div>
+          ${switchHtml("setInvisible", "Режим невидимки", "Скрывать ваш онлайн и точное время захода", p.invisible)}
+          ${switchHtml("setShowLastSeen", "Показывать «Был(а) в сети»", "Разрешить собеседникам видеть вашу активность", pr.showLastSeen)}
+          ${switchHtml("setReadReceipts", "Отчёты о прочтении (зелёные галочки)", "Показывать, когда вы прочитали сообщение", pr.readReceipts)}
+
+          <div class="field-group">
+            <label class="field-label">Кто может писать в личку</label>
+            <select id="setDmAccess">
+              <option value="all" ${pr.dmAccess === "all" ? "selected" : ""}>Все пользователи</option>
+              <option value="contacts" ${pr.dmAccess === "contacts" ? "selected" : ""}>Только контакты</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Кто может звонить</label>
+            <select id="setCallAccess">
+              <option value="all" ${pr.callAccess === "all" ? "selected" : ""}>Все</option>
+              <option value="contacts" ${pr.callAccess === "contacts" ? "selected" : ""}>Только контакты</option>
+              <option value="nobody" ${pr.callAccess === "nobody" ? "selected" : ""}>Никто</option>
+            </select>
+          </div>
+
+          <div class="inline-actions">
+            <button id="saveProfileBtn" class="btn-primary" type="button">Сохранить профиль и личку</button>
+          </div>
+        `;
+
+        container.querySelectorAll("#statusPresets .chip").forEach(ch => {
+          ch.onclick = () => {
+            document.getElementById("setCustomStatus").value = ch.dataset.val;
+          };
+        });
+
+        document.getElementById("saveProfileBtn").onclick = () => {
+          state.profile.name = document.getElementById("setName").value.trim() || "Пользователь";
+          state.profile.phone = document.getElementById("setPhone").value.trim();
+          state.profile.username = document.getElementById("setUsername").value.trim();
+          state.profile.bio = document.getElementById("setBio").value.trim();
+          state.profile.customStatus = document.getElementById("setCustomStatus").value.trim();
+          state.profile.invisible = document.getElementById("setInvisible").checked;
+
+          state.privacy.showLastSeen = document.getElementById("setShowLastSeen").checked;
+          state.privacy.readReceipts = document.getElementById("setReadReceipts").checked;
+          state.privacy.dmAccess = document.getElementById("setDmAccess").value;
+          state.privacy.callAccess = document.getElementById("setCallAccess").value;
+          saveState();
+        };
+      }
+
+      if (activeTab === "chats") {
+        const c = state.chatsSettings;
+        container.innerHTML = `
+          <div class="section-title">Поведение переписки</div>
+          <div class="field-group">
+            <label class="field-label">Отправка сообщений</label>
+            <select id="setSendMode">
+              <option value="enter" ${c.sendMode === "enter" ? "selected" : ""}>Enter — отправить, Shift+Enter — новая строка</option>
+              <option value="ctrl_enter" ${c.sendMode === "ctrl_enter" ? "selected" : ""}>Ctrl+Enter — отправить</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Автоудаление сообщений по умолчанию</label>
+            <select id="setAutoDelete">
+              <option value="off" ${c.autoDeleteTimer === "off" ? "selected" : ""}>Выключено</option>
+              <option value="24h" ${c.autoDeleteTimer === "24h" ? "selected" : ""}>Через 24 часа</option>
+              <option value="7d" ${c.autoDeleteTimer === "7d" ? "selected" : ""}>Через 7 дней</option>
+            </select>
+          </div>
+
+          <div class="section-title">Звук и уведомления</div>
+          ${switchHtml("setSoundEnabled", "Звук новых сообщений", "Воспроизводить сигнал при отправке и получении", c.soundEnabled)}
+          <div class="field-group">
+            <label class="field-label">Мелодия уведомления</label>
+            <select id="setSoundTone">
+              <option value="soft" ${c.soundTone === "soft" ? "selected" : ""}>Мягкий тон</option>
+              <option value="drop" ${c.soundTone === "drop" ? "selected" : ""}>Капля</option>
+              <option value="chime" ${c.soundTone === "chime" ? "selected" : ""}>Звон</option>
+            </select>
+          </div>
+          ${switchHtml("setBrowserPush", "Уведомления браузера", "Запрашивать разрешение на системные пуши", c.browserPush)}
+
+          <div class="inline-actions">
+            <button id="saveChatsBtn" class="btn-primary" type="button">Сохранить настройки чатов</button>
+          </div>
+        `;
+
+        document.getElementById("saveChatsBtn").onclick = async () => {
+          const wantPush = document.getElementById("setBrowserPush").checked;
+          if (wantPush && "Notification" in window && Notification.permission === "default") {
+            await Notification.requestPermission();
+          }
+          state.chatsSettings.sendMode = document.getElementById("setSendMode").value;
+          state.chatsSettings.autoDeleteTimer = document.getElementById("setAutoDelete").value;
+          state.chatsSettings.soundEnabled = document.getElementById("setSoundEnabled").checked;
+          state.chatsSettings.soundTone = document.getElementById("setSoundTone").value;
+          state.chatsSettings.browserPush = wantPush;
+          saveState();
+        };
+      }
+
+      if (activeTab === "appearance") {
+        const a = state.appearance;
+        const colors = ["#6366f1", "#10b981", "#ec4899", "#f59e0b", "#0ea5e9"];
+        container.innerHTML = `
+          <div class="section-title">Тема и цвета</div>
+          <div class="field-group">
+            <label class="field-label">Тема интерфейса</label>
+            <select id="setTheme">
+              <option value="graphite" ${a.theme === "graphite" ? "selected" : ""}>Graphite</option>
+              <option value="midnight" ${a.theme === "midnight" ? "selected" : ""}>Midnight</option>
+              <option value="light" ${a.theme === "light" ? "selected" : ""}>Light</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Акцентный цвет</label>
+            <div class="color-swatches" id="accentSwatches">
+              ${colors.map(col => `<button type="button" class="swatch ${a.accent === col ? "active" : ""}" data-col="${col}" style="background:${col}"></button>`).join("")}
+            </div>
+          </div>
+
+          <div class="section-title">Шрифт и пузыри чата</div>
+          <div class="field-group">
+            <label class="field-label">Масштаб шрифта (${a.fontScale}%)</label>
+            <input id="setFontScale" type="range" min="85" max="125" step="5" value="${a.fontScale}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Стиль пузырей сообщений</label>
+            <select id="setBubbleStyle">
+              <option value="rounded" ${a.bubbleStyle === "rounded" ? "selected" : ""}>Округлые</option>
+              <option value="modern" ${a.bubbleStyle === "modern" ? "selected" : ""}>Современные</option>
+              <option value="sharp" ${a.bubbleStyle === "sharp" ? "selected" : ""}>Строгие</option>
+            </select>
+          </div>
+          ${switchHtml("setTime24h", "24-часовой формат времени", "Показывать 23:40 вместо 11:40 PM", a.time24h)}
+
+          <div class="inline-actions">
+            <button id="saveAppearanceBtn" class="btn-primary" type="button">Применить оформление</button>
+          </div>
+        `;
+
+        let selectedColor = a.accent;
+        container.querySelectorAll("#accentSwatches .swatch").forEach(sw => {
+          sw.onclick = () => {
+            selectedColor = sw.dataset.col;
+            container.querySelectorAll("#accentSwatches .swatch").forEach(x => x.classList.remove("active"));
+            sw.classList.add("active");
+          };
+        });
+
+        document.getElementById("saveAppearanceBtn").onclick = () => {
+          state.appearance.theme = document.getElementById("setTheme").value;
+          state.appearance.accent = selectedColor;
+          state.appearance.fontScale = Number(document.getElementById("setFontScale").value);
+          state.appearance.bubbleStyle = document.getElementById("setBubbleStyle").value;
+          state.appearance.time24h = document.getElementById("setTime24h").checked;
+          saveState();
+          renderSettingsTab();
+        };
+      }
+
+      if (activeTab === "security") {
+        const s = state.security;
+        container.innerHTML = `
+          <div class="section-title">PIN-код и блокировка</div>
+          <div class="field-group">
+            <label class="field-label">PIN-код приложения (4 цифры)</label>
+            <div class="inline-actions">
+              <input id="setPinInput" type="password" maxlength="4" style="max-width:160px;" value="${escapeAttr(s.pin)}" placeholder="1234" />
+              <button id="savePinBtn" class="btn-primary" type="button">Сохранить PIN</button>
+              <button id="lockNowBtn" type="button">Заблокировать сейчас</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Автоблокировка при бездействии</label>
+            <select id="setAutoLock">
+              <option value="0" ${s.autoLockMinutes === 0 ? "selected" : ""}>Никогда</option>
+              <option value="1" ${s.autoLockMinutes === 1 ? "selected" : ""}>Через 1 минуту</option>
+              <option value="5" ${s.autoLockMinutes === 5 ? "selected" : ""}>Через 5 минут</option>
+              <option value="15" ${s.autoLockMinutes === 15 ? "selected" : ""}>Через 15 минут</option>
+            </select>
+          </div>
+          ${switchHtml("setLockOnBlur", "Блокировать при уходе со вкладки", "Требовать PIN при переключении вкладки браузера", s.lockOnTabBlur)}
+          ${switchHtml("setHidePreview", "Скрывать текст сообщений в уведомлениях", "Показывать только факт нового сообщения", state.privacy.hidePreviewInPush)}
+
+          <div class="section-title">Чёрный список</div>
+          <div id="blacklistContainer" class="chips"></div>
+
+          <div class="section-title">Пароль аккаунта</div>
+          <div class="inline-actions">
+            <input id="setPasswordInput" type="password" style="max-width:260px;" placeholder="Новый пароль..." />
+            <button id="savePassBtn" type="button">Обновить пароль</button>
+          </div>
+        `;
+
+        const blEl = document.getElementById("blacklistContainer");
+        if (!s.blacklist.length) {
+          blEl.innerHTML = `<span class="field-hint">Чёрный список пуст</span>`;
+        } else {
+          s.blacklist.forEach(uid => {
+            const p = state.peers[uid];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip";
+            btn.textContent = `Разблокировать: ${p ? p.name : uid}`;
+            btn.onclick = () => {
+              state.security.blacklist = state.security.blacklist.filter(id => id !== uid);
+              saveState();
+              renderSettingsTab();
+            };
+            blEl.appendChild(btn);
+          });
+        }
+
+        document.getElementById("savePinBtn").onclick = () => {
+          const pinVal = document.getElementById("setPinInput").value.trim();
+          state.security.pin = pinVal;
+          state.security.autoLockMinutes = Number(document.getElementById("setAutoLock").value);
+          state.security.lockOnTabBlur = document.getElementById("setLockOnBlur").checked;
+          state.privacy.hidePreviewInPush = document.getElementById("setHidePreview").checked;
+          saveState();
+        };
+
+        document.getElementById("lockNowBtn").onclick = () => {
+          if (!state.security.pin) {
+            alert("Сначала задайте 4-значный PIN-код.");
+            return;
+          }
+          document.getElementById("settingsModal").classList.remove("open");
+          document.getElementById("lockScreen").classList.add("open");
+        };
+
+        document.getElementById("savePassBtn").onclick = () => {
+          const pass = document.getElementById("setPasswordInput").value;
+          if (!pass) return;
+          state.security.passwordSet = true;
+          document.getElementById("setPasswordInput").value = "";
+          saveState();
+        };
+      }
+
+      if (activeTab === "account") {
+        const msgCount = Object.values(state.messages).reduce((acc, arr) => acc + arr.length, 0);
+        const draftCount = Object.values(state.drafts).filter(d => d && d.trim()).length;
+        const sizeKb = ((localStorage.getItem(STORAGE_KEY) || "").length / 1024).toFixed(1);
+
+        container.innerHTML = `
+          <div class="section-title">Данные и хранилище</div>
+          <p class="field-hint">Сообщений: <strong>${msgCount}</strong> · Черновиков: <strong>${draftCount}</strong> · Занято: <strong>${sizeKb} КБ</strong></p>
+
+          <div class="inline-actions">
+            <button id="clearDraftsBtn" type="button">Очистить черновики</button>
+            <button id="clearHistoryBtn" type="button">Очистить историю сообщений</button>
+            <button id="resetSettingsBtn" type="button">Сбросить настройки по умолчанию</button>
+          </div>
+
+          <div class="section-title">Резервная копия (JSON)</div>
+          <div class="inline-actions">
+            <button id="exportJsonBtn" type="button">Скачать бэкап JSON</button>
+            <button id="importJsonBtn" type="button">Восстановить из JSON</button>
+          </div>
+
+          <div class="section-title">Управление аккаунтом</div>
+          <div class="inline-actions">
+            <button id="deleteStoriesBtn" type="button">Удалить мои истории</button>
+            <button id="logoutBtn" type="button">Сменить профиль / Выйти</button>
+            <button id="deleteAccountBtn" class="btn-danger" type="button">Удалить профиль</button>
+          </div>
+        `;
+
+        document.getElementById("clearDraftsBtn").onclick = () => {
+          state.drafts = {};
+          document.getElementById("msgInput").value = "";
+          saveState();
+          renderSettingsTab();
+        };
+
+        document.getElementById("clearHistoryBtn").onclick = () => {
+          Object.keys(state.messages).forEach(k => { state.messages[k] = []; });
+          saveState();
+          renderSettingsTab();
+        };
+
+        document.getElementById("resetSettingsBtn").onclick = () => {
+          state.privacy = structuredClone(DEFAULT_STATE.privacy);
+          state.chatsSettings = structuredClone(DEFAULT_STATE.chatsSettings);
+          state.appearance = structuredClone(DEFAULT_STATE.appearance);
+          saveState();
+          renderSettingsTab();
+        };
+
+        document.getElementById("exportJsonBtn").onclick = () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "meshlink-backup.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        document.getElementById("importJsonBtn").onclick = () => {
+          importFileInputEl.click();
+        };
+
+        document.getElementById("deleteStoriesBtn").onclick = () => {
+          state.stories = [];
+          saveState();
+          renderSettingsTab();
+        };
+
+        document.getElementById("logoutBtn").onclick = () => {
+          state.profile.customStatus = "Отошёл";
+          saveState();
+        };
+
+        document.getElementById("deleteAccountBtn").onclick = () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = structuredClone(DEFAULT_STATE);
+          saveState();
+          renderSettingsTab();
+        };
+      }
+    }
+
+    function switchHtml(id, title, sub, checked) {
+      return `
+        <div class="switch-row">
+          <div class="switch-text">
+            <span class="switch-title">${title}</span>
+            <span class="switch-sub">${sub}</span>
+          </div>
+          <label class="toggle">
+            <input id="${id}" type="checkbox" ${checked ? "checked" : ""} />
+            <span class="slider"></span>
+          </label>
+        </div>
       `;
     }
-  });
-  bar.innerHTML = html;
-  document.getElementById('st-add-tile').addEventListener('click', () => { resetStoryCreator(); openMod('story-modal'); });
-  document.getElementById('btn-story').addEventListener('click', () => { resetStoryCreator(); openMod('story-modal'); });
-  document.getElementById('st-mine-tile')?.addEventListener('click', () => openStoryViewer(acc.id, 0));
-}
 
-function resetStoryCreator() {
-  stopStoryCam();
-  stMedia = ''; stKind = 'image';
-  document.getElementById('st-empty').classList.remove('hidden');
-  document.getElementById('st-live').classList.add('hidden');
-  document.getElementById('st-sim').classList.add('hidden');
-  document.getElementById('st-img').classList.add('hidden');
-  document.getElementById('st-vid').classList.add('hidden');
-  document.getElementById('st-cam-ctrl').classList.add('hidden');
-  document.getElementById('st-cap').value = '';
-  document.getElementById('st-cap-cnt').textContent = '0 / 120';
-}
-
-function stopStoryCam() {
-  stStream?.getTracks().forEach(tr => tr.stop()); stStream = null;
-}
-
-document.getElementById('st-reset').addEventListener('click', resetStoryCreator);
-
-document.getElementById('st-cam-start').addEventListener('click', async () => {
-  document.getElementById('st-empty').classList.add('hidden');
-  document.getElementById('st-cam-ctrl').classList.remove('hidden');
-  const v = document.getElementById('st-live');
-  try {
-    stStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: stFacing }, audio: true });
-    v.srcObject = stStream; v.classList.remove('hidden');
-  } catch (e) {
-    const cvs = document.getElementById('st-sim');
-    cvs.classList.remove('hidden');
-    const g = cvs.getContext('2d');
-    const grad = g.createLinearGradient(0, 0, 360, 480);
-    grad.addColorStop(0, '#4f46e5'); grad.addColorStop(1, '#06b6d4');
-    g.fillStyle = grad; g.fillRect(0, 0, 360, 480);
-    g.fillStyle = '#fff'; g.font = 'bold 22px sans-serif'; g.fillText('MeshLink ML', 105, 240);
-  }
-});
-
-document.getElementById('st-flip').addEventListener('click', () => {
-  stFacing = stFacing === 'user' ? 'environment' : 'user';
-  stopStoryCam(); document.getElementById('st-cam-start').click();
-});
-
-document.getElementById('st-mode').addEventListener('click', () => {
-  stMode = stMode === 'photo' ? 'video' : 'photo';
-  document.getElementById('st-mode').textContent = stMode === 'photo' ? 'Фото' : 'Видео';
-});
-
-document.getElementById('st-shot').addEventListener('click', () => {
-  const v = document.getElementById('st-live');
-  const sim = document.getElementById('st-sim');
-  if (stMode === 'photo') {
-    const c = document.createElement('canvas'); c.width = 540; c.height = 720;
-    const g = c.getContext('2d');
-    if (!v.classList.contains('hidden')) g.drawImage(v, 0, 0, 540, 720);
-    else g.drawImage(sim, 0, 0, 540, 720);
-    stMedia = c.toDataURL('image/jpeg', 0.85); stKind = 'image';
-    stopStoryCam(); v.classList.add('hidden'); sim.classList.add('hidden'); document.getElementById('st-cam-ctrl').classList.add('hidden');
-    const img = document.getElementById('st-img'); img.src = stMedia; img.classList.remove('hidden');
-  } else if (stStream && 'MediaRecorder' in window) {
-    const btn = document.getElementById('st-shot');
-    if (!stRec) {
-      stChunks = []; stRec = new MediaRecorder(stStream);
-      stRec.ondataavailable = ev => { if (ev.data.size) stChunks.push(ev.data); };
-      stRec.onstop = () => {
-        const rd = new FileReader();
-        rd.onload = () => {
-          stMedia = rd.result; stKind = 'video'; stopStoryCam(); v.classList.add('hidden'); document.getElementById('st-cam-ctrl').classList.add('hidden');
-          const pv = document.getElementById('st-vid'); pv.src = stMedia; pv.classList.remove('hidden');
-        };
-        rd.readAsDataURL(new Blob(stChunks, { type: 'video/webm' }));
-        stRec = null; btn.classList.remove('rec');
-      };
-      stRec.start(); btn.classList.add('rec');
-    } else { stRec.stop(); }
-  }
-});
-
-document.getElementById('st-file').addEventListener('change', e => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  stKind = f.type.startsWith('video/') ? 'video' : 'image';
-  const r = new FileReader();
-  r.onload = () => {
-    stMedia = r.result;
-    document.getElementById('st-empty').classList.add('hidden');
-    if (stKind === 'video') { const pv = document.getElementById('st-vid'); pv.src = stMedia; pv.classList.remove('hidden'); }
-    else { const im = document.getElementById('st-img'); im.src = stMedia; im.classList.remove('hidden'); }
-  };
-  r.readAsDataURL(f);
-});
-
-document.getElementById('st-pub').addEventListener('click', () => {
-  const acc = activeAcc();
-  if (!stMedia) return;
-  acc.stories.unshift({
-    id: 'st_' + Date.now(),
-    authorId: acc.id,
-    authorName: acc.name,
-    authorAvatar: acc.avatar,
-    kind: stKind,
-    src: stMedia,
-    cap: document.getElementById('st-cap').value.trim(),
-    at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    reacts: {}
-  });
-  saveDB(); stopStoryCam(); closeMod('story-modal'); renderStories(); toast(t('pub_ok'));
-});
-
-window.openStoryViewer = function(authorId, idx) {
-  const owner = db.accounts.find(a => a.id === authorId);
-  if (!owner?.stories?.length) return;
-  viewList = owner.stories; viewIdx = idx || 0;
-  document.getElementById('story-viewer').classList.remove('hidden');
-  playStory();
-};
-
-function playStory() {
-  clearTimeout(viewTimer);
-  const st = viewList[viewIdx];
-  if (!st) { closeViewer(); return; }
-  const me = activeAcc();
-  setAv(document.getElementById('v-av'), st.authorName, st.authorAvatar);
-  document.getElementById('v-name').textContent = st.authorName;
-  document.getElementById('v-time').textContent = st.at;
-  document.getElementById('v-cap').textContent = st.cap || '';
-  document.getElementById('v-del').classList.toggle('hidden', st.authorId !== me?.id);
-  const rc = Object.values(st.reacts || {}).reduce((a, b) => a + b, 0);
-  document.getElementById('v-reacts').textContent = rc ? `♥ ${rc}` : '';
-
-  document.getElementById('v-bars').innerHTML = viewList.map((_, i) => `
-    <div class="v-bar"><div class="v-fill" style="width:${i < viewIdx ? '100%' : '0%'};"></div></div>
-  `).join('');
-
-  const box = document.getElementById('v-media');
-  box.innerHTML = st.kind === 'video' ? `<video src="${st.src}" autoplay playsinline></video>` : `<img src="${st.src}" alt="">`;
-  requestAnimationFrame(() => {
-    const f = document.querySelectorAll('#v-bars .v-fill')[viewIdx];
-    if (f) { f.style.transition = 'width 5s linear'; f.style.width = '100%'; }
-  });
-  viewTimer = setTimeout(() => { if (viewIdx + 1 < viewList.length) { viewIdx++; playStory(); } else closeViewer(); }, 5000);
-}
-
-window.addReaction = function(em) {
-  const st = viewList[viewIdx];
-  if (!st) return;
-  st.reacts = st.reacts || {};
-  st.reacts[em] = (st.reacts[em] || 0) + 1;
-  saveDB(); playStory();
-};
-
-document.getElementById('v-del').addEventListener('click', () => {
-  const me = activeAcc();
-  const st = viewList[viewIdx];
-  if (!me || !st) return;
-  me.stories = me.stories.filter(x => x.id !== st.id);
-  saveDB(); closeViewer(); renderStories();
-});
-document.getElementById('v-close').addEventListener('click', closeViewer);
-function closeViewer() { clearTimeout(viewTimer); document.getElementById('story-viewer').classList.add('hidden'); }
-
-/* ==========================================================================
-   CALLING
-   ========================================================================== */
-let callSession = null, callTick = null, callSecs = 0, callStream = null, muted = false;
-
-function startCall(contact, kind) {
-  const me = activeAcc();
-  if (!me) return;
-  const peer = findRegisteredPeer(contact);
-  if (!peer) {
-    toast('Абонент не зарегистрирован в MeshLink');
-    return;
-  }
-  const callId = 'cl_' + Date.now();
-  callSession = {
-    callId, dir: 'out', kind,
-    peerAccId: peer.id, peerName: contact.name,
-    peerAvatar: contact.avatar || peer.avatar, contactId: contact.id, phase: 'dialing'
-  };
-  openCallUI(contact.name, contact.avatar || peer.avatar, t('dialing'), false, kind === 'video');
-  AudioHub.startDialTone();
-  emitSignal({ type: 'RING', callId, callType: kind, fromId: me.id, fromName: me.name, fromPhone: me.phone, fromAvatar: me.avatar, toId: peer.id });
-}
-
-function receiveCall(sig) {
-  const me = activeAcc();
-  const matchC = me.contacts.find(c => c.peerAccId === sig.fromId || (c.phone && c.phone === sig.fromPhone));
-  callSession = {
-    callId: sig.callId, dir: 'in', kind: sig.callType || 'audio',
-    peerAccId: sig.fromId, peerName: matchC ? matchC.name : sig.fromName,
-    peerAvatar: matchC?.avatar || sig.fromAvatar, contactId: matchC?.id || '', phase: 'ringing'
-  };
-  openCallUI(callSession.peerName, callSession.peerAvatar, t('incoming'), true, callSession.kind === 'video');
-  AudioHub.startRing();
-}
-
-function openCallUI(name, av, statusTxt, isIncoming, isVid) {
-  muted = false;
-  document.getElementById('call-view').classList.remove('hidden');
-  setAv(document.getElementById('call-av'), name, av);
-  document.getElementById('call-name').textContent = name;
-  document.getElementById('call-state').textContent = statusTxt;
-  document.getElementById('call-in-btns').classList.toggle('hidden', !isIncoming);
-  document.getElementById('call-act-btns').classList.toggle('hidden', isIncoming);
-  document.getElementById('call-vid-box').classList.toggle('hidden', !isVid);
-}
-
-async function acceptCall() {
-  if (!callSession) return;
-  AudioHub.stop();
-  callSession.phase = 'active';
-  document.getElementById('call-in-btns').classList.add('hidden');
-  document.getElementById('call-act-btns').classList.remove('hidden');
-  emitSignal({ type: 'ACCEPT', callId: callSession.callId, fromId: activeAcc().id, toId: callSession.peerAccId });
-  await attachMedia(callSession.kind === 'video');
-  startCallTimer();
-}
-
-async function attachMedia(video) {
-  try {
-    callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video });
-    if (video) {
-      const lv = document.getElementById('call-local-v');
-      lv.srcObject = callStream;
-      document.getElementById('call-vid-box').classList.remove('hidden');
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
-  } catch (e) {}
-}
 
-function startCallTimer() {
-  callSecs = 0;
-  clearInterval(callTick);
-  callTick = setInterval(() => {
-    callSecs++;
-    const m = String(Math.floor(callSecs / 60)).padStart(2, '0');
-    const s = String(callSecs % 60).padStart(2, '0');
-    document.getElementById('call-state').textContent = `${t('connected')} · ${m}:${s}`;
-  }, 1000);
-}
+    function escapeAttr(str) {
+      return escapeHtml(str).replaceAll("'", "&#39;");
+    }
 
-document.getElementById('call-ans').addEventListener('click', acceptCall);
-document.getElementById('call-dec').addEventListener('click', () => {
-  AudioHub.stop();
-  if (callSession) emitSignal({ type: 'DECLINE', callId: callSession.callId, fromId: activeAcc().id, toId: callSession.peerAccId });
-  cleanupCall(false);
-});
-document.getElementById('call-hang').addEventListener('click', () => {
-  AudioHub.stop();
-  if (callSession) emitSignal({ type: 'END', callId: callSession.callId, fromId: activeAcc().id, toId: callSession.peerAccId });
-  cleanupCall(true);
-});
-document.getElementById('call-mute').addEventListener('click', () => {
-  muted = !muted;
-  callStream?.getAudioTracks().forEach(tr => { tr.enabled = !muted; });
-  toast(muted ? 'Mic off' : 'Mic on');
-});
+    /* Events & Initialization */
+    importFileInputEl = document.createElement("input");
+    importFileInputEl.type = "file";
+    importFileInputEl.accept = "application/json";
+    importFileInputEl.style.display = "none";
+    document.body.appendChild(importFileInputEl);
 
-function cleanupCall(record) {
-  AudioHub.stop();
-  clearInterval(callTick); callTick = null;
-  callStream?.getTracks().forEach(tr => tr.stop()); callStream = null;
-  const me = activeAcc();
-  if (record && callSession && me) {
-    const dur = callSecs ? `${Math.floor(callSecs / 60)}m ${callSecs % 60}s` : '';
-    me.calls.unshift({
-      id: 'h_' + Date.now(), contactId: callSession.contactId, peerName: callSession.peerName,
-      dir: callSession.dir, kind: callSession.kind,
-      status: callSession.phase === 'active' ? t('connected') : t('declined'),
-      dur, at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    importFileInputEl.onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(reader.result) };
+          saveState();
+          renderSettingsTab();
+        } catch {
+          alert("Некорректный JSON-файл");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    document.getElementById("openSettingsBtn").onclick = () => {
+      document.getElementById("settingsModal").classList.add("open");
+      renderSettingsTab();
+    };
+
+    document.getElementById("closeSettingsBtn").onclick = () => {
+      document.getElementById("settingsModal").classList.remove("open");
+    };
+
+    document.querySelectorAll("#settingsNav .nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        renderSettingsTab();
+      };
     });
-    saveDB();
-  }
-  callSession = null; callSecs = 0;
-  document.getElementById('call-view').classList.add('hidden');
-  renderInspector();
-}
 
-document.getElementById('btn-calls').addEventListener('click', () => { renderCallsLog(); openMod('calls-modal'); });
-document.getElementById('clr-calls').addEventListener('click', () => { activeAcc().calls = []; saveDB(); renderCallsLog(); renderInspector(); });
+    document.getElementById("composerForm").onsubmit = e => {
+      e.preventDefault();
+      sendMessage(document.getElementById("msgInput").value);
+    };
 
-function renderCallsLog() {
-  const list = activeAcc()?.calls || [];
-  document.getElementById('calls-log-body').innerHTML = list.length ? list.map(x => `
-    <div class="phone-line">
-      <div>
-        <div style="font-size:13.5px;font-weight:700;">${x.dir === 'in' ? '↙' : '↗'} ${esc(x.peerName)} · ${x.kind.toUpperCase()}</div>
-        <div style="font-size:11.5px;color:var(--txt-3);">${esc(x.at)} · ${esc(x.status)}${x.dur ? ' (' + x.dur + ')' : ''}</div>
-      </div>
-    </div>
-  `).join('') : `<div style="padding:24px;text-align:center;color:var(--txt-3);font-size:13px;">${t('no_calls')}</div>`;
-}
+    document.getElementById("msgInput").onkeydown = e => {
+      const mode = state.chatsSettings.sendMode;
+      if (mode === "enter" && e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(document.getElementById("msgInput").value);
+      } else if (mode === "ctrl_enter" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        sendMessage(document.getElementById("msgInput").value);
+      }
+    };
 
-/* ==========================================================================
-   RICH SETTINGS (SHORTCUTS & GESTURES REPLACES SOUND; NO MANUAL MOBILE/PC)
-   ========================================================================== */
-let curSetTab = 'profile';
-document.getElementById('btn-set').addEventListener('click', () => { curSetTab = 'profile'; renderSetNav(); renderSetBody(); openMod('set-modal'); });
-document.getElementById('open-my-card').addEventListener('click', () => { curSetTab = 'profile'; renderSetNav(); renderSetBody(); openMod('set-modal'); });
+    document.getElementById("markReadBtn").onclick = () => {
+      const msgs = state.messages[state.activePeerId] || [];
+      msgs.forEach(m => {
+        if (m.fromMe && m.deliveryState === "delivered") {
+          m.deliveryState = "read";
+        }
+      });
+      saveState();
+    };
 
-function renderSetNav() {
-  document.querySelectorAll('#set-nav .set-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.st === curSetTab));
-}
-document.querySelectorAll('#set-nav .set-nav-btn').forEach(b => {
-  b.addEventListener('click', () => { curSetTab = b.dataset.st; renderSetNav(); renderSetBody(); });
-});
+    document.getElementById("simPeerOnlineBtn").onclick = () => {
+      const peer = state.peers[state.activePeerId];
+      if (!peer) return;
+      peer.isOnline = !peer.isOnline;
+      peer.lastSeen = Date.now();
 
-function renderSetBody() {
-  const acc = activeAcc();
-  const cfg = acc.cfg;
-  const body = document.getElementById('set-body');
+      if (peer.isOnline && navigator.onLine) {
+        (state.messages[peer.id] || []).forEach(m => {
+          if (m.fromMe && m.deliveryState === "undelivered") {
+            m.deliveryState = "delivered";
+            m.failReason = "";
+          }
+        });
+      }
+      saveState();
+    };
 
-  if (curSetTab === 'profile') {
-    body.innerHTML = `
-      <div class="field"><label>${t('name_lbl')}</label><input type="text" class="input" id="s-name" value="${esc(acc.name)}"></div>
-      <div class="field"><label>${t('phone_lbl')}</label><input type="tel" class="input" id="s-phone" value="${esc(acc.phone)}"></div>
-      <div class="field"><label>${t('handle_lbl')}</label><input type="text" class="input" id="s-handle" value="${esc(acc.handle)}"></div>
-      <div class="field"><label>Bio</label><input type="text" class="input" id="s-bio" value="${esc(acc.bio)}"></div>
-      <div class="field">
-        <label>Presence</label>
-        <select class="select" id="s-pres">
-          <option value="online" ${cfg.presence === 'online' ? 'selected' : ''}>Online</option>
-          <option value="away" ${cfg.presence === 'away' ? 'selected' : ''}>Away</option>
-          <option value="busy" ${cfg.presence === 'busy' ? 'selected' : ''}>Busy</option>
-        </select>
-      </div>
-      <button type="button" class="btn btn-acc" id="s-save-prof">${t('save')}</button>
-    `;
-    document.getElementById('s-save-prof').addEventListener('click', () => {
-      acc.name = document.getElementById('s-name').value.trim() || acc.name;
-      acc.phone = document.getElementById('s-phone').value.trim() || acc.phone;
-      acc.handle = document.getElementById('s-handle').value.trim().replace(/^@/, '') || acc.handle;
-      acc.bio = document.getElementById('s-bio').value.trim();
-      cfg.presence = document.getElementById('s-pres').value;
-      saveDB(); setAv(document.getElementById('top-av'), acc.name, acc.avatar); applyThemeAndMode(); toast(t('saved'));
+    document.getElementById("searchChatsInput").oninput = () => renderTopAndSidebar();
+
+    document.getElementById("unlockPinBtn").onclick = () => {
+      const entered = document.getElementById("unlockPinInput").value.trim();
+      if (entered === state.security.pin) {
+        document.getElementById("lockScreen").classList.remove("open");
+        document.getElementById("unlockPinInput").value = "";
+        document.getElementById("unlockError").textContent = "";
+        lastActivityTime = Date.now();
+      } else {
+        document.getElementById("unlockError").textContent = "Неверный PIN-код";
+      }
+    };
+
+    window.addEventListener("online", () => {
+      updateNetworkPill();
+      Object.values(state.peers).forEach(p => {
+        if (p.isOnline) {
+          (state.messages[p.id] || []).forEach(m => {
+            if (m.fromMe && m.deliveryState === "undelivered") {
+              m.deliveryState = "delivered";
+              m.failReason = "";
+            }
+          });
+        }
+      });
+      saveState();
     });
-  } else if (curSetTab === 'shortcuts') {
-    body.innerHTML = `
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Быстрые клавиши (ПК)</div><div class="set-desc"><span class="kbd">/</span> — поиск · <span class="kbd">N</span> — новый контакт · <span class="kbd">Esc</span> — закрыть окно</div></div>
-        <button type="button" class="toggle ${cfg.hotkeys !== false ? 'on' : ''}" id="t-hk"></button>
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Свайп вправо для возврата (Телефон)</div><div class="set-desc">Возвращает к списку контактов на мобильном экране</div></div>
-        <button type="button" class="toggle ${cfg.swipeBack !== false ? 'on' : ''}" id="t-sw"></button>
-      </div>
-    `;
-    bindTog('t-hk', 'hotkeys');
-    bindTog('t-sw', 'swipeBack');
-  } else if (curSetTab === 'ui') {
-    const autoDev = detectDeviceMode();
-    body.innerHTML = `
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Автоопределение устройства</div><div class="set-desc">Браузер сам определил: <strong>${autoDev === 'mobile' ? 'Телефон (Mobile)' : 'ПК (Desktop)'}</strong></div></div>
-      </div>
-      <div class="field" style="margin-top:12px;">
-        <label>Тема</label>
-        <select class="select" id="s-theme">
-          <option value="graphite" ${cfg.theme === 'graphite' ? 'selected' : ''}>Graphite</option>
-          <option value="midnight" ${cfg.theme === 'midnight' ? 'selected' : ''}>Midnight</option>
-          <option value="daylight" ${cfg.theme === 'daylight' ? 'selected' : ''}>Daylight</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Масштаб шрифта (${Math.round((cfg.scale || 1) * 100)}%)</label>
-        <input type="range" min="0.9" max="1.2" step="0.05" value="${cfg.scale || 1}" id="s-scale" style="width:100%;">
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Мини-статистика над списком</div></div>
-        <button type="button" class="toggle ${cfg.showStats !== false ? 'on' : ''}" id="t-st"></button>
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Компактный список</div></div>
-        <button type="button" class="toggle ${cfg.compact ? 'on' : ''}" id="t-comp"></button>
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Аватары в списке</div></div>
-        <button type="button" class="toggle ${cfg.avatars ? 'on' : ''}" id="t-av"></button>
-      </div>
-    `;
-    document.getElementById('s-theme').addEventListener('change', e => { cfg.theme = e.target.value; saveDB(); applyThemeAndMode(); });
-    document.getElementById('s-scale').addEventListener('input', e => { cfg.scale = parseFloat(e.target.value); saveDB(); applyThemeAndMode(); renderSetBody(); });
-    bindTog('t-st', 'showStats');
-    bindTog('t-comp', 'compact');
-    bindTog('t-av', 'avatars');
-  } else if (curSetTab === 'sec') {
-    body.innerHTML = `
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">PIN-код (4 цифры)</div><div class="set-desc">${cfg.pin ? 'Активен' : 'Не задан'}</div></div>
-        <div style="display:flex;gap:8px;">
-          <input type="password" maxlength="4" class="input" id="s-pin-in" placeholder="1234" style="width:86px;padding:7px 10px;">
-          <button type="button" class="btn btn-acc" id="s-pin-set" style="padding:7px 12px;">OK</button>
-          ${cfg.pin ? `<button type="button" class="btn btn-bad" id="s-pin-off" style="padding:7px 12px;">×</button>` : ''}
-        </div>
-      </div>
-      <div class="set-row">
-        <div><div style="font-size:13.5px;font-weight:600;">Скрывать заблокированных из «Все»</div></div>
-        <button type="button" class="toggle ${cfg.hideBlocked ? 'on' : ''}" id="t-hb"></button>
-      </div>
-      <div class="field" style="margin-top:14px;">
-        <label>${t('pass_lbl')}</label>
-        <div style="display:flex;gap:8px;">
-          <input type="password" class="input" id="s-pass-in">
-          <button type="button" class="btn" id="s-pass-btn">${t('save')}</button>
-        </div>
-      </div>
-    `;
-    document.getElementById('s-pin-set').addEventListener('click', () => {
-      const p = document.getElementById('s-pin-in').value.trim();
-      if (!/^\d{4}$/.test(p)) { toast('4 digits'); return; }
-      cfg.pin = p; saveDB(); renderSetBody(); toast(t('saved'));
+
+    window.addEventListener("offline", () => {
+      updateNetworkPill();
+      renderMessages();
     });
-    document.getElementById('s-pin-off')?.addEventListener('click', () => { cfg.pin = ''; saveDB(); renderSetBody(); toast(t('saved')); });
-    bindTog('t-hb', 'hideBlocked');
-    document.getElementById('s-pass-btn').addEventListener('click', () => {
-      const np = document.getElementById('s-pass-in').value;
-      if (!np) return;
-      acc.pass = np; saveDB(); toast(t('saved'));
+
+    document.addEventListener("visibilitychange", () => {
+      lastActivityTime = Date.now();
+      if (document.hidden && state.security.lockOnTabBlur && state.security.pin) {
+        document.getElementById("lockScreen").classList.add("open");
+      }
     });
-  } else {
-    body.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button type="button" class="btn" id="s-clr-st">Удалить мои истории</button>
-        <button type="button" class="btn" id="s-sw-acc">Сменить профиль / Выйти</button>
-        <button type="button" class="btn btn-bad" id="s-del-acc">Удалить профиль</button>
-      </div>
-    `;
-    document.getElementById('s-clr-st').addEventListener('click', () => { acc.stories = []; saveDB(); renderStories(); toast(t('saved')); });
-    document.getElementById('s-sw-acc').addEventListener('click', () => { db.activeId = null; pinPass = false; saveDB(); closeMod('set-modal'); boot(); });
-    document.getElementById('s-del-acc').addEventListener('click', () => {
-      db.accounts = db.accounts.filter(x => x.id !== acc.id);
-      db.activeId = db.accounts[0]?.id || null;
-      pinPass = false; saveDB(); closeMod('set-modal'); boot();
+
+    ["click", "keydown", "mousemove"].forEach(ev => {
+      document.addEventListener(ev, () => { lastActivityTime = Date.now(); }, { passive: true });
     });
-  }
-}
 
-function bindTog(id, key) {
-  const acc = activeAcc();
-  document.getElementById(id).addEventListener('click', () => {
-    acc.cfg[key] = !acc.cfg[key];
-    saveDB(); applyThemeAndMode(); renderFilters(); renderList(); renderSetBody();
-  });
-}
+    setInterval(() => {
+      renderChatHeader();
+      renderTopAndSidebar();
+      const mins = state.security.autoLockMinutes;
+      if (mins > 0 && state.security.pin && (Date.now() - lastActivityTime) >= mins * 60 * 1000) {
+        document.getElementById("lockScreen").classList.add("open");
+      }
+    }, 15000);
 
-/* HOTKEYS & MOBILE SWIPE */
-document.addEventListener('keydown', e => {
-  const acc = activeAcc();
-  if (!acc || acc.cfg.hotkeys === false) return;
-  const tag = document.activeElement?.tagName;
-  if (e.key === 'Escape') {
-    ['c-modal', 'qr-modal', 'story-modal', 'labels-modal', 'calls-modal', 'set-modal'].forEach(closeMod);
-    return;
-  }
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  if (e.key === '/') { e.preventDefault(); document.getElementById('search-in')?.focus(); }
-  if (e.key.toLowerCase() === 'n') { e.preventDefault(); openContactModal(); }
-});
+    if (channel) {
+      channel.onmessage = ev => {
+        if (ev.data && ev.data.type === "SYNC") {
+          state = ev.data.state;
+          applyAppearance();
+          renderTopAndSidebar();
+          renderChatHeader();
+          renderMessages();
+        }
+      };
+    }
 
-let tx0 = 0, ty0 = 0;
-document.getElementById('main-area').addEventListener('touchstart', e => {
-  tx0 = e.touches[0].clientX;
-  ty0 = e.touches[0].clientY;
-}, { passive: true });
-document.getElementById('main-area').addEventListener('touchend', e => {
-  const acc = activeAcc();
-  if (!acc || acc.cfg.swipeBack === false || window.innerWidth > 820) return;
-  const dx = e.changedTouches[0].clientX - tx0;
-  const dy = Math.abs(e.changedTouches[0].clientY - ty0);
-  if (dx > 85 && dy < 55) document.getElementById('mobile-back-btn').click();
-}, { passive: true });
-
-boot();
-</script>
+    updateNetworkPill();
+    applyAppearance();
+    renderTopAndSidebar();
+    renderChatHeader();
+    renderMessages();
+  </script>
 </body>
 </html>
